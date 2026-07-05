@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunum 2 - Grup 2 Sınav Notları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --correct-color: #10b981;
+            --wrong-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 0% 50%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            border-bottom: 2px solid rgba(147, 197, 253, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .notes-section, .quiz-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #bfdbfe;
+        }
+
+        /* Quiz Styles */
+        .question-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--correct-color);
+            color: #a7f3d0;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--wrong-color);
+            color: #fecaca;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            display: none;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sunum 2 Klasörü - Grup 2 Sınav Notları</h1>
+    <p style="text-align:center; color:#94a3b8; margin-bottom: 40px;">Yazılım Mimari Tasarımı, Arayüz (UI) Tasarım İlkeleri ve Etkileşim Stilleri</p>
+
+    <div class="notes-section">
+        <h2>Bölüm 1: Yazılım Mimari Tasarımı (Software Architecture)</h2>
+        
+        <h3>1. Mimari Tasarımın Önemi</h3>
+        <ul>
+            <li><strong>Paydaş İletişimi:</strong> Teknik ve teknik olmayan paydaşlar (yönetici, müşteri) için ortak tartışma dili yaratır.</li>
+            <li><strong>Sistem Analizi:</strong> Güvenlik, performans gibi fonksiyonel olmayan gereksinimlerin önceden değerlendirilmesini sağlar.</li>
+            <li><strong>Yeniden Kullanım (Reuse):</strong> Benzer karakterdeki sistemler için şablon oluşturarak kod/mimari tekrar kullanılabilirliğini sağlar.</li>
+        </ul>
+
+        <h3>2. Modülerlik: Bağlılık (Cohesion) ve Bağlaşım (Coupling)</h3>
+        <p><em>En çok sorulan ve en önemli tasarım prensibi!</em></p>
+        <ul>
+            <li><span class="highlight">Bağlılık (Cohesion):</span> Bir modülün <strong>kendi içindeki</strong> elemanların birbiriyle ne kadar uyumlu ve tek bir amaca hizmet ettiğiyle ilgilidir. <strong>YÜKSEK (High) olması istenir.</strong> En iyi türü <em>İşlevsel (Functional)</em> bağlılıktır (modül sadece tek bir iş yapar). En kötüsü Rastlantısal (Coincidental) bağlılıktır.</li>
+            <li><span class="highlight">Bağlaşım (Coupling):</span> Modüllerin <strong>birbirlerine</strong> ne kadar bağımlı olduğuyla ilgilidir. <strong>DÜŞÜK (Low) olması istenir.</strong> Bir modülde yapılan değişiklik diğerini etkilememelidir. Bunun için Siyah Kutu (Black Box) ve Bilgi Gizleme (Information Hiding) kullanılır.</li>
+        </ul>
+
+        <h3>3. Mimari Tarzlar (Architectural Styles)</h3>
+        <ul>
+            <li><strong>Katmanlı Mimari (Layered Architecture):</strong> İşlevleri yatay olarak böler (Sunum -> İş Mantığı -> Veri Erişimi -> DB). Üst katman alta bağımlıdır (Tek yönlü). <em>Avantaj:</em> Kolay test ve bakım. <em>Dezavantaj:</em> Performans ek yükü, monolitik riski.</li>
+            <li><strong>Olay Güdümlü (Event-Driven):</strong> Bileşenler birbirini tanımaz (Gevşek Bağlı - Low Coupling). Bir olay (event) fırlatılır, dinleyiciler (consumer) onu yakalar (Örn: RabbitMQ, Kafka). <em>Avantaj:</em> Yatay ölçekleme mükemmeldir. <em>Dezavantaj:</em> Sıra garantisi yoktur, takip (debug) çok zordur. İkiye ayrılır: Yayın Modeli (Broadcast) ve Mesaj Kuyruğu (Queue).</li>
+            <li><strong>Kanal ve Filtre (Pipe & Filter):</strong> Bir girdi akışını çıktıya dönüştüren ardışık veri işleme modelidir (Örn: ETL süreçleri, UNIX pipeline).</li>
+            <li><strong>MVC (Model-View-Controller):</strong> Arayüz ile iş mantığını ayırır. <em>Model:</em> İş mantığı ve veri. <em>View:</em> Arayüz. <em>Controller:</em> View ile Model arası trafiği yönetir. Tüm mimari değil, UI katmanındaki tasarım modelidir.</li>
+        </ul>
+
+        <h2>Bölüm 2: Kullanıcı Arayüz Tasarımı (UI Design)</h2>
+
+        <h3>1. Kullanıcı Analizi ve Tipleri</h3>
+        <ul>
+            <li>Tasarımcı, kullanıcının deneyimini bilmeden arayüz tasarlayamaz.</li>
+            <li><strong>Yeni Başlayan (Novice):</strong> Kolay öğrenme, yardım menüleri ve açıklayıcı hata mesajı ister.</li>
+            <li><strong>Orta Düzey:</strong> Hem keşif hem verimlilik bekler.</li>
+            <li><strong>Uzman (Expert):</strong> Hızlı iş yapmak için kısayollar (shortcuts), makrolar ve özelleştirme ister.</li>
+        </ul>
+
+        <h3>2. Sommerville'in ve Nielsen'ın Temel UI İlkeleri</h3>
+        <ul>
+            <li><strong>Kullanıcı Tanıma (Familiarity):</strong> Arayüzde jargon değil, kullanıcının gerçek dünyada bildiği terimler kullanılmalıdır.</li>
+            <li><strong>Az Sürpriz (Minimal Surprise):</strong> Sistem kullanıcının beklentisi yönünde tepki vermelidir.</li>
+            <li><strong>Kurtarılabilirlik (Recoverability):</strong> Kullanıcı hatasından geri dönebilmelidir ("Geri Al - Undo" butonu, onay mesajları).</li>
+            <li><strong>Kısa Süreli Hafıza Kısıtı:</strong> İnsan aynı anda en fazla <strong>7 birim</strong> bilgi tutabilir. Bu yüzden arayüz aşırı kalabalık olmamalı, Tanıma (Recognition) Hatırlamaya (Recall) tercih edilmelidir.</li>
+        </ul>
+
+        <h3>3. UI Etkileşim Stilleri (Interaction Styles)</h3>
+        <ul>
+            <li><span class="highlight">Doğrudan Manipülasyon:</span> Sürükle-bırak (Örn: Windows masaüstü). Öğrenmesi kolay, karmaşık işlerde yetersiz.</li>
+            <li><span class="highlight">Menü Seçimi:</span> Hiyerarşik seçenekler (Açılır menüler). Görünürlük iyidir ama derin menüler zahmetlidir.</li>
+            <li><span class="highlight">Form Doldurma:</span> Kayıt ekranları. Yapısal veride çok hızlıdır.</li>
+            <li><span class="highlight">Komut Dili (CLI):</span> Terminal ekranları. Öğrenme eğrisi (eğitimi) çok zordur ama uzmanlar için aşırı hızlıdır.</li>
+            <li><span class="highlight">Doğal Dil:</span> Siri, ChatGPT. Çok kolaydır ancak belirsizlik barındırır.</li>
+        </ul>
+
+        <h3>4. Prototipleme ve UI Değerlendirme Yöntemleri</h3>
+        <ul>
+            <li><strong>Düşük Sadakatli (Low-Fidelity) Prototip:</strong> Kağıt-kalem, Balsamiq. Sürecin en başında kullanılır, maliyeti sıfırdır, gerçekçi değildir.</li>
+            <li><strong>Yüksek Sadakatli (High-Fidelity) Prototip:</strong> Figma, Adobe XD. Kodlamadan önceki son adım, tam gerçekçi (interaktif) ama yapımı uzundur.</li>
+            <li><span class="highlight">Sezgisel Değerlendirme (Heuristic):</span> Sadece <strong>uzmanların</strong> sistemi incelemesidir (Kullanıcı YOKTUR).</li>
+            <li><span class="highlight">Kullanılabilirlik Testi (Usability Testing):</span> <strong>Gerçek kullanıcıların</strong> sisteme oturup senaryo gerçekleştirmesi ve gözlemlenmesidir.</li>
+            <li><span class="highlight">Düşünce Sesi (Think-Aloud):</span> Kullanıcı testi yaparken aklından geçenleri sesli söyler.</li>
+        </ul>
+        
+        <h3>5. Erişilebilirlik (Accessibility - WCAG)</h3>
+        <ul>
+            <li><strong>P.O.U.R İlkeleri:</strong> Perceivable (Algılanabilir), Operable (İşletilebilir - Klavye desteği), Understandable (Anlaşılabilir), Robust (Sağlam - Asistan teknolojilerle uyum).</li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Sınav Simülasyonu - 25 Soru (Sunum 2 - Bölüm 2)</h2>
+        <div id="quiz-container"></div>
+        <button class="btn" id="submit-btn" onclick="calculateScore()">Sınavı Bitir ve Sonucu Gör</button>
+        <div id="result" class="result-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Yazılım tasarımında, bir modülün kendi içerisindeki elemanların (metotların, değişkenlerin) tek bir amaca hizmet etmek üzere sıkı sıkıya birbiriyle ilişkili olmasına ne ad verilir?",
+            options: [
+                "A) Coupling (Bağlaşım)",
+                "B) Cohesion (Bağlılık)",
+                "C) Encapsulation (Kapsülleme)",
+                "D) MVC Mimarisi",
+                "E) Pipe and Filter"
+            ],
+            answer: 1,
+            explanation: "Modül içi elemanların uyumuna Bağlılık (Cohesion) denir ve yüksek olması istenir."
+        },
+        {
+            q: "2. Tasarım aşamasında hedeflenen 'İdeal' Modüler yapı (Bağlılık ve Bağlaşım durumu) aşağıdakilerden hangisinde doğru verilmiştir?",
+            options: [
+                "A) Düşük Bağlılık (Cohesion), Yüksek Bağlaşım (Coupling)",
+                "B) Düşük Bağlılık (Cohesion), Düşük Bağlaşım (Coupling)",
+                "C) Yüksek Bağlılık (Cohesion), Yüksek Bağlaşım (Coupling)",
+                "D) Yüksek Bağlılık (Cohesion), Düşük Bağlaşım (Coupling)",
+                "E) İkisinin de birbirine eşit olması"
+            ],
+            answer: 3,
+            explanation: "Kural: High Cohesion (Modül içi yüksek uyum/tek iş), Low Coupling (Modüller arası düşük bağımlılık)."
+        },
+        {
+            q: "3. Katmanlı (Layered) Mimarinin en belirgin özelliklerinden biri aşağıdakilerden hangisidir?",
+            options: [
+                "A) Her katmanın diğer tüm katmanlara doğrudan erişim sağlayabilmesi.",
+                "B) Sistemin sadece tek bir bilgisayara (sunucuya) kurulabilmesi.",
+                "C) Katmanlar arası iletişimin asenkron olaylar (event) ile fırlatılması.",
+                "D) Üst katmanların alt katmanların sunduğu servisleri kullanması (tek yönlü bağımlılık).",
+                "E) Veritabanının her zaman en üst katmanda bulunması."
+            ],
+            answer: 3,
+            explanation: "Katmanlı mimaride bağımlılık yukarıdan aşağıyadır. Arayüz (üst) İş mantığına (alt), İş mantığı Veritabanına (en alt) erişir, tersi olmaz."
+        },
+        {
+            q: "4. Sistemdeki bileşenlerin birbirini doğrudan tanımadığı, üretici (producer) bir olayı fırlattığında dinleyicilerin (consumer) bu olaya tepki verdiği ve yatay ölçeklemenin çok kolay olduğu mimari tarz hangisidir?",
+            options: [
+                "A) Katmanlı Mimari",
+                "B) MVC Mimarisi",
+                "C) Olay Güdümlü (Event-Driven) Mimari",
+                "D) Monolitik Mimari",
+                "E) Pipe and Filter Mimarisi"
+            ],
+            answer: 2,
+            explanation: "Event-Driven (Olay Güdümlü) mimari asenkron çalışır, bileşenler arası bağlaşım gevşektir (Low Coupling)."
+        },
+        {
+            q: "5. 'Büyük Veri işleme, ETL (Extract, Transform, Load) süreçleri ve UNIX komut satırlarında' sıkça kullanılan, verinin bağımsız işlem adımlarından geçerek kademeli dönüştürüldüğü mimari yaklaşım hangisidir?",
+            options: [
+                "A) MVC",
+                "B) Kanal ve Filtre (Pipe & Filter)",
+                "C) Dağıtık Mimari",
+                "D) İstemci-Sunucu (Client-Server)",
+                "E) Katmanlı Mimari"
+            ],
+            answer: 1,
+            explanation: "Pipe (Kanal) veriyi taşır, Filter (Filtre) dönüştürür. Üretim bandı mantığı ile çalışır."
+        },
+        {
+            q: "6. Arayüz tasarım deseni olan MVC'deki harflerin açılımı ve görev eşleştirmelerinden hangisi YANLIŞTIR?",
+            options: [
+                "A) M (Model): Veri, iş mantığı (Business logic) ve kuralları içerir.",
+                "B) V (View): Kullanıcıya sunulan ekranları (arayüz) temsil eder.",
+                "C) C (Controller): Kullanıcıdan gelen istekleri Model'e, Model'den gelen veriyi View'a ileten köprüdür.",
+                "D) C (Controller): Veritabanındaki tüm SQL tablolarının saklandığı yerdir.",
+                "E) MVC tüm sistem mimarisi değil, UI katmanında kullanılan bir tasarım modelidir."
+            ],
+            answer: 3,
+            explanation: "Veritabanı işlemleri ve verinin kendisi Model'de (veya alt katmanlarda) saklanır. Controller sadece akışı (Request/Response) yöneten köprüdür."
+        },
+        {
+            q: "7. Kullanıcı arayüzü tasarımı (UI Design) yaparken sistemde 'Uzman (Expert)' bir kullanıcının en çok ihtiyaç duyacağı özellik aşağıdakilerden hangisidir?",
+            options: [
+                "A) Ekranda devasa yardım (help) butonları ve adım adım yönlendiren sihirbazlar (wizard).",
+                "B) İşlemleri hızlandıracak klavye kısayolları (shortcuts) ve toplu işlem (macro) seçenekleri.",
+                "C) Basit renk paletleri.",
+                "D) Her işlemden önce 'Emin misiniz?' diyen yavaşlatıcı diyalog kutuları.",
+                "E) Uygulamanın sadece mobil olması."
+            ],
+            answer: 1,
+            explanation: "Uzmanlar sistemi ezbere bilir, tek dertleri hızı artırmaktır. Bu yüzden kısayollar ve makrolar en önemli ihtiyaçlarıdır."
+        },
+        {
+            q: "8. Bir dosyayı sildiğimizde sistemin anında silmek yerine 'Geri Dönüşüm Kutusu'na atması veya Word belgesini kapatırken 'Kaydetmek ister misiniz?' diye sorması, Sommerville'in hangi UI ilkesini örneklendirir?",
+            options: [
+                "A) Kullanıcı Tanıma (User Familiarity)",
+                "B) Kurtarılabilirlik (Recoverability)",
+                "C) Az Sürpriz İlkesi (Minimal Surprise)",
+                "D) Tutarlılık (Consistency)",
+                "E) Doğrudan Manipülasyon"
+            ],
+            answer: 1,
+            explanation: "Kullanıcıların yapabileceği yıkıcı hatalardan kolayca geri dönebilmesini sağlayan ilke Kurtarılabilirlik (Recoverability) ilkesidir."
+        },
+        {
+            q: "9. Bir yazılımın arayüzünde kullanılan 'Sepet', 'Dosya Klasörü', 'Büyüteç (Arama)' gibi ikonlar, Nielsen'in hangi UI kuralına (sezgisel ilkesine) işaret eder?",
+            options: [
+                "A) Sistem durumunun görünürlüğü",
+                "B) Gerçek dünya ile eşleşme (Match between system and real world)",
+                "C) Esneklik ve Verimlilik",
+                "D) Hata önleme",
+                "E) Estetik tasarım"
+            ],
+            answer: 1,
+            explanation: "Sistemin jargonu veya ikonları kullanıcının fiziksel (gerçek) dünyada bildiği kavramlarla eşleşirse (Sepet = Alışveriş Sepeti), kullanımı çok kolaylaşır."
+        },
+        {
+            q: "10. İnsanın bilişsel kapasitesinin sınırlı olması nedeniyle, kısa süreli hafızada aynı anda tutulabilecek bilgi birimi sayısı (Miller Kanunu) ortalama kaçtır? Arayüz tasarımı buna göre sadeleştirilmelidir.",
+            options: [
+                "A) 1",
+                "B) 3",
+                "C) 7",
+                "D) 15",
+                "E) 21"
+            ],
+            answer: 2,
+            explanation: "İnsan hafızası kısa sürede en fazla 7 (veya 7±2) birim bilgiyi aklında tutabilir. Ekrana aynı anda bundan fazla odaklanılacak obje konmamalıdır."
+        },
+        {
+            q: "11. 'Görünür seçenekler arasından menüler (Dropdown/Açılır Menü vb.) vasıtasıyla seçim yapma' etkileşim stilinin en büyük AVANTAJI nedir?",
+            options: [
+                "A) Profesyonel hacker'lar için en esnek yöntem olması.",
+                "B) Kod yazmayı gerektirmesi.",
+                "C) Ekranda seçeneklerin hazır sunulması sebebiyle 'hatırlamayı' (recall) azaltıp 'tanımayı' (recognition) sağlaması.",
+                "D) Çok derin hiyerarşilerde hiç zaman kaybettirmemesi.",
+                "E) Ekranın tamamını kaplaması."
+            ],
+            answer: 2,
+            explanation: "Menüler kullanıcının komut ezberlemesine gerek bırakmaz (Tanıma > Hatırlama)."
+        },
+        {
+            q: "12. Linux/Windows terminali gibi 'Komut Dili (Command Language)' arayüzleri için aşağıdakilerden hangisi doğrudur?",
+            options: [
+                "A) Yeni başlayan kullanıcılar (novice) için en ideal sistemdir.",
+                "B) Öğrenme eğrisi çok zordur (yüksektir) ancak uzmanlar için çok esnek ve güçlüdür.",
+                "C) Sadece fare (mouse) ile kullanılır.",
+                "D) Tasarımı en pahalı etkileşim stilidir.",
+                "E) Sürükle-bırak mantığına dayanır."
+            ],
+            answer: 1,
+            explanation: "Komut satırı (CLI), ezber (recall) gerektirdiği için öğrenmesi çok zordur ama alışan bir uzman için (Örn: Git komutları) GUI'den çok daha hızlı ve güçlüdür."
+        },
+        {
+            q: "13. Arayüz tasarım sürecinde, henüz hiç kod (HTML/CSS vs) yazmadan projenin en başında bir kâğıt üzerine çizilerek veya Balsamiq gibi araçlarla kutucuklar halinde oluşturulan, 'değiştirme maliyeti sıfır' olan taslaklara ne ad verilir?",
+            options: [
+                "A) High-Fidelity (Yüksek Sadakatli) Prototip",
+                "B) MVC Modeli",
+                "C) Low-Fidelity (Düşük Sadakatli) Prototip",
+                "D) Component Diagram",
+                "E) Deployment Diagram"
+            ],
+            answer: 2,
+            explanation: "Low-Fidelity (Düşük Sadakatli / Wireframe) prototipler, hızlı fikir üretmek için detaylardan (renk, resim) arındırılmış kaba taslaklardır."
+        },
+        {
+            q: "14. Tasarım sürecinde Figma veya Adobe XD kullanılarak oluşturulmuş, butonları tıklanabilir, renkleri ve resimleri birebir gerçek uygulamaya benzeyen (ancak arkasında çalışan bir kod olmayan) model aşağıdakilerden hangisidir?",
+            options: [
+                "A) High-Fidelity (Yüksek Sadakatli dijital) Prototip",
+                "B) UML Use Case Diyagramı",
+                "C) Low-Fidelity Prototip",
+                "D) Gantt Şeması",
+                "E) DFD (Veri Akış Diyagramı)"
+            ],
+            answer: 0,
+            explanation: "High-Fidelity prototipler gerçekçi UI hissiyatı verir ve son kullanıcı testlerinde kullanılır."
+        },
+        {
+            q: "15. Arayüzün kullanılabilirliğini test ederken 'Sistemi gerçek kullanıcıların DAHİL OLMADIĞI, sadece UI uzmanlarının belirli tasarım ilkelerine (Nielsen ilkeleri vb.) göre denetlemesi' hangi değerlendirme yöntemidir?",
+            options: [
+                "A) Kullanılabilirlik Testi (Usability Testing)",
+                "B) Düşünce Sesi Protokolü (Think-Aloud)",
+                "C) Anket (Questionnaire)",
+                "D) A/B Testi",
+                "E) Sezgisel Değerlendirme (Heuristic Evaluation)"
+            ],
+            answer: 4,
+            explanation: "Sezgisel değerlendirmede (Heuristic Evaluation) gerçek kullanıcı YOKTUR. İşi bilen birkaç uzman arayüzü kurallara göre teftiş eder."
+        },
+        {
+            q: "16. 'Düşünce Sesi Protokolü' (Think-Aloud) test tekniğinin temel amacı nedir?",
+            options: [
+                "A) Kullanıcının sesini kaydederek ses tanıma sistemini eğitmek.",
+                "B) Kullanıcı test sırasında görevleri yaparken aklından geçenleri sesli olarak anlatmasını sağlayıp, sistemdeki mantık hatalarını ve kullanıcının zihinsel modelini anlamak.",
+                "C) Kullanıcının ne kadar hızlı klavye kullandığını ölçmek.",
+                "D) Sistemin hataları sesli okumasını sağlamak.",
+                "E) Görme engelli kullanıcılara sistemi anlatmak."
+            ],
+            answer: 1,
+            explanation: "Kullanıcıya 'Nereye tıklayacağını ve neden tıklamakta zorlandığını sesli düşün' diyerek empati kurma ve tasarım hatasını anlama yöntemidir."
+        },
+        {
+            q: "17. Hangi UI tasarım hatası 'Tanıma > Hatırlama (Recognition over Recall)' ilkesinin İHLALİNE örnektir?",
+            options: [
+                "A) Üye ol butonunu kırmızı yapmak.",
+                "B) Form doğrulama mesajını form gönderildikten sonra göstermek.",
+                "C) Kullanıcıdan bir önceki sayfada yazdığı uzun bir kodu veya TC kimlik numarasını, ekranda göstermeden bir sonraki sayfada tekrar girmesini istemek.",
+                "D) Açılır menü yerine buton kullanmak.",
+                "E) Hata mesajına 'Dosya bulunamadı' yazmak."
+            ],
+            answer: 2,
+            explanation: "Kullanıcıyı bir bilgiyi 'ezberlemeye' veya aklında tutmaya (hatırlamaya) zorlamak hafıza yükünü artırır, bu büyük bir tasarım hatasıdır."
+        },
+        {
+            q: "18. Erişilebilirlik (Accessibility - WCAG) standartlarında yer alan P.O.U.R ilkelerinden 'Operable (İşletilebilir)' kuralı temel olarak neyi şart koşar?",
+            options: [
+                "A) Sitenin renk körlerine uygun olmasını.",
+                "B) Sitenin sadece fareyle değil, klavye (Tab, Enter) ile de tamamen kontrol edilebilmesini ve navigasyon sürelerinin ayarlanabilir olmasını.",
+                "C) İçeriğin asistan teknolojilerce okunmasını.",
+                "D) Sitenin çökmemesini.",
+                "E) Menülerin anlaşılır dilde yazılmasını."
+            ],
+            answer: 1,
+            explanation: "Operable (İşletilebilir), kullanıcının fiziksel engel durumu ne olursa olsun sistemi çalıştırabilmesini, özellikle tam klavye erişimini kapsar."
+        },
+        {
+            q: "19. Sommerville'e göre 'Bağlılık (Cohesion)' seviyelerinden en İYİSİ (hedeflenmesi gereken) aşağıdakilerden hangisidir?",
+            options: [
+                "A) Rastlantısal (Coincidental) Bağlılık",
+                "B) Mantıksal (Logical) Bağlılık",
+                "C) Zamansal (Temporal) Bağlılık",
+                "D) İşlevsel (Functional) Bağlılık",
+                "E) İletişimsel Bağlılık"
+            ],
+            answer: 3,
+            explanation: "İşlevsel (Functional) bağlılık, modülün sapa sağlam tek bir amaca hizmet ettiği, bağımsızlığın maksimum olduğu ideal durumdur."
+        },
+        {
+            q: "20. Olay Güdümlü Mimarideki 'Yayınlama (Broadcast)' modeli ile 'Mesaj Kuyruğu (Message Queue)' arasındaki fark nedir?",
+            options: [
+                "A) İkisi tamamen aynı şeydir.",
+                "B) Yayınlama (Broadcast) modelinde olay bir dinleyiciye sırayla gider, Kuyrukta herkese aynı anda gider.",
+                "C) Yayınlama modelinde bir olay, kayıtlı tüm bileşenlere eş zamanlı (anında) iletilir. Kuyruk modelinde ise işler sıraya konur ve zaman bakımından bağımsız güvenilir işleme yapılır.",
+                "D) Kuyruk sadece veritabanında çalışır.",
+                "E) Sadece Katmanlı mimaride bulunurlar."
+            ],
+            answer: 2,
+            explanation: "Broadcast (Pub/Sub) anlık olay haber vermede (Örn: Sipariş verildi), Kuyruk (Queue) ise yavaş/sıralı işlemlerde (Örn: Fatura PDF oluşturma) kullanılır."
+        },
+        {
+            q: "21. Arayüz tasarımında renklerin kullanımıyla ilgili aşağıdaki kurallardan hangisi YANLIŞTIR?",
+            options: [
+                "A) Renkler aşırı miktarda ve rastgele kullanılmamalıdır, karmaşa yaratır.",
+                "B) Kırmızı, hata veya uyarı gibi özel durumlar için ayrılmalıdır.",
+                "C) Sistemi sadece renklerle anlatmak yeterlidir; bir butonun kırmızı olması silme işlemi olduğunu anlatmaya yeter, yazıya gerek yoktur.",
+                "D) Renk kodları sistemin bütününde tutarlı olmalıdır.",
+                "E) Renk körü kullanıcılar hesaba katılarak renk + şekil (ikon) birlikte kullanılmalıdır."
+            ],
+            answer: 2,
+            explanation: "Renk ASLA tek başına bilgi taşıyıcı olarak kullanılmamalıdır. (Renk körleri veya ekranı renksiz görenler için Butonun üzerinde 'Sil' metni veya 'X' ikonu olmak zorundadır)."
+        },
+        {
+            q: "22. Tasarım karmaşıklığı analiz edilirken 'Küresel Veriden (Global Variable) Kaçınma' ilkesi hangi amaca hizmet eder?",
+            options: [
+                "A) Bağlılığı (Cohesion) düşürmeye.",
+                "B) Programın bellekte (RAM) az yer tutmasına.",
+                "C) Bağlaşımı (Coupling) DÜŞÜRMEYE. Çünkü global veri, modülleri gizlice birbirine bağımlı hale getirir ve hatanın kaynağını bulmayı imkansızlaştırır.",
+                "D) Veritabanı hızını artırmaya.",
+                "E) Olay güdümlü mimari kurmaya."
+            ],
+            answer: 2,
+            explanation: "Global değişkenler sistemin her yerinden değiştirilebildiği için modüller arası yüksek bağlaşıma (High Coupling) neden olur. Veri geçişi parametre (explicit) ile olmalıdır."
+        },
+        {
+            q: "23. Bir e-ticaret sitesinde ödeme aşamasında sepetteki ürünlerin listesini de sürekli ekranda göstermek, Hangi UI (Nielsen) prensibi ile doğrudan ilgilidir?",
+            options: [
+                "A) Tanıma > Hatırlama (Recognition over Recall)",
+                "B) Tutarlılık",
+                "C) Estetik ve Minimalizm",
+                "D) Sistem durumunun görünürlüğü",
+                "E) Kurtarılabilirlik"
+            ],
+            answer: 0,
+            explanation: "Kullanıcı kredi kartı girerken 'Ne almıştım ben?' diye geri dönüp sepetine bakmak veya ezberlemek zorunda kalmamalıdır. Ekranda hatırlatıcı (Tanıma) bilgi bulunmalıdır."
+        },
+        {
+            q: "24. Sistem mesajları ve hata bildirimleri nasıl tasarlanmalıdır?",
+            options: [
+                "A) 'Fatal Error 0x800' gibi sistemin teknik log kodlarıyla",
+                "B) Suçlayıcı bir dille: 'Hatalı değer girdin!'",
+                "C) Kibar, özlü (net) ve yapıcı olmalı: 'Dosya formatı desteklenmiyor. Lütfen .pdf uzantılı bir dosya yükleyin.'",
+                "D) Mesaj göstermek yerine sadece kırmızı ünlem konulmalıdır.",
+                "E) Hata bildirimi popup olarak ekranın her yerini kaplamalıdır."
+            ],
+            answer: 2,
+            explanation: "Kullanıcıya teknik jargon değil (User Familiarity) sorunun ne olduğu ve nasıl çözeceği nazik bir dille sunulmalıdır."
+        },
+        {
+            q: "25. Dağıtık (Distributed) Sistemler ile Gömülü (Embedded) Sistemler arasındaki en belirgin fark nedir?",
+            options: [
+                "A) Dağıtık sistemler tek bir bilgisayardır, gömülü sistemler çokludur.",
+                "B) Dağıtık sistemler farklı bilgisayarların ağ (network) üzerinden mesajlaşarak koordine olmasıdır. Gömülü sistemler ise bir cihazı (Örn: Çamaşır makinesi) kontrol eden yazılım/donanım bütünleşiğidir.",
+                "C) Gömülü sistemlerde veritabanı bulunmaz.",
+                "D) Dağıtık sistemler internete bağlanamaz.",
+                "E) İkisinin arasında hiçbir fark yoktur."
+            ],
+            answer: 1,
+            explanation: "Dağıtık sistem (Örn: Web Mimarisi) network ile bağlanan bilgisayarlardır. Gömülü sistem ise bir donanımın kalbinde çalışan mikroişlemci yazılımıdır."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-container';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.q;
+        qDiv.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, optIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.textContent = opt;
+            optDiv.onclick = () => selectOption(index, optIndex, optDiv);
+            optionsDiv.appendChild(optDiv);
+        });
+
+        qDiv.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'feedback-' + index;
+        feedbackDiv.className = 'feedback';
+        qDiv.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qDiv);
+    });
+
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function selectOption(qIndex, optIndex, element) {
+        const options = element.parentElement.children;
+        for(let i=0; i<options.length; i++) {
+            options[i].classList.remove('selected');
+        }
+        element.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const feedback = document.getElementById('feedback-' + index);
+            const optionsDiv = feedback.parentElement.querySelector('.options');
+            const options = optionsDiv.children;
+
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.remove('correct', 'wrong');
+            }
+            feedback.className = 'feedback';
+
+            if (userAnswers[index] === q.answer) {
+                score++;
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "✅ Doğru! " + q.explanation;
+                feedback.classList.add('correct');
+            } else {
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('wrong');
+                }
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "❌ Yanlış. Doğru cevap: " + q.options[q.answer].split(')')[0] + "). " + q.explanation;
+                feedback.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = `Toplam Puanınız: ${score} / 25`;
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>

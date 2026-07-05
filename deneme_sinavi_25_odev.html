@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ödev Kavramları - 25 Soruluk Deneme Sınavı</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background-color: #f7f9f9; }
+        h1 { color: #d35400; text-align: center; border-bottom: 2px solid #e67e22; padding-bottom: 10px; }
+        .question { background: #fff; padding: 15px; border-radius: 5px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .q-text { font-weight: bold; color: #2c3e50; }
+        .options { list-style-type: upper-alpha; margin-top: 10px; }
+        .options li { margin-bottom: 5px; }
+        .answer { color: #27ae60; font-weight: bold; margin-top: 10px; display: none; }
+        button { background-color: #2980b9; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 20px; }
+        button:hover { background-color: #3498db; }
+    </style>
+</head>
+<body>
+
+    <h1>Ödev Kavramları - 25 Soruluk Deneme Sınavı</h1>
+    <p style="text-align:center;">TDD, FDD, DDD, XP, Kanban, PoC, MVP, UML Diyagramları ve SRS konularına özel.</p>
+    <button onclick="document.querySelectorAll('.answer').forEach(el => el.style.display = 'block');">Cevap Anahtarını Göster</button>
+
+    <div class="question">
+        <div class="q-text">1. Kodu yazmadan önce testi yazmayı ve kodu bu testten geçecek şekilde kurgulamayı (Önce test, sonra kod) temel alan kavram hangisidir?</div>
+        <ul class="options">
+            <li>A) DDD (Alan Tabanlı Geliştirme)</li>
+            <li>B) TDD (Test Tabanlı Yazılım Geliştirme)</li>
+            <li>C) FDD (Özellik Tabanlı Geliştirme)</li>
+            <li>D) Waterfall</li>
+            <li>E) Kanban</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">2. Aşağıdakilerden hangisi Extreme Programming (XP) yönteminin temel pratiklerinden biridir?</div>
+        <ul class="options">
+            <li>A) Katı hiyerarşik iletişim ağları</li>
+            <li>B) Yazılımı her zaman tek kişi olarak yazmak</li>
+            <li>C) Pair Programming (İkili Programlama)</li>
+            <li>D) Arayüzlerin UML ile tamamen tasarlanması tamamlanana kadar kod yazmamak</li>
+            <li>E) Yalnızca yönetici onayıyla kod birleştirmek</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">3. Büyük ve iş kurallarının (business logic) çok karmaşık olduğu projelerde, yazılımcı ve sektör (hastane, finans vb.) uzmanlarının aynı dili (Ubiquitous Language) konuşmasını hedefleyen yaklaşım hangisidir?</div>
+        <ul class="options">
+            <li>A) FDD (Feature-Driven Development)</li>
+            <li>B) DDD (Domain-Driven Design)</li>
+            <li>C) TDD (Test-Driven Development)</li>
+            <li>D) XP (Extreme Programming)</li>
+            <li>E) PoC (Proof of Concept)</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">4. İş akışını bir tablo/pano (board) üzerinde görselleştirerek "Aynı anda yapılan iş" (Work In Progress - WIP) limitlerine dikkat etmeyi amaçlayan araç/kavram aşağıdakilerden hangisidir?</div>
+        <ul class="options">
+            <li>A) Sprint Backlog</li>
+            <li>B) Kanban</li>
+            <li>C) SRS</li>
+            <li>D) UML Sequence Diagram</li>
+            <li>E) Pair Programming</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">5. Sistemin modüler olarak "Sepet Yönetimi", "Kargo Takibi" gibi özellik (feature) bazında parçalara bölündüğü ve ayrı ekiplere dağıtılarak daha çok müşteri faydası sağlamayı hedefleyen çevik yöntem hangisidir?</div>
+        <ul class="options">
+            <li>A) TDD</li>
+            <li>B) PoC</li>
+            <li>C) FDD (Feature-Driven Development)</li>
+            <li>D) Waterfall</li>
+            <li>E) Spiral</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">6. Aşağıdakilerden hangisi Kanban ve XP gibi çevik yapıların ortak faydasıdır?</div>
+        <ul class="options">
+            <li>A) Risklerin planlama aşamasında sıfırlanması.</li>
+            <li>B) Dökümantasyonun yazılımdan daha değerli olması.</li>
+            <li>C) Testten kaçınılması.</li>
+            <li>D) Esneklik sağlaması ve müşteri ihtiyaçlarına hızlı adaptasyon ortamı sunması.</li>
+            <li>E) Geliştiricileri birbirinden tamamen izole etmesi.</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">7. Bir fikrin teknik olarak veya fiziksel olarak gerçekleştirilebilir (yapılabilir) olup olmadığını anlamak üzere "Gereksinim Analizi" aşamasından dahi önce yazılan taslak ve iç kullanıma yönelik ön-koda ne isim verilir?</div>
+        <ul class="options">
+            <li>A) SRS</li>
+            <li>B) PoC (Proof of Concept)</li>
+            <li>C) MVP (Minimum Viable Product)</li>
+            <li>D) Waterfall Model</li>
+            <li>E) Deployment Diagram</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">8. Yeni üretilen bir yazılım fikrinin, piyasaya sürülebilecek nitelikte olan ve müşteriye ilk kullanılabilir değeri ulaştıran en sade versiyonuna ne ad verilir? (Amaç erkenden müşteri tepkisini ölçmektir.)</div>
+        <ul class="options">
+            <li>A) FDD</li>
+            <li>B) MVP (Minimum Viable Product)</li>
+            <li>C) PoC (Proof of Concept)</li>
+            <li>D) Release Candidate</li>
+            <li>E) Alpha Preview</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">9. PoC (Proof of Concept) ve MVP (Minimum Viable Product) karşılaştırıldığında aşağıdakilerden hangisi YANLIŞTIR?</div>
+        <ul class="options">
+            <li>A) PoC daha çok teknik ekibin (iç sistemin) doğrulamasını hedefler.</li>
+            <li>B) MVP genellikle ilk kullanıcıların geri bildirimini ölçmeyi hedefler.</li>
+            <li>C) PoC, ürün geliştirme planından çok önce, MVP ise ürün ortaya çıkarken oluşturulur.</li>
+            <li>D) Hem PoC hem de MVP son üründe bulunan ve vadedilen özelliklerin %100'ünü barındırmak zorundadır.</li>
+            <li>E) MVP temel, asgari ve "yaşayabilir" üründür, PoC sadece bir teorinin kanıtıdır.</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">10. Yazılım mühendisliğinde UML "Class (Sınıf)" Diyagramları hangi yazılım geliştirme evresinde daha detaylı olarak kurgulanır ve kullanılır?</div>
+        <ul class="options">
+            <li>A) Sistem Analizi / Kullanıcı Gereksinimi Toplama</li>
+            <li>B) Tasarım (Design) Aşaması</li>
+            <li>C) Test (Sınama) Aşaması</li>
+            <li>D) Bakım (Maintenance) Aşaması</li>
+            <li>E) Veri Analizi</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">11. Aşağıdakilerden hangisi bir nesne yönelimli sistemin, sadece *belirli bir* "çalışma anındaki (run-time)" hafıza durumunu anlık bir fotoğraf çeker gibi (Sınıfların örneğini) gösterir?</div>
+        <ul class="options">
+            <li>A) Class Diagram</li>
+            <li>B) Sequence Diagram</li>
+            <li>C) Object (Nesne) Diagram</li>
+            <li>D) Component Diagram</li>
+            <li>E) Deployment Diagram</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">12. Sistem içindeki nesneler arasındaki mesaj alışverişlerini ve iletişimlerini, ZAMAN çizelgesine / adım sırasına (yukarıdan aşağıya) göre akışını anlatan UML diyagramı hangisidir?</div>
+        <ul class="options">
+            <li>A) Sequence (Ardıl Etkileşim) Diyagramı</li>
+            <li>B) Activity (Etkinlik) Diyagramı</li>
+            <li>C) Use-case (Kullanım Senaryosu) Diyagramı</li>
+            <li>D) State (Durum) Diyagramı</li>
+            <li>E) Collaboration (İşbirliği) Diyagramı</li>
+        </ul>
+        <div class="answer">Cevap: A</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">13. Bir sistem nesnesinin zaman içinde değişen veya olaylar karşısında tüm yaşam döngüsünü / tetiklenmelerini (örn. Hazırlanıyor -> Kargo Verildi -> Teslim Edildi) gösteren UML diyagramı türü nedir?</div>
+        <ul class="options">
+            <li>A) Component Diagram</li>
+            <li>B) Object Diagram</li>
+            <li>C) State (Durum) Diagramı</li>
+            <li>D) Deployment Diagram</li>
+            <li>E) Use-Case Diagram</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">14. Kurulum aşamasında, geliştirilmiş olan yazılımın fiziksel bileşenlerinin ve donanım düğümlerinin (Web Server, DB Server) coğrafik ya da mantıksal ağ üzerindeki dağılımını ifade eden diyagram türü hangisidir?</div>
+        <ul class="options">
+            <li>A) Activity Diagram (Etkinlik)</li>
+            <li>B) Class Diagram (Sınıf)</li>
+            <li>C) Sequence Diagram (Ardıl Etkileşim)</li>
+            <li>D) Deployment Diagram (Yaygınlaştırma / Dağıtım)</li>
+            <li>E) Component Diagram (Bileşen)</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">15. Geliştirilen yazılımın kaynak kod parçacıklarını, DLL'lerini, veri tabanını veya çalıştırılabilir kütüphanelerini hangi parçaların birbiriyle entegre olduğunu fiziksel anlamda tarif eden tasarım diyagramı türü hangisidir?</div>
+        <ul class="options">
+            <li>A) Collaboration Diagram</li>
+            <li>B) Component (Bileşen) Diagramı</li>
+            <li>C) State Diagram</li>
+            <li>D) Use Case Diagram</li>
+            <li>E) Flowchart</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">16. Bir işlemi ardışık ve paralel akış adımları şeklinde adım adım görselleştiren, akış şemalarına (flowchart) en çok benzeyen UML diyagramı aşağıdakilerden hangisidir?</div>
+        <ul class="options">
+            <li>A) State Diagram</li>
+            <li>B) Object Diagram</li>
+            <li>C) Activity (Etkinlik) Diagramı</li>
+            <li>D) Deployment Diagram</li>
+            <li>E) Component Diagram</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">17. Sequence (Sıralı/Ardıl) Diyagramı ile "Collaboration (İşbirliği/İletişim)" Diyagramı temelde birbirine oldukça benzerdir. Collaboration diyagramının zaman akışından ZİYADE en çok ön plana çıkardığı unsur aşağıdakilerden hangisidir?</div>
+        <ul class="options">
+            <li>A) Zaman sırasından ziyade, nesnelerin arasındaki mantıksal iletişim ağı ve yapısal bağımlılıkları.</li>
+            <li>B) Sunucuların fiziksel olarak nerede duracağı.</li>
+            <li>C) Kodu hangi dili kullanarak geliştireceği.</li>
+            <li>D) Hangi nesnenin veritabanı olacağı.</li>
+            <li>E) Fiyat/Performans aralığı.</li>
+        </ul>
+        <div class="answer">Cevap: A</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">18. UML Diyagramları çiziminde otomatize yapay zeka entegrasyonu sunan ve kodlamayla şema çizmeyi bir araya getiren araç/yaklaşım aşağıdakilerden hangisi OLABİLİR?</div>
+        <ul class="options">
+            <li>A) Yalnızca Notepad++ uygulaması</li>
+            <li>B) ChatGPT & PlantUML veya Lucidchart AI entegrasyonu</li>
+            <li>C) Google Chrome Geliştirici Sekmesi</li>
+            <li>D) Sadece MS Paint aracı</li>
+            <li>E) Linux Shell Betiği</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">19. Yazılım Gereksinim Belirtim Dokümanı (SRS)'nin genel/birincil amacı aşağıdakilerden hangisidir?</div>
+        <ul class="options">
+            <li>A) Programın renk kodlarını müşteriye onaylatmak</li>
+            <li>B) Sistem mimarisinin hangi lisans sürümü ile çıkacağını devlet kurumlarına iletmek</li>
+            <li>C) Müşteri ve geliştirici arasında, sistemin "ne" yapacağına dair net, yazılı bir form/kontrat oluşturmak ve yanlış anlamaları önlemek</li>
+            <li>D) Yazılım dilinin sadece syntax (sözdizimi) hatalarını taramak</li>
+            <li>E) Müşteriden ödeme almadan önceki fiyat faturası niteliği taşımak</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">20. IEEE standardına göre, bir Yazılım Gereksinim Belirtim (SRS) Belgesi genel olarak 3 ana başlıktan oluşur. Aşağıdakilerden hangisi bu ana başlıklardan biri DEĞİLDİR?</div>
+        <ul class="options">
+            <li>A) Giriş (Introduction)</li>
+            <li>B) Ürünün Kod Blokları (Code Base Architecture)</li>
+            <li>C) Genel Tanım (Overall Description)</li>
+            <li>D) Özel Gereksinimler (Specific Requirements)</li>
+            <li>E) (Seçenekler arasında sadece B doğru değildir)</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">21. Yazılım Gereksinim Belirtim (SRS) belgesinde yer alan "Özel Gereksinimler (Specific Requirements)" başlığı altında aşağıdakilerden hangisinin olması BEKLENMEZ?</div>
+        <ul class="options">
+            <li>A) Dış arayüz gereksinimleri (API entegrasyonları, kullanıcı arayüz akış kuralları)</li>
+            <li>B) Fonksiyonel Gereksinimler</li>
+            <li>C) Performans ve Kalite ölçütleri (Fonksiyonel Olmayan İsterler)</li>
+            <li>D) Veritabanı ve iletişim kısıtlamaları</li>
+            <li>E) Pazarlama departmanının reklam bütçe hesaplamaları</li>
+        </ul>
+        <div class="answer">Cevap: E</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">22. Bir yazılım projesinin henüz kodlanmadan, tasarımcılarla programcıların aynı yapı üzerinde karar kılmasını sağlayan "Object-Oriented (Nesne Yönelimli)" evrensel modelleme dili hangisidir?</div>
+        <ul class="options">
+            <li>A) HTML</li>
+            <li>B) SQL</li>
+            <li>C) UML (Unified Modeling Language)</li>
+            <li>D) CSS</li>
+            <li>E) Assembly</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">23. Aşağıdaki eşleştirmelerden (Kavram - Açıklama) hangisi YANLIŞTIR?</div>
+        <ul class="options">
+            <li>A) TDD -> Önce test yaz, sonra kod yaz.</li>
+            <li>B) DDD -> Sektör alanına özel kelimelerle program kodu yazma.</li>
+            <li>C) PoC -> Ürünün son müşteriye giden risksiz ve test edilmiş asıl satış hali.</li>
+            <li>D) FDD -> Sistemi küçük fonksiyon/özellik modülleriyle takımca geliştirmek.</li>
+            <li>E) XP -> İkili programlamayı öneren yapı.</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">24. "Tıbbi terimlerin yer aldığı bir MR kayıt sistemi tasarlanırken; geliştiricinin, radyologların kullandığı terimleri ve modelleri doğrudan veritabanı ile sınıf isimlerine entegre edip radyologlar ile aynı jargonu kullanmasını" savunan geliştirme felsefesi hangisidir?</div>
+        <ul class="options">
+            <li>A) TDD</li>
+            <li>B) MVP</li>
+            <li>C) Kanban</li>
+            <li>D) DDD (Domain-Driven Design)</li>
+            <li>E) Sequence Diagramming</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">25. Bir e-ticaret sitesi ilk kurulduğunda, kullanıcı paneline harika filtreler ve bildirimler yapmak VAKİT kaybettirecektir. Onun yerine firma sadece kullanıcıların girip ödeme yapıp ürünü tek başına alabildikleri çok basit halini kurup hemen yayına alır ve kullanıcı etkileşimini gözlemler. Bu süreç ve elde edilen ürüne verilen genel ürün yönetimi tanımı aşağıdakilerden hangisidir?</div>
+        <ul class="options">
+            <li>A) TDD</li>
+            <li>B) Waterfall Analizi</li>
+            <li>C) PoC (Proof of Concept)</li>
+            <li>D) MVP (Minimum Viable Product)</li>
+            <li>E) Pair Programming Platformu</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+</body>
+</html>

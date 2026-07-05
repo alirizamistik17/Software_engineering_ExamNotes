@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yazılım Mühendisliği Notları - Bölüm 2</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background-color: #eef2f3; }
+        h1 { color: #8e44ad; text-align: center; border-bottom: 2px solid #9b59b6; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 30px; border-left: 5px solid #2c3e50; padding-left: 10px; }
+        h3 { color: #d35400; }
+        p, ul { background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .highlight { font-weight: bold; color: #c0392b; }
+    </style>
+</head>
+<body>
+
+    <h1>Yazılım Mühendisliği - Bölüm 2: Gereksinim Analizi ve Modelleme</h1>
+
+    <h2>1. Yazılım Gereksinim (İster) Analizi</h2>
+    <p>Bir programın başarısı müşteri isteklerini tam karşılamasına bağlıdır. Çözümleme adımı: beklentilerin belirlenmesi, belgelendirilmesi ve kontrol edilmesidir. <br>
+    <em>"Sistemin ne yapacağını (nasıl yapacağını değil)"</em> inceler.</p>
+    
+    <h3>Gereksinim Türleri</h3>
+    <ul>
+        <li><strong>İşlevsel (Functional) Gereksinimler:</strong> Sistem <em>ne</em> yapacak sorusunun cevabıdır. Kullanıcının sistemle yapacağı işlemlerdir. Kullanıcı giriş yapacak, kredi kartıyla ödeme yapabilecek vb.</li>
+        <li><strong>İşlevsel Olmayan (Non-Functional) Gereksinimler:</strong> Sisteme ait kalite standartlarıdır (Performans, güvenlik, taşınabilirlik, kullanılabilirlik vb.) <br>Örn: Şifreleme algoritması güvenliği, web cevabının en geç X saniye sürmesi. <br>Daima sınanabilir(ölçülebilir) şekilde tanımlanmalıdırlar. <em>"Kolay kullanılacak"</em> değil, <em>"Deneyimli biri günde max 2 hata yapacak"</em> gibi.</li>
+    </ul>
+
+    <h3>Gereksinim Düzeyleri</h3>
+    <ol>
+        <li><strong>Uygulama Alanı İsterleri (Domain Req.):</strong> Temel kullanım ortamında gözlemlenen, yapılması kısıtlı olan unsurlar. Sistem çalışamaz kalırsa (örn. donanım mevzuatı, yasal süreç) başarısızdır.</li>
+        <li><strong>Kullanıcı İsterleri:</strong> Müşteriler için yazılan, doğal dilde ifadedir.</li>
+        <li><strong>Sistem İsterleri:</strong> Belirtimi yapılan, geliştirici ve sistem tarafından tasarıma akacak donedir.</li>
+    </ol>
+
+    <h2>2. Modelleme Dilleri ve UML</h2>
+    <p>Gereksinimlerin belirsizliğinden (Muğlaklık, esneklik, modülerliğin olmayışı) kaçınmak, hem geliştirici hem müşterinin anlayacağı ortak bir şablon sunmak için Modelleme (UML, Doğal yapısal form, Grafik Gösterimi) yapılır.</p>
+    
+    <h3>Use Case (Kullanım Senaryosu) Diyagramı</h3>
+    <p>Sistemin dışarıdan gözüken davranışlarını ("Ne" yapacağını) anlatır. "Nasıl" yapıldığını veya iç yapıyı ilgilendirmez.</p>
+    <ul>
+        <li><strong>Aktör:</strong> Sistemi kullanan kişi veya başka sistemlerdir.</li>
+        <li><strong>Use Case (Senaryo):</strong> Aktörlerin sistemle etkileşim işlemleridir.</li>
+        <li><strong>İlişkiler:</strong> 
+            <br><em>&lt;&lt;include&gt;&gt;:</em> Bir işlemin diğerini mecburen içermesi. Şifre doğrulama -> giriş yapmayı içerir.
+            <br><em>&lt;&lt;extend&gt;&gt;:</em> Opsiyonel/alternatif eklentiler durumu.
+        </li>
+    </ul>
+
+    <h3>Aktivite (Etkinlik) Diyagramı</h3>
+    <p>Bir akışı veya işlemi adım adım göstermek (İş akış analizi) için kullanılır. Başlangıç, karar bağları, geçişler ve bitişleri simgeler. Flowchart'a benzer.</p>
+
+    <h2>3. Yapısal Çözümleme ve Veri Akış Diyagramları (VAD - DFD)</h2>
+    <p>Sistem davranışlarını veri yoluyla ve denetimi üzerinden fonksiyonları bağlayarak kurar.</p>
+    
+    <h3>VAD Bileşenleri</h3>
+    <ul>
+        <li><strong>Dış Varlıklar:</strong> Öğrenci, Müdür vb.</li>
+        <li><strong>İşlemler (Süreç):</strong> Fiildir, yuvarlak(balon) ile gösterilir. Veriyi alır şekillendirir çıkarır. <span class="highlight">Girişi olup çıkışı olmayan veya Çıkışı olup girişi olmayan işlemler çizilemez.</span></li>
+        <li><strong>Veri Depoları (Datastore):</strong> Veritabanı / Dosya sistemi. Karşılıklı işlem var ise oklar iki yönlü olmaz, "tek yönlü" git-gel iki ok kullanılır.</li>
+        <li><strong>Veri Akışı (Oklar):</strong> İşlemler arası verinin gidiş yoludur, üzerinde sadece verinin adı olur. Mantıksal operasyon adları verilmez.</li>
+    </ul>
+    
+    <p><strong>VAD Seviyeleri:</strong> <br>
+    <em>Seviye 0:</em> Kapsam Diyagramı (Temel model), tek balondan oluşur.<br>
+    <em>Seviye 1:</em> Ana işlevlerin 5-6 baloncuk ile belirtilmesi.<br>
+    <em>Seviye 2, vs.:</em> Süreçlerin daha detaya(alt-işlevlere) inildiği kısımlardır.</p>
+
+    <p><span class="highlight">Genişletilmiş VAD:</span> (Gerçek Zamanlı Sistemler İçin) Kesikli çizgilerle 'denetim süreçleri', kesikli oklarla 'denetim akışı' (boolean sinyelleri) verilir.</p>
+
+</body>
+</html>

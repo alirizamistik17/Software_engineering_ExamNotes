@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yazılım Mühendisliği Notları - Bölüm 1</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; border-left: 5px solid #2980b9; padding-left: 10px; }
+        h3 { color: #16a085; }
+        p, ul { background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .highlight { font-weight: bold; color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+    <h1>Yazılım Mühendisliği - Bölüm 1: Giriş, Süreçler ve Planlama</h1>
+
+    <h2>1. Yazılım ve Yazılım Mühendisliğine Giriş</h2>
+    <p><strong>Yazılım:</strong> Mantık (algoritma), veri, belge, insan ve program bileşenlerinin belirli bir üretim amacına yönelik olarak bir araya getirilmesidir. Bilgisayar sisteminin donanım dışında kalan her şeyidir.<br>
+    <span class="highlight">Yazılımın temel amacı:</span> "Veri"yi "bilgi"ye dönüştürmektir.</p>
+    
+    <p><strong>Yazılım Mühendisliği:</strong> Gerçek makinelerde doğru ve verimli çalışan ekonomik yazılımlar elde etmek için sağlam mühendislik prensiplerinin (yöntem, araç ve yordamlar) kullanılmasıdır. Maliyet, Zaman ve Kalite dengesini kurmayı amaçlar.<br>
+    <strong>İyi Yazılımın Nitelikleri:</strong> Sürdürülebilirlik (Maintainability), Güvenirlik (Dependability), Verimlilik (Efficiency), Kullanışlılık (Usability).</p>
+    
+    <h3>Etik Kurallar</h3>
+    <ul>
+        <li>Kamu ve müşteri yararını gözetmek.</li>
+        <li>Mesleki yeterliliğe önem vermek, yetkinlik dışı işleri kabul etmemek.</li>
+        <li>Gizliliğe (Confidentiality) ve Fikri Mülkiyet Haklarına saygı göstermek.</li>
+    </ul>
+
+    <h2>2. Yazılım Geliştirme Süreç (Yaşam Döngüsü) Modelleri</h2>
+    <p>Sürecin temel adımları: Planlama, Çözümleme (Analiz), Tasarım, Gerçekleştirim (Kodlama ve Test), Bakım (Sürdürülebilirlik).</p>
+    
+    <h3>Geleneksel Modeller</h3>
+    <ul>
+        <li><strong>Çağlayan (Waterfall) Model:</strong> Kuralları iyi tanımlı, belirsizliği az projeler için uygundur. Aşamalar birbirini ardışıl izler. Müşteri iletişimi sadece baş ve sondadır, değişime kapalıdır. Tümü bitmeden test edilemez.</li>
+        <li><strong>V Süreç Modeli:</strong> Sol tarafı üretim, sağ tarafı test (sınama) adımlarıdır. Testin ne zaman yapılacağını ön plana çıkarır. Belirsizlik az ise uygundur.</li>
+        <li><strong>Prototipleme (Örnekleme):</strong> Müşterinin ihtiyaçları tam netleşmediği veya mimariden emin olunmadığı durumlarda uygulanan ön-ürün (taslak) modelidir.</li>
+        <li><strong>Spiral (Helezonik) Model:</strong> Klasik ve prototipleme birleşimidir. Dört aşamadan oluşur: Planlama, <span class="highlight">Risk Analizi</span> (en belirgin farkı), Üretim, Kullanıcı Değerlendirmesi. Büyük ve yüksek riskli projeler içindir.</li>
+        <li><strong>Evrimsel Geliştirme:</strong> Her evrimde tam çalışan ve işlevsel bir ürün çıkaran modeldir (Örn: Banka şubelerine sırayla kurulum).</li>
+        <li><strong>Artırımlı (Incremental) Model:</strong> Çekirdek özelliklerle ilk sürüm çıkar, her adımda ürün biraz işlevselleşir ancak tüm süreç bitene kadar tam işlevsel olmayabilir.</li>
+        <li><strong>Araştırma Tabanlı (Yap-At):</strong> Ar-ge projeleri gibi belirsizliğin çok yüksek olduğu yerlerde geçerlidir.</li>
+    </ul>
+
+    <h3>Çevik (Agile) Modeller</h3>
+    <p>Aşırı belgelendirme ve kurallara tepki olarak hız ve iletişimi odak noktasına alan, iteratif geliştirme modelleridir.<br>
+    <strong>Agile Manifesto Özeti:</strong> Bireyler ve etkileşim (süreç ve araca tercih edilir), Çalışan Yazılım (detaylı belgelendirmeye tercih edilir), Müşteri İşbirliği (katı sözleşmelere tercih edilir), Değişime Uyum (belirli plana uymaya tercih edilir).</p>
+    <ul>
+        <li><strong>Extreme Programming (XP):</strong> Kodlamaya ve teknik mükemmeliyete odaklanır. Pratikleri: <em>Pair Programming (Eşli programlama), Test-Driven Dev. (Test Öncüllü), Refactoring (Yeniden düzenleme), Sürekli Entegrasyon (CI), Ortak kod sahipliği.</em></li>
+        <li><strong>Scrum:</strong> Proje yönetimine odaklanır. Sprint (2-4 hafta süre eylemi), Ürün Birikimi (Product Backlog), Scrum Master (takımı korur, kolaylaştırır), Günlük Toplantılar.</li>
+        <li><strong>Kanban:</strong> İş akışını görselleştirir ve iş yükünü (WIP - Çalışan iş oranını) sınırlandırarak mevcut işin bitimine odaklanır.</li>
+    </ul>
+
+    <h2>3. Proje Planlama ve Fizibilite</h2>
+    <p>Bilişim sistemlerine geçiş esnasında yapılacak çalışmalar bütünüdür. Sistemin neden gerektiği ve oluru incelenir.</p>
+    
+    <h3>Fizibilite Çalışmaları:</h3>
+    <ul>
+        <li><strong>Kurumsal/Kültürel:</strong> Personelin ve şirketin değişime hazır olup olmadığı.</li>
+        <li><strong>Teknolojik:</strong> İstenilen yapının teknolojik olanaklarla yapılıp yapılamayacağı.</li>
+        <li><strong>Yasal:</strong> Sistemin ilgili kanun ve mevzuatlara uygunluğu.</li>
+        <li><strong>Finansal (Ekonomik):</strong> Gelir-gider dengesi. <em>Geliştirme giderleri (sıfırıncı yıl - maaşlar, yazılım lisansı vb.)</em> ve <em>Sürekli Giderler (işletim aşaması - elektrik, bakım, destek vb.)</em> olarak ayrılır.</li>
+    </ul>
+
+    <h3>Zaman Planlaması</h3>
+    <ul>
+        <li><strong>Gantt Şeması:</strong> Faaliyetleri zaman barı (çubuk) ile basitçe ve anlaşılır şekilde gösterir.</li>
+        <li><strong>PERT / CPM:</strong> Kritik yolu bulur ve en uzun süreyi hesaplayarak proje darboğazlarını gösterir. Faaliyetlerin birbirine bağımlılığı net olarak görünür.</li>
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Mühendisliği - Grup 3 Sınav Notları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --correct-color: #10b981;
+            --wrong-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 100%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 50% 100%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            border-bottom: 2px solid rgba(147, 197, 253, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .notes-section, .quiz-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #bfdbfe;
+        }
+
+        /* Quiz Styles */
+        .question-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--correct-color);
+            color: #a7f3d0;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--wrong-color);
+            color: #fecaca;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .result-container {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            display: none;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Yazılım Mühendisliği - Vize Sınavı Hazırlık Notları (Grup 3)</h1>
+    <p style="text-align:center; color:#94a3b8; margin-bottom: 40px;">Gereksinim Analizi ve Veri Akış Diyagramları (VAD) detaylı özeti ve interaktif testi</p>
+
+    <div class="notes-section">
+        <h2>Bölüm 1: Gereksinim (İster) Analizi ve Çözümleme</h2>
+        
+        <h3>1. Gereksinim (İster) Nedir?</h3>
+        <ul>
+            <li>Gerekli olan, istenen veya ihtiyaç duyulan özelliktir. Bir sistemin sağlaması gereken hizmetlerin ve işlevsel kısıtların tanımıdır.</li>
+            <li>Gereksinim mühendisliği; bu ihtiyaçların belirlenmesi, çözümlenmesi, belgelendirilmesi ve kontrol edilmesi sürecidir.</li>
+            <li>Gereksinimlerden kaynaklı hataların geç aşamalarda (örneğin tasarım veya test aşamasında) fark edilmesi, düzeltilme maliyetlerini çok <span class="highlight">yüksek</span> hale getirir.</li>
+        </ul>
+
+        <h3>2. İşlevsel (Functional) ve İşlevsel Olmayan (Non-Functional) Gereksinimler</h3>
+        <ul>
+            <li><strong>İşlevsel Gereksinimler:</strong> Sistemin "ne" yapacağını (girdiler, çıktılar, işlemler) tanımlar. Örneğin: "Kullanıcı sisteme şifreyle girecek." veya "Sistem bordro çıktısı verecek."</li>
+            <li><strong>İşlevsel Olmayan Gereksinimler:</strong> Sistemin kısıtlarını ve kalite parametrelerini (Performans, Güvenlik, Erişilebilirlik, Taşınabilirlik, Hız, Hafıza vb.) belirler. Örneğin: "Sistem en geç 2 saniyede cevap verecek" veya "W3C standartlarına uyacak".</li>
+            <li>İşlevsel olmayan bir gereksinim, işlevsel bir gereksinim doğurabilir (Örn: Güvenlik için 'oturum yönetimi' gibi işlevlerin eklenmesi). Bu ikisi arası keskin çizgilerle ayrılmayabilir.</li>
+            <li><span class="highlight">Ölçülebilirlik:</span> İşlevsel olmayan gereksinimlerin "doğruluğunun sınanabilecek şekilde" (ölçülebilir metriklerle) yazılması çok önemlidir. (Örn: "Sistem hızlı çalışacak" YERİNE "Sistem 1 saniyede tepki verecek" yazılmalıdır).</li>
+        </ul>
+
+        <h3>3. Gereksinim Düzeyleri</h3>
+        <ul>
+            <li><strong>Kullanıcı Gereksinimleri:</strong> Doğal dille, müşterilerin anlayabileceği şekilde ifade edilen kısıt ve servislerdir.</li>
+            <li><strong>Sistem Gereksinimleri:</strong> Geliştiriciler için yazılan, detaylı, yapısal belge olup, sözleşmenin bir parçasıdır.</li>
+            <li><strong>Uygulama Alanı (Domain) İsterleri:</strong> İşin doğasından (kullanım ortamından, standartlardan) gelen gereksinimlerdir. Sağlanmazsa sistem çalışamaz.</li>
+        </ul>
+
+        <h3>4. Gereksinim Geçerleme (Validation)</h3>
+        <ul>
+            <li>Müşterinin istediği sistemin tanımlandığını güvence altına alır. Yöntemleri:</li>
+            <li><span class="highlight">Gözden geçirme (Inspection/Review):</span> Gereksinimlerin takımca okunup tam, doğru, tutarlı ve test edilebilir olup olmadığının denetlenmesidir.</li>
+            <li><span class="highlight">Prototip Oluşturma:</span> Çalışan taslak üzerinden kontrol.</li>
+            <li><span class="highlight">Test Durumu Geliştirme:</span> Test edilebilirliği kontrol etmek için.</li>
+        </ul>
+
+        <h3>5. Doğal Dil Kullanımı ve Alternatifleri</h3>
+        <ul>
+            <li>Doğal dille yazım müşteriyle iletişim için elzemdir ancak <span class="highlight">Muğlaklık (Ambiguity)</span>, aşırı esneklik ve modülerliğin olmaması gibi ciddi problemleri vardır. Aynı cümleyi kullanıcı farklı, geliştirici farklı yorumlayabilir.</li>
+            <li><strong>Alternatifler:</strong> Yapısal doğal dil (formlar, şablonlar), Grafiksel Gösterim (UML diyagramları), Matematiksel Tanımlama (Z gösterimi).</li>
+        </ul>
+
+        <h3>6. UML ve Use Case (Kullanım Senaryosu)</h3>
+        <ul>
+            <li><strong>Use Case (Kullanım Senaryosu):</strong> Sistemin dışarıdan görünen davranışını (black-box) ve sistem-kullanıcı etkileşimini tanımlar. Sistemin "nasıl" kodlanacağı veya iç yapısıyla <u>ilgilenmez</u>. Sadece kullanıcıya artı değer katan "ne" yapılacağına odaklanır.</li>
+            <li>Use Case elemanları: <strong>Aktör</strong> (kullanıcılar) ve <strong>Use-case</strong> (desteklenen işler).</li>
+            <li><span class="highlight">Includes:</span> Bir use case'in davranışının diğerinin içine dahil edilmesi zorunluluğudur.</li>
+            <li><span class="highlight">Extends:</span> Ana use case'den farklı, alternatif veya opsiyonel özellikleri (istisnai durumları) ifade eder.</li>
+        </ul>
+
+        <h2>Bölüm 2: Veri Akış Diyagramları (VAD / DFD)</h2>
+
+        <h3>1. VAD Nedir ve Ne İşe Yarar?</h3>
+        <ul>
+            <li>Bilgi sisteminde verinin girişten çıkışa kadar nasıl aktığını, dönüştüğünü ve fonksiyonların (süreçlerin) neler olduğunu gösteren grafiksel tekniktir. Hem çözümlemede hem tasarımda kullanılır.</li>
+            <li><strong>GÖSTERDİKLERİ:</strong> Süreçleri, veri depolarını, dış birimleri ve veri akışını gösterir. Yukarıdan aşağıya (top-down) ayrıştırma yapar.</li>
+            <li><strong>GÖSTERMEDİKLERİ:</strong> Süreçlerin zamana bağlı durumunu (zamanlama), kendi aralarındaki karar ilişkisini (if-else mantığı, döngüler) ve kodlama ayrıntılarını <u>göstermez</u>.</li>
+        </ul>
+
+        <h3>2. VAD Simgeleri (Elemanları)</h3>
+        <ul>
+            <li><strong>Dış Varlık (External Entity):</strong> Veri üreten (kaynak) veya veri alan (hedef) dış faktörler (Örn: Öğrenci, Müşteri).</li>
+            <li><strong>İşlem / Süreç (Process):</strong> Veriyi dönüştüren eylemler. Mutlaka bir fiil/eylem içerir (Örn: Maaş Hesapla).</li>
+            <li><strong>Veri Akışı (Data Flow):</strong> Verinin taşınmasıdır. Üzerinde sadece ISIM formatında veri yazar (Fiil yazmaz). Oklar hareket yönünü belirtir.</li>
+            <li><strong>Veri Deposu (Data Store):</strong> Verinin kalıcı veya geçici olarak saklandığı yerlerdir (Veritabanı, dosya).</li>
+        </ul>
+
+        <h3>3. VAD Çizim Kuralları (Kritik)</h3>
+        <ul>
+            <li>Bir işlemin sadece girişi (kara delik) veya sadece çıkışı (mucize) <span class="highlight">olamaz</span>. Çıkış üretebilmek için yeterli giriş olmalıdır.</li>
+            <li>Veri deposu bir dış varlıkla <span class="highlight">doğrudan</span> ilişki kuramaz (arada mutlaka işlem/süreç olmalıdır).</li>
+            <li>Veri depoları kendi aralarında da doğrudan ilişki kuramaz, aralarında işlem olmalıdır.</li>
+            <li>Veri akış oku <span class="highlight">çift yönlü Olamaz</span>. Karşılıklı veri akışı varsa iki farklı ok çizilmelidir.</li>
+            <li>Aynı işlemden çıkan aynı veri, farklı işlemlere gidiyorsa, çatal ok ile aynı yönde gösterilebilir.</li>
+            <li>Bir veri hiçbir işlemden geçmeden çıktığı yere doğrudan dönemez.</li>
+            <li>Süreç hikayesi gramer olarak ayrıştırılır: Fiiller = Süreçler, İsimler = Dış Varlık/Depo/Veri.</li>
+        </ul>
+
+        <h3>4. VAD Düzeyleri (Seviyeleri)</h3>
+        <ul>
+            <li><span class="highlight">Seviye 0 (Kapsam Diyagramı - Context Diagram):</span> Tüm sistem tek bir balon (süreç) olarak gösterilir. Sistemin dış dünyayla (dış varlıklar) olan veri alışverişini temsil eder. İçerideki veri depolarını göstermez.</li>
+            <li><span class="highlight">Seviye 1:</span> Seviye 0'daki tek balonun parçalanarak ana süreçlerin (5-6 süreç) ve ana veri depolarının gösterildiği detaylı şemadır.</li>
+            <li><span class="highlight">Seviye 2:</span> Seviye 1'deki karmaşık bir sürecin daha alt fonksiyonlara ayrıştırılmış halidir.</li>
+        </ul>
+
+        <h3>5. Genişletilmiş VAD (Gerçek Zamanlı Sistemler İçin)</h3>
+        <ul>
+            <li>Gerçek zamanlı/kontrol sistemleri için VAD genişletilmiştir.</li>
+            <li><strong>Denetim Süreci (Control Process):</strong> Dış etkileşimden denetim (mantıksal/boolean) işareti alan ve tetikleme yapan süreç.</li>
+            <li><strong>Sürekli Veri Akışı:</strong> Kesintisiz, sürekli okunan (sensör verisi gibi) veri akışıdır (çift başlı/farklı çizgi okla gösterilir).</li>
+            <li><strong>Denetim Akışı:</strong> Ayrık, bool değer taşıyan kontrol tetikleyicisidir (Kesikli çizgi).</li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Sınav Simülasyonu - 25 Soru (Grup 3 Konuları)</h2>
+        <div id="quiz-container">
+            <!-- Questions will be injected by JavaScript -->
+        </div>
+        <button class="btn" id="submit-btn" onclick="calculateScore()">Sınavı Bitir ve Sonucu Gör</button>
+        <div id="result" class="result-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Bir yazılım sisteminde gereksinimlerden kaynaklanan hataların sistemin tasarım veya test aşamasında fark edilmesinin en temel sonucu nedir?",
+            options: [
+                "A) Hataların düzeltilmesinin çok kolay olması",
+                "B) Hataların düzeltilme maliyetlerinin (cost) oldukça yüksek olması",
+                "C) Müşterinin yazılımı anında kabul etmesi",
+                "D) Kodlama sürecinin hemen bitmesi",
+                "E) Hata ayıklamanın otomatik araçlarla yapılması"
+            ],
+            answer: 1,
+            explanation: "Gereksinim hatalarını sonradan düzeltmek, mimariyi ve kodları değiştirmeyi gerektirdiği için maliyeti en yüksek hatalardır."
+        },
+        {
+            q: "2. 'Sistem, kullanıcı şifrelerini SHA-256 algoritması ile veritabanında saklayacaktır.' şeklindeki bir tanımlama aşağıdaki gereksinim türlerinden hangisine örnektir?",
+            options: [
+                "A) İşlevsel (Functional) Gereksinim",
+                "B) Kullanıcı (User) Gereksinimi",
+                "C) İşlevsel Olmayan (Non-Functional) Gereksinim",
+                "D) Arayüz Gereksinimi",
+                "E) Etik Gereksinim"
+            ],
+            answer: 2,
+            explanation: "Güvenlik, performans, standartlara uyum gibi kısıtlamalar İşlevsel Olmayan (Non-Functional) kalite gereksinimleridir."
+        },
+        {
+            q: "3. 'Sistemin kullanımı çok kolay olacak ve hatalar en aza indirgenecek.' şeklindeki bir gereksinim tanımıyla ilgili en büyük problem nedir?",
+            options: [
+                "A) Performans ile çelişmesi",
+                "B) Doğal dil kullanılmaması",
+                "C) Çok fazla teknik detaya girmesi",
+                "D) Ölçülebilir (metric) ve doğruluğunun net bir şekilde sınanabilir olmaması (Muğlaklık)",
+                "E) Uygulama alanı kısıtı içermesi"
+            ],
+            answer: 3,
+            explanation: "İşlevsel olmayan gereksinimler (hız, kullanım kolaylığı vb.) test edilebilir rakamlar ve net metriklerle yazılmalıdır. Aksi halde 'kolaylık' yoruma açıktır."
+        },
+        {
+            q: "4. Doğal dille yazılan gereksinim belgelerinde en sık karşılaşılan, aynı cümlenin geliştirici ve müşteri tarafından farklı yorumlanmasına sebep olan sorun aşağıdakilerden hangisidir?",
+            options: [
+                "A) Aşırı kodlama içermesi",
+                "B) Muğlaklık (Ambiguity)",
+                "C) Performans düşüklüğü",
+                "D) Çok modüler olması",
+                "E) Matematiksel sembollerin zorluğu"
+            ],
+            answer: 1,
+            explanation: "Doğal dilin en büyük problemi kelimelerin çift anlamlı veya yoruma açık olması yani muğlaklığıdır."
+        },
+        {
+            q: "5. UML Kullanım Senaryosu (Use-Case) yaklaşımı için aşağıdakilerden hangisi YANLIŞTIR?",
+            options: [
+                "A) Sistem-kullanıcı etkileşimini tanımlar.",
+                "B) Sistemin işlevlerini dışarıdan görünen davranışlarıyla (black-box) ele alır.",
+                "C) Sistemin fonksiyonlarını 'nasıl' yapacağını ve 'nasıl' kodlanacağını detaylıca anlatır.",
+                "D) Kullanıcı kılavuzlarını ve test durumlarını yazarken başlangıç noktasıdır.",
+                "E) Kullanıcıların ihtiyaç duymadığı özellikleri tasarlamamızı engeller."
+            ],
+            answer: 2,
+            explanation: "Use Case, sistemin 'nasıl' çalışacağını değil, dışarıdan kullanıcıya 'ne' sunacağını (black-box yaklaşımı) tanımlar."
+        },
+        {
+            q: "6. Bir Use Case diyagramında, bir kullanım senaryosunun (A) çalışabilmesi için başka bir senaryonun (B) davranışını zorunlu olarak çağırması/içermesi durumunda aralarındaki ilişki hangisidir?",
+            options: [
+                "A) Extends",
+                "B) Includes",
+                "C) Inherits",
+                "D) Generalization",
+                "E) Aggregation"
+            ],
+            answer: 1,
+            explanation: "Bir senaryo çalışırken diğerini kesinlikle çalıştırıyorsa (örneğin Para Çekme işlemi mutlaka Şifre Kontrolü işlemini içeriyorsa) bu 'Includes' ilişkisidir."
+        },
+        {
+            q: "7. Veri Akış Diyagramları (VAD / DFD) aşağıdakilerden hangisini GÖSTERMEZ?",
+            options: [
+                "A) Sisteme bilgi sağlayan dış birimleri",
+                "B) Verinin nerede kalıcı olarak depolandığını",
+                "C) Hangi fonksiyonların (süreçlerin) veriyi dönüştürdüğünü",
+                "D) Süreçlerin zamana bağlı çalışma sırasını ve içlerindeki karar algoritmalarını (if-else)",
+                "E) Bilginin sistem içindeki hareketini"
+            ],
+            answer: 3,
+            explanation: "VAD, zamanlamayı (timing) ve karar mekanizmalarını (mantıksal akış / if-else) GÖSTERMEZ. Sadece verinin nereden çıkıp, nereden geçtiğini gösterir."
+        },
+        {
+            q: "8. Bir Veri Akış Diyagramında (VAD), sadece girişleri olan ve hiçbir çıktı üretmeyen bir Süreç (İşlem) tespit edilmiştir. VAD kurallarına göre bu duruma ne ad verilir ve doğru mudur?",
+            options: [
+                "A) Mucize (Miracle) - Doğrudur",
+                "B) Veri Deposu - Yanlıştır",
+                "C) Kara Delik (Black hole) - Yanlıştır",
+                "D) Geri Besleme - Doğrudur",
+                "E) Dış Varlık - Doğrudur"
+            ],
+            answer: 2,
+            explanation: "Hiç çıkışı olmayan işleme kara delik (black hole) denir ve VAD çizim kuralı ihlalidir."
+        },
+        {
+            q: "9. VAD kurallarına göre aşağıda verilen ilişki/bağlantı eşleşmelerinden hangisi KESİNLİKLE YANLIŞTIR?",
+            options: [
+                "A) Süreç -> Süreç",
+                "B) Dış Varlık -> Süreç",
+                "C) Veri Deposu -> Süreç",
+                "D) Süreç -> Veri Deposu",
+                "E) Dış Varlık -> Veri Deposu"
+            ],
+            answer: 4,
+            explanation: "Bir dış varlık bir veri deposuna doğrudan erişemez veya yazamaz. Arada mutlaka bir işlem (süreç) modülü olmalıdır."
+        },
+        {
+            q: "10. Bir sistemin dış dünyayla olan veri alışverişini göstermek amacıyla tüm sistemi tek bir süreç (balon) olarak çizen, en üst düzey (en soyut) veri akış diyagramına ne ad verilir?",
+            options: [
+                "A) Seviye 1 VAD",
+                "B) Kapsam Diyagramı (Seviye 0 VAD)",
+                "C) Durum Geçiş Diyagramı",
+                "D) Seviye 2 VAD",
+                "E) Entity Relationship (ER) Diyagramı"
+            ],
+            answer: 1,
+            explanation: "Seviye 0 (Context/Kapsam Diyagramı) sistemi tek bir işlem gibi gösterir ve içerideki veri depolarını vs. saklar. Sadece dış çevreyle iletişimi çizer."
+        },
+        {
+            q: "11. 'Kütüphane uygulamasında Z39.50 standardı esas alınacaktır.' şeklindeki bir gereksinim aşağıdaki düzeylerden hangisine uyar?",
+            options: [
+                "A) Kullanıcı Nitelik İsteri",
+                "B) Performans İsteri",
+                "C) Arayüz İsteri",
+                "D) Uygulama Alanı İsteri (Domain Requirement)",
+                "E) Etik İster"
+            ],
+            answer: 3,
+            explanation: "Kullanım alanının veya endüstrinin kendine has kuralları veya standartları (Z39.50 protokolü gibi) Uygulama Alanı (Domain) gereksinimidir."
+        },
+        {
+            q: "12. VAD oluşturulurken metin tabanlı (hikaye) bir gereksinim analizinden yola çıkılacaksa, metindeki hangi kelime grupları genellikle 'Süreç/İşlem' (Balon) olarak modellenir?",
+            options: [
+                "A) Sıfatlar",
+                "B) İsimler",
+                "C) Zamirler",
+                "D) Fiiller / Eylemler",
+                "E) Bağlaçlar"
+            ],
+            answer: 3,
+            explanation: "VAD çıkarma kuralında; cümledeki Fiiller (eylemler) süreçleri/işlemleri temsil eder. İsimler ise varlık veya veridir."
+        },
+        {
+            q: "13. Veri Akış Diyagramı (VAD) üzerindeki okların üzerine yazılacak olan ifadelerle ilgili kurallardan hangisi doğrudur?",
+            options: [
+                "A) Sadece fiil formatında olmalıdır (örn: 'hesapla').",
+                "B) Okların üzerine hiçbir şey yazılmaz.",
+                "C) Sadece isim (nesne) formatında olmalıdır (örn: 'fatura bilgisi').",
+                "D) Hem okların içine hem süreçlerin içine fiil yazılmalıdır.",
+                "E) Verinin veritabanındaki boyutu (byte cinsinden) yazılmalıdır."
+            ],
+            answer: 2,
+            explanation: "Veri akış oklarının üzerine sadece taşınan verinin 'ismi' yazılır, işlem (fiil) yazılmaz."
+        },
+        {
+            q: "14. İki süreç (işlem) arasında karşılıklı olarak veri alışverişi varsa (A'dan B'ye ve B'den A'ya), bu VAD üzerinde nasıl gösterilmelidir?",
+            options: [
+                "A) İki tarafında da ok ucu olan tek bir çizgi ile",
+                "B) Araya bir dış varlık konularak",
+                "C) Ok kullanmadan, sadece çizgi ile",
+                "D) Farklı tek yönlü iki ayrı ok çizilerek",
+                "E) Veri deposu üzerinden tek yönlü ok ile"
+            ],
+            answer: 3,
+            explanation: "VAD kuralı: Veri akış oku çift yönlü olamaz. Karşılıklı akış varsa, giden ve gelen için iki ayrı tek yönlü ok çizilmelidir."
+        },
+        {
+            q: "15. Gereksinim mühendisliğinde yer alan, yazılan gereksinimlerin ilgili paydaşlar tarafından sistematik olarak incelenip analiz edilmesini (tamlık, tutarlılık kontrolü) sağlayan Geçerleme (Validation) tekniğine ne ad verilir?",
+            options: [
+                "A) Prototip Oluşturma",
+                "B) Gözden Geçirme (Inspection/Review)",
+                "C) Test Durumu Geliştirme",
+                "D) VAD Çizimi",
+                "E) Kod İncelemesi"
+            ],
+            answer: 1,
+            explanation: "Gözden Geçirme (Review), paydaşların bir araya gelip yazılan ister belgesini kelime kelime tartışıp hataları bulması işlemidir."
+        },
+        {
+            q: "16. Gerçek zamanlı ve kontrol sistemlerinin analizi için genişletilen VAD'larda (Extended DFD), boolean (mantıksal 1/0) ya da tetikleyici bir olayı taşıyan ok tipine ne ad verilir?",
+            options: [
+                "A) Sürekli Veri Akışı",
+                "B) Veri Deposu Oku",
+                "C) Denetim Akışı (Control Flow)",
+                "D) Süreç Akışı",
+                "E) Çift başlı ok"
+            ],
+            answer: 2,
+            explanation: "Denetim akışı (Control flow), veriyi değil bir kontrol/tetikleme bilgisini (discrete/boolean) taşır ve genelde kesikli çizgi ile gösterilir."
+        },
+        {
+            q: "17. Bir UML Use Case diyagramında 'Kullanıcı'yı (sistemi kullanan kişi veya sistemi tetikleyen dış sistem) temsil eden kavrama ne ad verilir?",
+            options: [
+                "A) Class",
+                "B) Process",
+                "C) Actor (Aktör)",
+                "D) Entity",
+                "E) Interface"
+            ],
+            answer: 2,
+            explanation: "Sistemi dışarıdan tetikleyen veya kullanan rol/kavram Use Case terminolojisinde 'Aktör' olarak adlandırılır."
+        },
+        {
+            q: "18. Aşağıdakilerden hangisi bir 'İşlevsel (Functional) Gereksinim' örneğidir?",
+            options: [
+                "A) Sistem, aynı anda 10.000 kullanıcının erişimine dayanabilmelidir.",
+                "B) Kullanıcı parolaları veritabanında şifrelenerek tutulacaktır.",
+                "C) Kullanıcı sepete eklediği ürünlerin toplam fiyatını kredi kartı ile ödeyebilmelidir.",
+                "D) Arayüz HTML5 standartlarına uygun olmalıdır.",
+                "E) Yazılım C++ dili ile geliştirilmelidir."
+            ],
+            answer: 2,
+            explanation: "Ödeme işlemi yapmak sistemin doğrudan bir fonksiyonu/özelliği (işlev) dir. Diğerleri güvenlik, performans, arayüz veya uygulama kısıtlarıdır (non-functional)."
+        },
+        {
+            q: "19. Aşağıdaki VAD eşleşmelerinden hangisinde yapılabilecek işlem KESİNLİKLE DOĞRUDUR (kural ihlali içermez)?",
+            options: [
+                "A) Dış varlık ile başka bir dış varlık doğrudan birbirine veri gönderir.",
+                "B) Veri deposu ile başka bir veri deposu arasına ok çizilir.",
+                "C) Süreçten dış varlığa ve dış varlıktan sürece veri okları çizilir.",
+                "D) Süreçten sadece çıkan oklar bulunur, giriş oku bulunmaz.",
+                "E) Dış varlık doğrudan veri deposuna veri yazar."
+            ],
+            answer: 2,
+            explanation: "Süreç ile Dış Varlık arasında (iki yönde de) veri alışverişi olabilir, bu VAD kurallarına tamamen uygundur."
+        },
+        {
+            q: "20. 'Sistem Gereksinimleri' belgesi genel olarak kimin okuması ve faydalanması hedeflenerek yazılır?",
+            options: [
+                "A) Sadece kurumun CEO'su",
+                "B) Son kullanıcılar (Müşteriler) ve Pazarlama ekipleri",
+                "C) Yazılım Geliştiriciler (Mühendisler), Tasarımcılar ve Mimarlar",
+                "D) Sadece donanım üreticileri",
+                "E) Sistem yöneticileri"
+            ],
+            answer: 2,
+            explanation: "Sistem gereksinimleri, kullanıcı gereksinimlerinin aksine, çok detaylı ve teknik bir yapıdadır. Doğrudan yazılımı üretecek teknik ekip (geliştiriciler) için hazırlanır."
+        },
+        {
+            q: "21. Bir VAD'de, bir verinin (aynı yapıda) bir işlemden çıkıp eşzamanlı olarak farklı iki işlem birimine gönderilmesini göstermek için aşağıdakilerden hangisi kullanılır?",
+            options: [
+                "A) Veri deposu kullanmak zorunludur.",
+                "B) Çift başlıklı tek bir ok kullanılır.",
+                "C) Aynı yöne doğru uçları çatallanan (iki uçlu) ok çizilebilir.",
+                "D) Veri tekrar dış varlığa gönderilip alınmalıdır.",
+                "E) Bir veri aynı anda iki işleme kesinlikle gönderilemez."
+            ],
+            answer: 2,
+            explanation: "Eğer birebir aynı veri, iki farklı sürece kopyalanıyorsa/gidiyorsa, tek bir çizgi çizilip ucu çatallandırılarak gösterilebilir."
+        },
+        {
+            q: "22. Gereksinim Geçerleme aşamasındaki 'Tamlık (Completeness)' kavramı ne anlama gelir?",
+            options: [
+                "A) Gereksinimlerin birbiriyle çelişmemesidir.",
+                "B) Sistemin, müşterinin beklediği TÜM özellikleri eksiksiz olarak tanımlamış olmasıdır.",
+                "C) Gereksinim metninin dilbilgisi hatalarından arınmış olmasıdır.",
+                "D) Kodlama sürecinin tam olarak bitmiş olmasıdır.",
+                "E) Gereksinimlerin çok kısa cümlelerle yazılmasıdır."
+            ],
+            answer: 1,
+            explanation: "Tamlık (Completeness); hiçbir isteri atlamamak, beklenen her şeyi dokümana dahil etmektir. Birbiriyle çelişmeme ise Tutarlılık (Consistency) dir."
+        },
+        {
+            q: "23. UML (Unified Modeling Language) için aşağıdakilerden hangisi DOĞRUDUR?",
+            options: [
+                "A) Sadece C++ ve Java projeleri için kullanılabilen kısıtlı bir dildir.",
+                "B) Geliştirme sürecinin hangi adımlarında diyagramların zorunlu olarak çizileceğini dayatan bir metodolojidir.",
+                "C) Yazılım ürünlerinin gösterimi, görselleştirilmesi ve belgelendirilmesi için standart, süreçten bağımsız bir dildir.",
+                "D) Sistemin çalışmasını sağlayan bir programlama dilidir.",
+                "E) Doğal dil sorunlarını çözmek için hiç tercih edilmeyen eski bir yöntemdir."
+            ],
+            answer: 2,
+            explanation: "UML, yazılımı görselleştirmek için bir standarttır ancak sana işi 'nasıl veya hangi sırada' yapacağını dikte etmez (Süreç bağımsızdır)."
+        },
+        {
+            q: "24. VAD oluşturulurken 'Seviye 1' diyagramında ortalama olarak kaç adet ana süreç (balon) bulunması ideal kabul edilir?",
+            options: [
+                "A) 1 adet",
+                "B) 5 - 6 adet",
+                "C) 50 - 60 adet",
+                "D) 100 - 200 adet",
+                "E) 0 adet"
+            ],
+            answer: 1,
+            explanation: "Seviye 1'de okunabilirliği korumak için sistemin ana alt fonksiyonları olarak 5 ya da 6 balon bulunur. Daha detayı gerekiyorsa alt seviyelere (Seviye 2 vb.) inilir."
+        },
+        {
+            q: "25. Gereksinimlerin belirlenmesi sürecinde, sistemden doğrudan davranış olarak beklenmeyen, yazılımın kullanım alanından, standartlardan veya hukuki sebeplerden doğan isterlere ne denir?",
+            options: [
+                "A) Kullanıcı İsterleri",
+                "B) Etkileşim İsterleri",
+                "C) Performans İsterleri",
+                "D) Uygulama Alanı (Domain) İsterleri",
+                "E) Mucize İsterler"
+            ],
+            answer: 3,
+            explanation: "Telif kısıtlamaları, muhasebe yasaları, tıbbi cihaz standartları gibi işin yapıldığı sahadan (alandan) zorunlu olarak gelen isterler Domain Requirements'tır."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-container';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.q;
+        qDiv.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, optIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.textContent = opt;
+            optDiv.onclick = () => selectOption(index, optIndex, optDiv);
+            optionsDiv.appendChild(optDiv);
+        });
+
+        qDiv.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'feedback-' + index;
+        feedbackDiv.className = 'feedback';
+        qDiv.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qDiv);
+    });
+
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function selectOption(qIndex, optIndex, element) {
+        const options = element.parentElement.children;
+        for(let i=0; i<options.length; i++) {
+            options[i].classList.remove('selected');
+        }
+        element.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const feedback = document.getElementById('feedback-' + index);
+            const optionsDiv = feedback.parentElement.querySelector('.options');
+            const options = optionsDiv.children;
+
+            // Reset previous styles
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.remove('correct', 'wrong');
+            }
+            feedback.className = 'feedback';
+
+            if (userAnswers[index] === q.answer) {
+                score++;
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "✅ Doğru! " + q.explanation;
+                feedback.classList.add('correct');
+            } else {
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('wrong');
+                }
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "❌ Yanlış. Doğru cevap: " + q.options[q.answer].split(')')[0] + "). " + q.explanation;
+                feedback.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = `Toplam Puanınız: ${score} / 25`;
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>

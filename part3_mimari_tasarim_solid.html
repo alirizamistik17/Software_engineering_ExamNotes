@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yazılım Mühendisliği Notları - Bölüm 3</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background-color: #fdfefe; }
+        h1 { color: #f39c12; text-align: center; border-bottom: 2px solid #e67e22; padding-bottom: 10px; }
+        h2 { color: #8e44ad; margin-top: 30px; border-left: 5px solid #8e44ad; padding-left: 10px; }
+        h3 { color: #1f618d; }
+        p, ul { background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .highlight { font-weight: bold; color: #c0392b; }
+    </style>
+</head>
+<body>
+
+    <h1>Yazılım Mühendisliği - Bölüm 3: Mimari Tasarım ve SOLID Prensipleri</h1>
+
+    <h2>1. Mimari Tasarım ve Görünümler</h2>
+    <p>Mimari tasarım, yazılım sisteminin genel yapısının ve bileşenlerinin iletişiminin belirlenmesidir. Kalite özellikleriyle (performans, ölçeklenebilirlik, sürdürülebilirlik) doğrudan ilişkilidir. Her mimari karar bir "trade-off" (ödünleşim) içerir (Örn: Verimi artıran mimari, maliyeti yükseltebilir).</p>
+    
+    <h3>4+1 Mimari Görünümler (Architectural Views) - Sommerville</h3>
+    <ul>
+        <li><strong>Mantıksal (Logical) Görünüm:</strong> Sistemin nesne ve sınıf düzeyindeki fonksiyonel iş mantığını gösterir (Örn: Kullanıcı Yönetimi sınıfı).</li>
+        <li><strong>Sıralama / Süreç (Process) Görünümü:</strong> Sistemin 'run-time' (çalışma zamanı) davranışını, eşzamanlılığı (concurrency) açıklar.</li>
+        <li><strong>Geliştirme (Development) Görünümü:</strong> Modüler yapıyı, paket ve yazılım iç organizasyonunu ifade eder.</li>
+        <li><strong>Fiziksel (Physical) Görünüm:</strong> Uygulamanın çalışacağı donanıma yerleşimini (Web server, DB Server vb.) açıklar.</li>
+        <li><strong>+1 (Senaryolar / Use Cases):</strong> Diğer dört görünümün geçerliliğini test etmek ve bağlamak için olay bağlantılarını yapar.</li>
+    </ul>
+
+    <h2>2. Kalite Özellikleri</h2>
+    <ul>
+        <li><strong>Scalability (Ölçeklenebilirlik):</strong> Sistemin artan yüke dayanabilmesidir. (Vertical: Donanım artırma, Horizontal: Sunucu sayısını artırma)</li>
+        <li><strong>Reliability (Güvenirlik):</strong> Sistemin hata toleransı(fault tolerance) ve erişilebilirliği ile kusursuz çalışmaya devam edebilmesidir.</li>
+        <li><strong>Performans:</strong> Sistemin cevap süresi(response time), işlem kapasitesi(throughput) gücüdür. Algoritma optimizasyonu vb.</li>
+        <li><strong>Security (Güvenlik):</strong> Sistemin CIA (Gizlilik, Bütünlük, Erişilebilirlik) kuralına uygun inşasıdır.</li>
+    </ul>
+
+    <h2>3. Mimari Örüntüler (Patterns)</h2>
+    <p>Mimari Örüntü, daha önce denenmiş, kanıtlanmış ortak iyi tasarım yaklaşımlarıdır.</p>
+    <ul>
+        <li><strong>Model-View-Controller (MVC):</strong> Model (İş mantığı), View (Arayüz), Controller (Akış denetimi) şeklinde sistemi 3 parçaya ayırarak birbirlerinden bağımsızlaştırır.</li>
+        <li><strong>Katmanlı (Layered) Mimari:</strong> Sistem fonksiyonlarını hiyerarşik katmanlara böler (Alt katman Database, üst katman Arayüz vb). Sadece komşu katmanlar iletişim halindedir.</li>
+        <li><strong>Repository (Depo) Mimari:</strong> Merkezi veritabanını merkeze oturtup alt sistemlerin o veriler ile haberleşmesini sağlayan büyük veri yönetim mimarisidir.</li>
+        <li><strong>İstemci-Sunucu (Client-Server):</strong> Hizmet veya kaynak sağlayan sunucu ile onlardan bağımsız hizmet isteyen client modüllerini ağ üzerinden bağlar.</li>
+        <li><strong>Pipe and Filter (Boru ve Filtre):</strong> Girdiyi belirli işlemlerden (filtre) geçirerek ardışıl çıktılara çevirir (kompilatör yapısı gibi). İnteraktif sistemlerde uygun değildir.</li>
+    </ul>
+
+    <h2>4. SOLID Tasarım Prensipleri</h2>
+    <p>Amaç sistemin zamanla sürdürülebilir(bakımı kolay), anlaşılır ve esnek kalmasıdır.</p>
+    <ul>
+        <li><strong>S - Single Responsibility Principle (Tek Sorumluluk):</strong> Bir sınıfın(veya modülün) sadece TEK BİR görevi olmalıdır. Değişmesi için tek bir nedeni olmalıdır.</li>
+        <li><strong>O - Open/Closed Principle (Açık/Kapalı):</strong> Sınıflar, arayüzler vb. "Gelişime açık", ancak "Değişime kapalı" olmalıdır. Yeni özellikler eklenebilmeli ancak mevcut kod bozulmamalıdır.</li>
+        <li><strong>L - Liskov Substitution Principle (Yerine Geçme):</strong> Üst sınıfın her nesnesi, alt sınıf nesnesi tarafından üstüne yazılamayacak hata üretmeden desteklenmelidir. "is-a" ilişkisi sahte olmamalıdır.</li>
+        <li><strong>I - Interface Segregation Principle (Arayüz Ayrımı):</strong> Çok büyük, kullanılmayan metotlar barındıran şişman(fat) arayüzler yerine; modül özelinde küçük ve spesifik arayüzler sunulmalıdır.</li>
+        <li><strong>D - Dependency Inversion Principle (Bağımlılığı Tersine Çevirme):</strong> Yüksek seviyeli modüller (örneğin işlem çekirdeği) düşük seviyeli detaylara(örneğin veritabanı sürücüsü) bağımlı OLMAMALIDIR. İkisi de soyutlamalara(Interface/Abstract) bağımlı olmalıdır.</li>
+    </ul>
+
+</body>
+</html>

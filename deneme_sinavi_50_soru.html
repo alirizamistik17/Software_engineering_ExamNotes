@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yazılım Mühendisliği Vize Deneme Sınavı (50 Soru)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background-color: #f5f6fa; }
+        h1 { color: #2f3640; text-align: center; border-bottom: 2px solid #353b48; padding-bottom: 10px; }
+        .question { background: #fff; padding: 15px; border-radius: 5px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .q-text { font-weight: bold; color: #192a56; }
+        .options { list-style-type: upper-alpha; margin-top: 10px; }
+        .options li { margin-bottom: 5px; }
+        .answer { color: #4cd137; font-weight: bold; margin-top: 10px; display: none; }
+        button { background-color: #0097e6; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 20px; }
+        button:hover { background-color: #00a8ff; }
+    </style>
+</head>
+<body>
+
+    <h1>Yazılım Mühendisliği - 50 Soruluk Vize Deneme Sınavı</h1>
+    <button onclick="document.querySelectorAll('.answer').forEach(el => el.style.display = 'block');">Cevap Anahtarını Göster</button>
+
+    <div class="question">
+        <div class="q-text">1. Yazılımın amacı nedir?</div>
+        <ul class="options">
+            <li>A) Makine kodlarını üretmek</li>
+            <li>B) Veriyi bilgiye dönüştürmek</li>
+            <li>C) Donanımın hızını artırmak</li>
+            <li>D) Bilgisayardaki tüm işlemleri durdurmak</li>
+            <li>E) Yeni bir bilgisayar mimarisi oluşturmak</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">2. Aşağıdakilerden hangisi yazılım mühendisliğinin anahtar öğelerinden biri değildir?</div>
+        <ul class="options">
+            <li>A) Araçlar</li>
+            <li>B) Yöntemler</li>
+            <li>C) Yordamlar</li>
+            <li>D) Üretim Cihazları</li>
+            <li>E) Görevler</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">3. Hangi yaşam döngüsü modeli, sistemin tam olarak bilinmediği durumlarda bir "taslak/ön-ürün" oluşturarak başlar?</div>
+        <ul class="options">
+            <li>A) Şelale (Waterfall)</li>
+            <li>B) Artırımlı (Incremental)</li>
+            <li>C) Prototipleme</li>
+            <li>D) Kanban</li>
+            <li>E) Scrum</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">4. Spiral modelde, klasik modellerden farklı olarak yer alan ve "en belirgin özelliği" olan aşama hangisidir?</div>
+        <ul class="options">
+            <li>A) Kodlama</li>
+            <li>B) Gereksinim</li>
+            <li>C) Bakım</li>
+            <li>D) Risk Analizi</li>
+            <li>E) Sistem Testi</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">5. V süreç modelinde sağ taraf (yukarıya doğru çıkan kısım) hangi işlemlerden oluşur?</div>
+        <ul class="options">
+            <li>A) Kodlama işlemleri</li>
+            <li>B) Tasarım işlemleri</li>
+            <li>C) Üretim işlemleri</li>
+            <li>D) Sınama (Test) işlemleri</li>
+            <li>E) Bakım işlemleri</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">6. Aşağıdakilerden hangisi "Agile (Çevik) Manifesto" ilkelerinden biridir?</div>
+        <ul class="options">
+            <li>A) Detaylı belgelendirme, çalışan yazılıma tercih edilir.</li>
+            <li>B) Bireyler ve etkileşim, süreç ve araçlara tercih edilir.</li>
+            <li>C) Belirli bir plana uymak, değişikliklere uyum sağlamaya tercih edilir.</li>
+            <li>D) Sözleşme görüşmeleri, müşteri işbirliğine tercih edilir.</li>
+            <li>E) Ön tasarım her şeyin başıdır.</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">7. "Pair Programming, Sürekli Entegrasyon (CI), Test Öncelikli Geliştirme (TDD)" hangi çevik modelin tekniklerindendir?</div>
+        <ul class="options">
+            <li>A) Scrum</li>
+            <li>B) Kanban</li>
+            <li>C) Extreme Programming (XP)</li>
+            <li>D) Waterfall Model</li>
+            <li>E) RAD Model</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">8. Scrum içerisinde yer alan ve takımın dış engellerden korunmasını sağlayan, süreci yöneten rol hangisidir?</div>
+        <ul class="options">
+            <li>A) Product Owner (Ürün Sahibi)</li>
+            <li>B) Developer (Geliştirici)</li>
+            <li>C) Stakeholder (Paydaş)</li>
+            <li>D) Scrum Master</li>
+            <li>E) Manager (Yönetici)</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">9. Sistemin dış paydaşlar (kullanıcılar) ile nasıl etkileşime girdiğini ve sadece sistemi "Ne" yapacak olarak inceleyen UML diagramı hangisidir?</div>
+        <ul class="options">
+            <li>A) Class Diagram (Sınıf)</li>
+            <li>B) Sequence Diagram (Sıralı)</li>
+            <li>C) Use Case Diagram (Kullanım Senaryosu)</li>
+            <li>D) Activity Diagram (Etkinlik)</li>
+            <li>E) Deployment Diagram (Dağılım)</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">10. Use Case şemalarında iki kullanım durumu arasında zorunlu içerme (bir işlemin gerçekleşmeden önce diğerinin muhakkak olması) bağlantısı hangisidir?</div>
+        <ul class="options">
+            <li>A) &lt;&lt;extend&gt;&gt;</li>
+            <li>B) &lt;&lt;include&gt;&gt;</li>
+            <li>C) Association</li>
+            <li>D) Generalization</li>
+            <li>E) Realization</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">11. Aşağıdakilerden hangisi İşlevsel (Functional) Gereksinime örnektir?</div>
+        <ul class="options">
+            <li>A) Sistem arayüzü W3C standartlarına uygun olacaktır.</li>
+            <li>B) Sayfa yüklenme süresi maksimum 2 saniye olacaktır.</li>
+            <li>C) Veritabanı şifrelenmiş olarak saklanacaktır.</li>
+            <li>D) Müşteri havale veya kredi kartı ile ödeme yapabilecektir.</li>
+            <li>E) Yazılım C++ dili ile yazılacaktır.</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">12. "Arayüz yanıt süresi, sistemin anlık kaldırabileceği yük(WIP), taşınabilirlik" gibi ölçümler hangi kavramla açıklanır?</div>
+        <ul class="options">
+            <li>A) İşlevsel İsterler</li>
+            <li>B) Uygulama Alanı İsterleri</li>
+            <li>C) İşlevsel-Olmayan İsterler</li>
+            <li>D) Kurumsal Riskler</li>
+            <li>E) Yazılım Mimarisi</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">13. Veri Akış Diyagramı (VAD) çizerken aşağıdakilerden hangisi yapılamaz?</div>
+        <ul class="options">
+            <li>A) Dış varlıklardan süreçlere ok çizilmesi</li>
+            <li>B) Süreçten veri deposuna ok çizilmesi</li>
+            <li>C) Sadece girişi olan bir süreç (karadelik) çizilmesi</li>
+            <li>D) Veri deposundan sürece ok çizilmesi</li>
+            <li>E) Süreçten dış varlığa ok çizilmesi</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">14. VAD içindeki Seviye 0 modeli neyi ifade eder?</div>
+        <ul class="options">
+            <li>A) Test sonuçlarının akışını</li>
+            <li>B) Dış varlıkların veri depolarına direk erişimini</li>
+            <li>C) Hiçbir işlem yapılmayan sistemi</li>
+            <li>D) Sistemi bütünsel tek bir balon (kapsam modeli) olarak göstermeyi</li>
+            <li>E) Mimari yapının detayını</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">15. "Bir bilgisayar ağı projesi yapılırken kurumdaki personelin yeterliliği var mı, yapı bu projeyi kaldırır mı?" soruları hangi fizibilite türüdür?</div>
+        <ul class="options">
+            <li>A) Yasal Fizibilite</li>
+            <li>B) Finansal Fizibilite</li>
+            <li>C) Teknolojik Fizibilite</li>
+            <li>D) Zaman Fizibilitesi</li>
+            <li>E) Kurumsal ve Kültürel Fizibilite</li>
+        </ul>
+        <div class="answer">Cevap: E</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">16. Aşağıdakilerden hangisi Finansal Fizibilite içindeki "Sürekli Giderler" kalemlerinden biridir?</div>
+        <ul class="options">
+            <li>A) Projenin planlama toplantıları masrafı</li>
+            <li>B) Donanım satın alım giderleri</li>
+            <li>C) Kurulum sırasında yazılım lisans ücretleri</li>
+            <li>D) Bakım, elektrik, onarım, güncelleme masrafları</li>
+            <li>E) Sıfırıncı yıl personel alımı</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">17. Projenin faaliyetleri arasındaki en uzun süreli yolu belirleyen ve nerede zaman gecikmesi olmaması gerektiğini bulan planlama şeması/algoritması hangisidir?</div>
+        <ul class="options">
+            <li>A) Gantt Şeması</li>
+            <li>B) PERT / CPM (Kritik Yol Yöntemi)</li>
+            <li>C) Akış Şeması</li>
+            <li>D) Dağılım Çizelgesi</li>
+            <li>E) Kara Kutu Şeması</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">18. Sistemin bir ya da birkaç nesne (layer) olacak şekilde modüllere ayrıldığı, alt-veri ile üst-arayüz katmanlarının ayrıldığı genel mimari yapısı nedir?</div>
+        <ul class="options">
+            <li>A) Katmanlı (Layered) Mimari</li>
+            <li>B) Model-View-Controller (MVC)</li>
+            <li>C) Pipe and Filter</li>
+            <li>D) İstemci-Sunucu (Client-Server)</li>
+            <li>E) Spagetti Mimari</li>
+        </ul>
+        <div class="answer">Cevap: A</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">19. Model-View-Controller (MVC) örüntüsünde iş mantığı ve verinin bulunduğu kısıma ne ad verilir?</div>
+        <ul class="options">
+            <li>A) View</li>
+            <li>B) Repository</li>
+            <li>C) Controller</li>
+            <li>D) Model</li>
+            <li>E) Abstract</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">20. Tasarımın 4+1 görünüm modeline (Architectural Views) göre "Sistemin iş mantığını ve fonksiyonel bileşenlerini gösteren" görünüm türü hangisidir?</div>
+        <ul class="options">
+            <li>A) Fiziksel Görünüm (Physical View)</li>
+            <li>B) Geliştirme Görünümü (Development View)</li>
+            <li>C) İşlem/Süreç Görünümü (Process View)</li>
+            <li>D) Mantıksal Görünüm (Logical View)</li>
+            <li>E) Use Case Görünümü (+1)</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">21. SOLID prensiplerinden "S" harfi neyi ifade eder?</div>
+        <ul class="options">
+            <li>A) Sistem Güvenliğini (System Security)</li>
+            <li>B) Açık/Kapalı Prensibini (Systematic Opening)</li>
+            <li>C) Tek Sorumluluk Prensibi (Single Responsibility)</li>
+            <li>D) Sürdürülebilirlik Prensibi (Sustainability)</li>
+            <li>E) Yapısal Katı Prensibi (Solid Structure)</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">22. SOLID prensiplerindeki Açık/Kapalı Kuramı (Open/Closed Principle) neyi savunur?</div>
+        <ul class="options">
+            <li>A) Programın internete kapalı olmasını.</li>
+            <li>B) Sınıfların gelişime açık, ancak mevcut kodun değiştirilmesine kapalı olmasını.</li>
+            <li>C) Sınıf değişkenlerinin açık, metodların kapalı (private) olmasını.</li>
+            <li>D) Bir modülün tüm sistem erişimine kapalı olmasını.</li>
+            <li>E) Modüller arası iletişimin engellenmesini.</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">23. Yüksek seviye modüllerin düşük seviye teknolojiye/modüllere (örneğin spesifik bir veritabanı sürücüsüne) değil, soyutlamalara (interface vb.) bağlanması gerektiğini savunan SOLID prensibi hangisidir?</div>
+        <ul class="options">
+            <li>A) SRP (Single Responsibility)</li>
+            <li>B) OCP (Open/Closed)</li>
+            <li>C) LSP (Liskov Substitution)</li>
+            <li>D) ISP (Interface Segregation)</li>
+            <li>E) DIP (Dependency Inversion)</li>
+        </ul>
+        <div class="answer">Cevap: E</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">24. Bütün bilgi depolarının (database) merkezde yer aldığı ve tüm istemci alt sistemlerin verileri oradan okuyup yazdığı mimari örüntü hangisidir?</div>
+        <ul class="options">
+            <li>A) İstemci-Sunucu Mimari</li>
+            <li>B) Katmanlı Mimari</li>
+            <li>C) Veri Deposu (Repository) Mimarisi</li>
+            <li>D) Pipe and Filter Mimarisi</li>
+            <li>E) OOP Mimarisi</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">25. Yazılım gereksinim analizi yapılırken doğal dil kullanmanın sorunlarından (risklerinden) biri DEĞİLDİR?</div>
+        <ul class="options">
+            <li>A) Muğlaklık (Ambiguity)</li>
+            <li>B) Esneklik / Aşırı yorum</li>
+            <li>C) Herkes tarafından aynı ve %100 net algılanması</li>
+            <li>D) Modülerliğin olmayışı</li>
+            <li>E) Eksik / Unutulmuş teknik detaylar barındırması</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">26. Bir yazılım projesini gerçekleştirirken projenin mevcut çalışmalara engel olmayıp pilot bir alanda (Örn. tek şubede) uygulanıp tamamlandıktan sonra hatalarının ayıklanıp tüm yapıya yavaş yavaş uygulanması modeli nedir?</div>
+        <ul class="options">
+            <li>A) Şelale</li>
+            <li>B) V Modeli</li>
+            <li>C) Evrimsel Geliştirme (Evolutionary) Model</li>
+            <li>D) Ağ (Network) Modeli</li>
+            <li>E) Gantt Modeli</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">27. Yazılım geliştirmede sistemin çalışma kapasiteliğine, performansa, eşzamanlı kullanıma cevap verme oranına ne ad verilir?</div>
+        <ul class="options">
+            <li>A) Kullanılabilirlik (Usability)</li>
+            <li>B) Taşınabilirlik (Portability)</li>
+            <li>C) Ölçeklenebilirlik (Scalability)</li>
+            <li>D) Fizibilite (Feasibility)</li>
+            <li>E) Mantıksal Tasarım</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">28. Extreme Programming (XP)'nin özünde bulunan "Pair Programming" uygulamasının anlamı nedir?</div>
+        <ul class="options">
+            <li>A) İki ayrı yerde bağımsız ürün geliştirmek.</li>
+            <li>B) Bir bilgisayar iki monitör bağlamak.</li>
+            <li>C) İki geliştiricinin tek makinede yan yana birbirini denetleyerek kod yazması.</li>
+            <li>D) Projeye iki ayrı dil eklemek (C# + Java vb).</li>
+            <li>E) Bir kişinin kod yazıp diğerinin belge okuması.</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">29. Aşağıdakilerden hangisi VAD (Veri Akış Diyagramı) kurallarından biridir?</div>
+        <ul class="options">
+            <li>A) Her veri deposunun mutlaka bir işlemle bağının (okunun) olması gerekir.</li>
+            <li>B) Dış varlıklar ile veri depoları birbirlerine doğrudan veri yollar.</li>
+            <li>C) İşlemlerin ismi olmadan da bırakılabilir.</li>
+            <li>D) Sadece çıkışı olan (sihirli) işlemler çizilebilir.</li>
+            <li>E) Bir ok çift yönlü çizelebilir.</li>
+        </ul>
+        <div class="answer">Cevap: A</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">30. Kanban sürecinin odaklandığı asıl şey nedir?</div>
+        <ul class="options">
+            <li>A) Uzun ve katı planlar yapmak</li>
+            <li>B) İş yükünü (WIP) kısıtlayarak iş akışındaki darboğazları görüp mevcut işin bitirilmesine odaklanmak.</li>
+            <li>C) Mimarilerin 4+1 görünümünü çıkartmak</li>
+            <li>D) Güvenliği (Security) test etmek</li>
+            <li>E) Katmanlı mimari için sunucuları bağlamak</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">31. Güvenirlik (Reliability) kapsamındaki "Hata toleransı (Fault Tolerance)" nedir?</div>
+        <ul class="options">
+            <li>A) Sistemin kod hatası yapınca çökmesi.</li>
+            <li>B) Sistemin, oluşan bir donanım/yazılım hatasına rağmen beklenen davranışı kısmen/tamamen sürdürebilme yeteneği.</li>
+            <li>C) Sitenin siber saldırı engeli.</li>
+            <li>D) Ekranda hata mesajının Türkçe gösterilmesi.</li>
+            <li>E) Sadece güvenilir programcılarla çalışılması.</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">32. Yazılım Maliyetleri düşünüldüğünde, sistemin ürün yaşam döngüsündeki EN büyük maliyet kısmı genellikle hangisidir?</div>
+        <ul class="options">
+            <li>A) Gereksinim</li>
+            <li>B) Kodlama</li>
+            <li>C) Test (Sınama) ve Bakım/Sürdürülebilirlik</li>
+            <li>D) İlk Dağıtım</li>
+            <li>E) Personel Seçimi</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">33. "Borular ve Filtreler" (Pipe and Filter) mimarisi hakkında aşağıda verilenlerden hangisi doğrudur?</div>
+        <ul class="options">
+            <li>A) E-ticaret gibi interaktif sistemler için en iyi yöntemdir.</li>
+            <li>B) Katmanlı yapıya sahiptir ve arayüz barındırmak zorundadır.</li>
+            <li>C) İşlemsel sıralama yapar; bir filtreden geçen işlem boru vasıtasıyla diğerine veri aktarır (derleyiciler gibi).</li>
+            <li>D) Merkeze veri tabanını koyar.</li>
+            <li>E) Çevik gelişime uyumlu değildir, kullanımdan kalkmıştır.</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">34. IEEE ve ACM meslek kuruluşlarının ortak hazırladığı kodlarda (etik kurallarda), yazılım mühendislerinin kim ve ne yararına işlem yapması gerektiği bildirilmiştir?</div>
+        <ul class="options">
+            <li>A) Sadece kurumlarına</li>
+            <li>B) Sadece devletlere</li>
+            <li>C) Kamu ve insanlık yararına</li>
+            <li>D) Yalnızca çalıştıkları donanım uzmanlarına</li>
+            <li>E) Sadece kar eden kurumlara</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">35. Sistem analisti planlama yaparken neden gantt şemasına gerek duyar?</div>
+        <ul class="options">
+            <li>A) Kodu yazmayı hızlandırmak için</li>
+            <li>B) Hangi arayüzün daha güzel olduğunu tayin etmek için</li>
+            <li>C) İş ve zamanı çubuklar halinde somutça göstererek çalışanların durumu kolayca takip etmesini sağlamak için.</li>
+            <li>D) Sadece müşteriye şık bir sunum yapmak için</li>
+            <li>E) Donanım bütçesini belirlemek için</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">36. Bir projede "işlevsel gereksinim" olmayan fakat yazılımın yapısına kısıt koyan "Sistem sadece Linux tabanlı bir işletim sisteminde çalışmalıdır" kuralı neye girer?</div>
+        <ul class="options">
+            <li>A) Süreç gereksinimi</li>
+            <li>B) İşlevsel ister (Functional Request)</li>
+            <li>C) Kurumsal Kısıt / İşlevsel Olmayan İster (Non-functional)</li>
+            <li>D) Girdi kısıtı</li>
+            <li>E) Ağ Protokolleri</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">37. UML şemalarındaki "Activity Diagram (Aktivite/Etkinlik Diyagramı)" en çok hangi işleyişi modellemek için kullanılır?</div>
+        <ul class="options">
+            <li>A) Veritabanı (ER) tabloları ilişkilerini.</li>
+            <li>B) Sunucuya yüklenecek kütüphane dağılımını.</li>
+            <li>C) Flowchart misali süreç (iş, akış, dallanma, işlem) yönetimini.</li>
+            <li>D) Kod mimarilerini (katmanlarını).</li>
+            <li>E) Hataların nasıl test edildiğini.</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">38. Hangi proje metodu, yazılım geliştirme masraflarını önden kestirip bütçe (sabit maliyet) hesaplamada en çok zorluk çeker?</div>
+        <ul class="options">
+            <li>A) Şelale (Waterfall) Modeli</li>
+            <li>B) Araştırma Tabanlı / Çevik Modeller</li>
+            <li>C) V Modeli</li>
+            <li>D) Doğrusal Model</li>
+            <li>E) Plan Odaklı Sistemler</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">39. Gereksinim mühendisliğinde "Geçerleme" (Validation) işlemi neden yapılmalıdır?</div>
+        <ul class="options">
+            <li>A) Parayı erken tahsil etmek için.</li>
+            <li>B) Yazılım gereksinimlerinin müşterinin KESİN VE DOĞRU isteklerini formülize ettiğini test ederek hatalı üretime mani olmak için.</li>
+            <li>C) Hangi programlama dilinin seçileceğini bulmak için.</li>
+            <li>D) Arayüz rengine karar vermek için.</li>
+            <li>E) Gantt şeması çizmek için.</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">40. Bir uygulamanın eşzamanlı olarak aynı saniyede 1 milyon isteğe cevap sağlamasına yönelik sunucu sistemindeki geliştirmelere ne ad verilir?</div>
+        <ul class="options">
+            <li>A) Güvenlik Yükseltmesi (Security By Design)</li>
+            <li>B) Maintainability (Bakım yapılabilme)</li>
+            <li>C) Ölçeklendirme (Horizontal Scaling vb.)</li>
+            <li>D) Şifreleme</li>
+            <li>E) Yeniden düzenleme (Refactoring)</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">41. Extreme Programming (XP)'ye has olan "TDD (Test-Driven Development)" kavramı ne demektir?</div>
+        <ul class="options">
+            <li>A) Kod geliştirildikten sonra test yazmak</li>
+            <li>B) Özellik kodunu geliştirmeden ÖNCE, ne beklendiğini test eden test metodunu (algoritmasını) yazmak.</li>
+            <li>C) Program çıkarken son kullanıcının yaptığı tıklama testi</li>
+            <li>D) Teslim etmeden hemen önceki müşteri onayı</li>
+            <li>E) Sınıf sayısı kadar test uzmanı kiralama</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">42. SOLID içindeki Interface Segregation (Arayüz Ayrımı) prensibi hangi olguyu eleştirir ve düzeltir?</div>
+        <ul class="options">
+            <li>A) Yüksek seviye bağımlılıkları</li>
+            <li>B) Bir sınıfın işini yapamamasını</li>
+            <li>C) Değişime kapalı olması durumlarını</li>
+            <li>D) "Şişirilmiş(Fat) ve kullanılmayan metodlarla doldurulmuş" dev arayüzleri</li>
+            <li>E) Donanım gücünün yetmemesini</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">43. Çevik yazılım geliştirmede (Agile) gereksinimler müşteriye ne şekilde hikayeelendirilip yazılır?</div>
+        <ul class="options">
+            <li>A) Use Case spesifikasyonlarıyla (Kullanım Senaryoları - User Stories)</li>
+            <li>B) ER (Ağ) diyagramlarıyla</li>
+            <li>C) 100 sayfalık teknik dokümanlar (SRS) ile</li>
+            <li>D) Klasik flowchart okları ile</li>
+            <li>E) Excel tablolarında formüllerle</li>
+        </ul>
+        <div class="answer">Cevap: A</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">44. Gelişmiş veri merkezlerinde veritabanının cevap vermediği anlarda verilerin hızlı okunabilmesi için Redis benzeri aracıların kullanıldığı mimari eklentisine ne denir?</div>
+        <ul class="options">
+            <li>A) Encryption</li>
+            <li>B) Load balancing</li>
+            <li>C) Caching (Önbellekleme) mekanizması</li>
+            <li>D) Routing</li>
+            <li>E) Pipe Filter</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">45. Veri Akış Diyagramında "Dış Varlıklar" (External Entities) neleri temsil eder?</div>
+        <ul class="options">
+            <li>A) Sistemin kod kütüphanelerini</li>
+            <li>B) Verinin oluştuğu ilk kaynağı veya veriyi nihai olarak alan hedefi (Örn. Müşteri, Öğrenci)</li>
+            <li>C) Yazılımın içindeki metodları</li>
+            <li>D) Sistemde çalışan veritabanını</li>
+            <li>E) Ağ sunucularını</li>
+        </ul>
+        <div class="answer">Cevap: B</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">46. Risk analizi hangi fazda ve en yoğun biçimde hangi modelle gerçekleştirilir?</div>
+        <ul class="options">
+            <li>A) Şelale Modeli - Test Aşamasında</li>
+            <li>B) V Modeli - Üretim Adımında</li>
+            <li>C) Scrum Modeli - Günlük Toplantılarda</li>
+            <li>D) Spiral Model - İkinci Çeyrek Bölümünde</li>
+            <li>E) Kanban - İş Panosunda</li>
+        </ul>
+        <div class="answer">Cevap: D</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">47. "Information Hiding" (Bilgi Gizleme) nedir?</div>
+        <ul class="options">
+            <li>A) Kodları devletten saklamak</li>
+            <li>B) Yazılım güvenliği gereği şifreleri kaydetmemek</li>
+            <li>C) Bir modülün iç mekanizmasını (yapısını) gizleyip, sadece diğer modüllerin bilmesi/kullanması gereken arayüzleri dışa açmak</li>
+            <li>D) Geliştirici kimliklerini gizlemek</li>
+            <li>E) Yasal vergilerden kaçınmak için kod gizlemek</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">48. Scrum'daki "Sprint" ne kadar sürer?</div>
+        <ul class="options">
+            <li>A) Yazılım bitene kadar limitsiz</li>
+            <li>B) 1 ile 3 ay arası</li>
+            <li>C) Genellikle 2 ile 4 hafta arası sabit süreçler</li>
+            <li>D) 1-2 gün</li>
+            <li>E) Müşteri arayana dek</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">49. Aşağıdakilerden hangisi bir "Geliştirici Mit'idir (Developer Myth)" yani geliştiricilerin inandığı yanlış düşüncedir?</div>
+        <ul class="options">
+            <li>A) Program çalıştırıldıktan sonra kodlama işim biter.</li>
+            <li>B) Gereksinimleri tam yazmak başarı için önemlidir.</li>
+            <li>C) Yazılıma bakım yapmak normaldir.</li>
+            <li>D) İyi bir tasarım koddan önce gelmelidir.</li>
+            <li>E) Müşteri onayı erken safhada alınmalıdır.</li>
+        </ul>
+        <div class="answer">Cevap: A</div>
+    </div>
+
+    <div class="question">
+        <div class="q-text">50. Sistem "kullanım ömrü boyunca" (Operation and Maintain) hangisi daha büyük önem ve maliyet barındırır?</div>
+        <ul class="options">
+            <li>A) Fiziksel Donanımlar</li>
+            <li>B) Başlangıç Planlaması</li>
+            <li>C) Sürdürülebilirlik (Maintainability) ve Bakım</li>
+            <li>D) Müşteriye hediye promosyon</li>
+            <li>E) Ofis kiralama</li>
+        </ul>
+        <div class="answer">Cevap: C</div>
+    </div>
+
+</body>
+</html>

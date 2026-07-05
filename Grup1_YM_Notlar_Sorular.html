@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Mühendisliği - Grup 1 Sınav Notları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --correct-color: #10b981;
+            --wrong-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            border-bottom: 2px solid rgba(147, 197, 253, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .notes-section, .quiz-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #bfdbfe;
+        }
+
+        /* Quiz Styles */
+        .question-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--correct-color);
+            color: #a7f3d0;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--wrong-color);
+            color: #fecaca;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .result-container {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            display: none;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Yazılım Mühendisliği - Vize Sınavı Hazırlık Notları (Grup 1)</h1>
+    <p style="text-align:center; color:#94a3b8; margin-bottom: 40px;">Bölüm 1 (Giriş & Etik) ve Bölüm 2 (Süreçler) detaylı özeti ve interaktif testi</p>
+
+    <div class="notes-section">
+        <h2>Bölüm 1: Yazılım Mühendisliğine Giriş ve Etik</h2>
+        
+        <h3>1. Temel Kavramlar ve İhtiyaç</h3>
+        <ul>
+            <li><strong>Yazılım Mühendisliği Nedir?</strong> Yazılım üretiminin tüm yönleriyle (teori, yöntem ve araçlar kullanarak) profesyonelce ilgilenen bir mühendislik disiplinidir. Amacı <span class="highlight">uygun maliyetli (cost-effective)</span> yazılım geliştirmektir.</li>
+            <li><strong>Maliyet Dağılımı:</strong> Genellikle yazılım maliyetleri donanım maliyetlerini aşar. Bir yazılımın <strong>bakım maliyeti</strong>, geliştirme maliyetinden çok daha yüksektir (özellikle uzun ömürlü sistemlerde). Geliştirme %60, test %40 civarındadır.</li>
+            <li><strong>İyi Yazılımın Temel Nitelikleri:</strong>
+                <ul>
+                    <li><span class="highlight">Maintainability (Sürdürülebilirlik/Bakım Yapılabilirlik):</span> Değişen müşteri ihtiyaçlarına uyum sağlayacak şekilde evrilmesi. (En kritik özelliklerden biri)</li>
+                    <li><span class="highlight">Dependability & Security (Güvenilirlik ve Güvenlik):</span> Güvenilirlik, emniyet (safety) ve güvenlik (security). Sistem çöktüğünde fiziksel veya ekonomik hasara yol açmamalıdır.</li>
+                    <li><span class="highlight">Efficiency (Verimlilik):</span> Bellek ve işlemci gibi sistem kaynaklarını israf etmemelidir (Tepki süresi, işlem süresi vb.).</li>
+                    <li><span class="highlight">Acceptability (Kabul Edilebilirlik):</span> Hedef kullanıcılar tarafından anlaşılabilir, kullanılabilir ve diğer sistemlerle uyumlu olmalıdır.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>2. Ürün Çeşitleri</h3>
+        <ul>
+            <li><strong>Generic (Genel/Paket) Ürünler:</strong> Piyasaya sunulan, isteyen herkesin alabildiği bağımsız sistemler (örn. MS Office, CAD yazılımları). Bu ürünlerde gereksinim ve değişim kararları <span class="highlight">geliştiriciye</span> aittir.</li>
+            <li><strong>Customized (Özelleştirilmiş) Ürünler:</strong> Belirli bir müşterinin özel ihtiyaçları için üretilen yazılımlar (örn. hava trafik kontrol sistemi, gömülü kontrol sistemleri). Bu ürünlerde spesifikasyon <span class="highlight">müşteriye</span> aittir.</li>
+        </ul>
+
+        <h3>3. Web Tabanlı Yazılım Mühendisliği</h3>
+        <ul>
+            <li>Web sistemleri, giderek hizmet odaklı (service-oriented) ve bulut bilişim (cloud computing) tabanlı hale gelmiştir.</li>
+            <li>Web tabanlı sistemlerde <strong>Yazılım Yeniden Kullanımı (Software Reuse)</strong> hakim yaklaşımdır.</li>
+            <li>Tüm gereksinimleri baştan belirlemek pratik olmadığından <span class="highlight">Artımlı (Incremental) ve Çevik (Agile)</span> geliştirme zorunludur.</li>
+        </ul>
+
+        <h3>4. Yazılım Mühendisliği Etiği (ACM/IEEE)</h3>
+        <ul>
+            <li>Sadece teknik yetkinlik değil, aynı zamanda ahlaki sorumluluk gerekir.</li>
+            <li><strong>8 Temel Prensip:</strong> 
+                1. Kamu yararı (Public), 
+                2. Müşteri ve İşveren (Client and Employer), 
+                3. Ürün (Product - en yüksek profesyonel standardı sağlamalı), 
+                4. Karar (Judgment - bağımsız karar alma), 
+                5. Yönetim (Management), 
+                6. Meslek (Profession), 
+                7. Meslektaşlar (Colleagues), 
+                8. Kendisi (Self - yaşam boyu öğrenme).
+            </li>
+            <li><strong>Sorumluluklar:</strong> Gizlilik (Confidentiality), Yeterlilik (Competence), Fikri Mülkiyet Hakları ve Bilgisayarın Kötüye Kullanılmaması.</li>
+        </ul>
+
+        <h2>Bölüm 2: Yazılım Süreçleri ve Modeller</h2>
+
+        <h3>1. Temel Süreç Aktiviteleri</h3>
+        <p>Hangi model kullanılırsa kullanılsın, tüm yazılım süreçlerinde temel olarak şu 4 aktivite bulunur:</p>
+        <ul>
+            <li><strong>Specification (Gereksinim Belirleme):</strong> Sistemin ne yapacağının ve kısıtlamalarının tanımlanması.</li>
+            <li><strong>Development (Geliştirme - Tasarım ve Gerçekleme):</strong> Sistemin yapısının oluşturulması ve kodlanması.</li>
+            <li><strong>Validation (Doğrulama):</strong> Müşteri isteklerini karşılayıp karşılamadığının test edilmesi.</li>
+            <li><strong>Evolution (Evrim / Bakım):</strong> Değişen müşteri ihtiyaçlarına göre sistemin güncellenmesi.</li>
+        </ul>
+
+        <h3>2. Yazılım Süreç Modelleri</h3>
+        <ul>
+            <li><strong>Şelale Modeli (Waterfall):</strong> <span class="highlight">Plan odaklı (Plan-driven)</span> bir modeldir. Evreler birbirinden kesin çizgilerle ayrılır. Bir evre bitmeden diğerine geçilmez. Müşteri gereksinimlerinin <strong>çok iyi bilindiği</strong> ve değişmeyeceği projelerde, veya çok büyük/çok merkezli geliştirilen sistemlerde kullanılır. Değişiklikleri yönetmek çok zordur.</li>
+            <li><strong>Artımlı Geliştirme (Incremental Development):</strong> Spesifikasyon, geliştirme ve doğrulama iç içedir. Müşteriye erken aşamada çalışan bir sürüm verilir. Değişimlere kolay adapte olunur. <span class="highlight">Dezavantajı:</span> Süreç görünür değildir (yöneticiler için takip zordur) ve sürekli değişiklik sistem yapısını bozabilir (Refactoring gerektirir).</li>
+            <li><strong>Entegrasyon ve Yapılandırma (Reuse-oriented / COTS):</strong> Önceden üretilmiş bileşenlerin (Bileşen tabanlı) veya hazır uygulamaların entegre edilmesi esasına dayanır. Maliyeti ve riski düşürür, hızlı teslimat sağlar. <span class="highlight">Dezavantajı:</span> Gereksinimlerden taviz verilebilir ve bileşenlerin kontrolü geliştiricide değildir.</li>
+        </ul>
+
+        <h3>3. Değişimle Başa Çıkma Stratejileri</h3>
+        <ul>
+            <li>Değişim kaçınılmazdır ve yeniden çalışma (rework) maliyetini artırır.</li>
+            <li><strong>Sistem Prototipleme:</strong> Gereksinimlerin net olmadığı durumlarda, kullanıcı ihtiyaçlarını belirlemek ve tasarım kararlarını denemek için <span class="highlight">hızlıca geliştirilen, atılabilir (throw-away)</span> ilk sürümlerdir. Prototipte genellikle kalite, güvenlik ve dokümantasyon göz ardı edilir.</li>
+            <li><strong>Artımlı Teslimat (Incremental Delivery):</strong> Sistemin parçalar halinde teslim edilmesidir. Müşteri açısından en yüksek öncelikli olan fonksiyonlar ilk artımlarda sunulur.</li>
+        </ul>
+
+        <h3>4. Süreç İyileştirme ve CMMI / SEI Olgunluk Seviyeleri</h3>
+        <ul>
+            <li>Amacı, mevcut süreci anlayıp kaliteyi artırmak, maliyeti/süreyi düşürmektir.</li>
+            <li><strong>SEI Kapabilite Olgunluk Modeli (CMM):</strong>
+                <ol>
+                    <li><strong>Initial (Başlangıç):</strong> Süreçler tanımsız, kontrolsüz ve kişilere bağlıdır.</li>
+                    <li><strong>Repeatable (Tekrarlanabilir):</strong> Ürün yönetim prosedürleri tanımlı. Önceki benzer projelerdeki başarı tekrarlanabilir.</li>
+                    <li><strong>Defined (Tanımlı):</strong> Tüm organizasyonda standart, tanımlanmış yazılım süreçleri kullanılır.</li>
+                    <li><strong>Managed (Yönetilen):</strong> Süreç ve ürün metrikleri toplanır (nicel ölçümler yapılır), kalite yönetilir.</li>
+                    <li><strong>Optimizing (İyileştirilen):</strong> Toplanan verilerle sürekli süreç iyileştirmesi (Process Improvement) yapılır.</li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Sınav Simülasyonu - 25 Soru (Grup 1 Konuları)</h2>
+        <div id="quiz-container">
+            <!-- Questions will be injected by JavaScript -->
+        </div>
+        <button class="btn" id="submit-btn" onclick="calculateScore()">Sınavı Bitir ve Sonucu Gör</button>
+        <div id="result" class="result-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Aşağıdakilerden hangisi yazılım mühendisliğinin temel amaçlarından birini en iyi şekilde ifade eder?",
+            options: [
+                "A) Sadece bilgisayar bilimlerinin teorik altyapısını araştırmak.",
+                "B) Donanım bileşenlerinin üretim maliyetlerini düşürmek.",
+                "C) Organizasyonel ve finansal kısıtları göz önüne alarak uygun maliyetli (cost-effective) yazılımlar geliştirmek.",
+                "D) Sadece son kullanıcının beğeneceği grafik arayüzleri tasarlamak.",
+                "E) Kodlama hatalarını tamamen ortadan kaldıran diller geliştirmek."
+            ],
+            answer: 2,
+            explanation: "Yazılım mühendisliği, kısıtlar altında uygun maliyetli, profesyonel yazılım geliştirme disiplinidir."
+        },
+        {
+            q: "2. Yazılım projelerinin uzun ömürlü olduğu düşünüldüğünde, genel olarak yazılımın hangi aşaması en fazla maliyete (bütçeye) sahiptir?",
+            options: [
+                "A) Gereksinim Analizi (Specification)",
+                "B) Tasarım (Design)",
+                "C) Kodlama (Implementation)",
+                "D) Test (Validation)",
+                "E) Bakım ve Evrim (Maintenance / Evolution)"
+            ],
+            answer: 4,
+            explanation: "Özellikle uzun ömürlü sistemlerde, bakım maliyetleri geliştirme maliyetlerinin birkaç katına çıkabilir."
+        },
+        {
+            q: "3. 'Yazılım, değişen müşteri ihtiyaçlarına yanıt verebilecek şekilde evrilebilir olarak yazılmalıdır.' tanımı iyi bir yazılımın hangi temel niteliğini açıklar?",
+            options: [
+                "A) Güvenilirlik (Dependability)",
+                "B) Verimlilik (Efficiency)",
+                "C) Kabul edilebilirik (Acceptability)",
+                "D) Sürdürülebilirlik / Bakım yapılabilirlik (Maintainability)",
+                "E) Güvenlik (Security)"
+            ],
+            answer: 3,
+            explanation: "Maintainability (Bakım yapılabilirlik), yazılımın değişen iş ortamlarına ve ihtiyaçlara uyum sağlayacak şekilde evrilebilmesidir."
+        },
+        {
+            q: "4. Spesifikasyonunun (gereksinimlerinin) yazılım geliştirici şirkete ait olduğu, piyasaya sürülüp isteyen herkese satılabilen yazılımlara ne ad verilir?",
+            options: [
+                "A) Özelleştirilmiş (Customized) Ürünler",
+                "B) Gömülü (Embedded) Sistemler",
+                "C) Genel / Paket (Generic) Ürünler",
+                "D) Legacy (Miras) Sistemler",
+                "E) Açık Kaynaklı (Open Source) Projeler"
+            ],
+            answer: 2,
+            explanation: "Genel (Generic) ürünlerde yazılımın ne yapacağına müşteri değil geliştirici karar verir."
+        },
+        {
+            q: "5. ACM/IEEE Yazılım Mühendisliği Etik Kurallarına göre 'Mühendisler, yetkinlik düzeylerini yanlış beyan etmemeli ve uzmanlıkları dışındaki işleri bilerek kabul etmemelidir.' ilkesi hangi kavramla açıklanır?",
+            options: [
+                "A) Gizlilik (Confidentiality)",
+                "B) Yeterlilik (Competence)",
+                "C) Fikri Mülkiyet (Intellectual Property)",
+                "D) Kamu Yararı (Public Interest)",
+                "E) Yönetim (Management)"
+            ],
+            answer: 1,
+            explanation: "Competence (Yeterlilik), mühendisin sadece bilgi sahibi olduğu konularda sorumluluk almasını ifade eder."
+        },
+        {
+            q: "6. Bir hastanenin psikiyatri kliniği için geliştirilen (Mentcare) sistemde, hastaların kendine veya çevresine zarar verme eğilimlerini sağlık personeline uyarması sistemin hangi endişesi (concern) ile ilgilidir?",
+            options: [
+                "A) Verimlilik",
+                "B) Gizlilik (Privacy)",
+                "C) Emniyet (Safety)",
+                "D) Kullanılabilirlik",
+                "E) Taşınabilirlik"
+            ],
+            answer: 2,
+            explanation: "Hastanın hayatını veya başkalarının güvenliğini tehlikeye atabilecek durumların önlenmesi Safety (Emniyet) gereksinimidir."
+        },
+        {
+            q: "7. Web tabanlı sistemlerin geliştirilmesinde en baskın olarak kullanılan ve maliyetleri önemli ölçüde düşüren yazılım mühendisliği yaklaşımı hangisidir?",
+            options: [
+                "A) Sıfırdan kodlama (Greenfield development)",
+                "B) Şelale modeli (Waterfall)",
+                "C) Formel metotlar",
+                "D) Yazılım yeniden kullanımı (Software reuse / COTS)",
+                "E) Yalnızca atılabilir prototipleme"
+            ],
+            answer: 3,
+            explanation: "Web sistemleri çoğunlukla servis tabanlıdır ve mevcut bileşenlerin / servislerin yeniden kullanımına dayanır."
+        },
+        {
+            q: "8. Tüm yazılım süreç modellerinde temel olarak var olan 4 aktivite aşağıdakilerden hangisidir?",
+            options: [
+                "A) Planlama, Kodlama, Satış, Pazarlama",
+                "B) Prototipleme, Analiz, Bakım, Silme",
+                "C) Spesifikasyon, Geliştirme, Doğrulama, Evrim",
+                "D) Gereksinim, Formel Doğrulama, Müşteri Eğitimi, Reklam",
+                "E) Tasarım, Entegrasyon, Sürüm Yönetimi, Geri Bildirim"
+            ],
+            answer: 2,
+            explanation: "Specification, Development, Validation, Evolution (Gereksinim, Geliştirme, Doğrulama, Evrim) tüm süreçlerin temel 4 adımıdır."
+        },
+        {
+            q: "9. Şelale (Waterfall) modeli için aşağıdakilerden hangisi yanlıştır?",
+            options: [
+                "A) Plan odaklı (plan-driven) bir modeldir.",
+                "B) Bir aşama tamamen bitmeden diğerine geçilmesi önerilmez.",
+                "C) Gereksinimleri sürekli değişen küçük iş projeleri için en ideal modeldir.",
+                "D) Değişiklikleri sonradan projeye dahil etmek zordur.",
+                "E) Çok merkezli ve büyük sistem mühendisliği projelerinde koordinasyon için faydalıdır."
+            ],
+            answer: 2,
+            explanation: "Şelale modeli esnek değildir. Gereksinimleri sürekli değişen projeler için Çevik (Agile) veya Artımlı geliştirme daha uygundur."
+        },
+        {
+            q: "10. 'Artımlı Geliştirme (Incremental Development)' modelinin yöneticiler açısından en büyük problemi nedir?",
+            options: [
+                "A) Sistemin çok geç teslim edilmesi.",
+                "B) Sürecin görünür (visible) olmaması ve düzenli dokümantasyon üretilememesi.",
+                "C) Müşteri geri bildiriminin imkansız olması.",
+                "D) Hiçbir şekilde test edilememesi.",
+                "E) Sistem maliyetlerinin en baştan net olarak belli olması."
+            ],
+            answer: 1,
+            explanation: "Hızlı geliştirilen artımlarda her adım için doküman üretmek maliyetlidir, bu da yöneticilerin ilerlemeyi takip etmesini zorlaştırır."
+        },
+        {
+            q: "11. 'Gereksinimlerden taviz verilmesi kaçınılmazdır' ifadesi en çok hangi yazılım süreç modeli için geçerlidir?",
+            options: [
+                "A) Şelale Modeli",
+                "B) Formel Dönüşüm",
+                "C) Yeniden kullanım odaklı / Entegrasyon (Reuse-oriented) Modeli",
+                "D) Çevik (Agile) Model",
+                "E) Prototipleme"
+            ],
+            answer: 2,
+            explanation: "Hazır bileşenler (COTS) kullanıldığında, yazılım bileşeni tam istenileni yapmayabilir ve müşteri gereksinimlerinden taviz vermek zorunda kalır."
+        },
+        {
+            q: "12. Gereksinim mühendisliğinde sürecin sonunda müşterinin gerçekten ne istediğini kontrol etme aşamasına ne ad verilir?",
+            options: [
+                "A) Gereksinim Çıkarma (Elicitation)",
+                "B) Gereksinim Doğrulama (Validation)",
+                "C) Gereksinim Spesifikasyonu",
+                "D) Tasarım Analizi",
+                "E) Mimari Tasarım"
+            ],
+            answer: 1,
+            explanation: "Gereksinim doğrulama (Requirements validation), belirlenen gereksinimlerin müşterinin gerçek ihtiyaçlarını yansıtıp yansıtmadığını kontrol etmektir."
+        },
+        {
+            q: "13. Yazılım süreçlerinde 'Doğrulama' (V & V) faaliyetinin en yaygın kullanılan yöntemi aşağıdakilerden hangisidir?",
+            options: [
+                "A) Formel matematiksel ispat",
+                "B) Kod üzerinden gözle okuma (Inspection)",
+                "C) Test etme (Testing)",
+                "D) Simülasyon",
+                "E) Prototip atma"
+            ],
+            answer: 2,
+            explanation: "Sistemin beklentileri karşıladığını göstermenin en yaygın yolu, gerçek verilerle sistemi çalıştırmayı içeren Test (Testing) işlemidir."
+        },
+        {
+            q: "14. Plan odaklı V-modeli test aşamalarına göre, Bileşen Testinin (Component Testing) dayanağı hangi süreç aşamasıdır?",
+            options: [
+                "A) Gereksinim Spesifikasyonu",
+                "B) Sistem Tasarımı",
+                "C) Mimari Tasarım",
+                "D) Modül / Bileşen Tasarımı",
+                "E) Evrim aşaması"
+            ],
+            answer: 3,
+            explanation: "V modelinde kodlama sonrası ilk test olan Component Test, doğrudan modül / detaylı tasarım aşamasına karşılık gelir."
+        },
+        {
+            q: "15. Yazılım projelerinde değişikliklerin getirdiği yeniden çalışma (rework) maliyetlerini düşürmek için hangi iki temel yaklaşım kullanılır?",
+            options: [
+                "A) Şelale modeli uygulamak ve kodlamayı ertelemek",
+                "B) Değişimi öngörme (Anticipation - Prototip) ve Değişimi tolere etme (Tolerance - Artımlı)",
+                "C) Dokümantasyonu artırmak ve testleri kaldırmak",
+                "D) Müşteriyle iletişimi kesmek ve sözleşmeyi dondurmak",
+                "E) Sadece açık kaynak kod kullanmak"
+            ],
+            answer: 1,
+            explanation: "Değişime hazırlıklı olmak için Prototip (Anticipation) ve değişimi ucuza atlatmak için Artımlı geliştirme (Tolerance) kullanılır."
+        },
+        {
+            q: "16. Bir 'Atılabilir Prototip' (Throw-away prototype) için aşağıdakilerden hangisi DOĞRUDUR?",
+            options: [
+                "A) Son üründe kullanılmak üzere mükemmel kalitede yazılır.",
+                "B) Dokümantasyonu çok detaylıdır.",
+                "C) Gereksinimleri netleştirmek için hızlıca yazılır ve sonrasında genellikle çöpe atılır.",
+                "D) Yüksek güvenlik ve performans gereksinimlerini sağlamak zorundadır.",
+                "E) Tüm hata kontrol mekanizmalarını içermelidir."
+            ],
+            answer: 2,
+            explanation: "Throw-away prototipler hızlıca kavramsal kanıt sunmak içindir. Kod kalitesi kötüdür, güvenlik ve performans dikkate alınmaz."
+        },
+        {
+            q: "17. Artımlı Teslimatın (Incremental Delivery) avantajlarından biri aşağıdakilerden hangisi DEĞİLDİR?",
+            options: [
+                "A) Müşteri sistemin en önemli kısımlarını erkenden kullanmaya başlar.",
+                "B) Erken teslim edilen artımlar, sonraki artımlar için prototip görevi görür.",
+                "C) Sistemin tamamen başarısız olma (fail) riski azalır.",
+                "D) Sistemin ortak/temel servislerini en baştan tespit etmek çok daha kolaylaşır.",
+                "E) En yüksek öncelikli fonksiyonlar en çok test edilen fonksiyonlar olur."
+            ],
+            answer: 3,
+            explanation: "Artımlı teslimatın en büyük zorluklarından biri, ortak kullanılacak temel servislerin (ortak veritabanı yapısı vb.) gereksinimler tamamen belli olmadan en başta tasarlanmasının zor olmasıdır."
+        },
+        {
+            q: "18. SEI (Software Engineering Institute) Süreç Olgunluk Modeli'nde (CMM) kalite yönetimi stratejilerinin tanımlandığı ve uygulandığı (Nicel ölçümlerin yapıldığı) seviye hangisidir?",
+            options: [
+                "A) Initial (Başlangıç)",
+                "B) Repeatable (Tekrarlanabilir)",
+                "C) Defined (Tanımlı)",
+                "D) Managed (Yönetilen)",
+                "E) Optimizing (İyileştirilen)"
+            ],
+            answer: 3,
+            explanation: "Managed (Yönetilen) seviye, süreç ve ürün kalitesinin detaylı olarak ölçüldüğü ve kontrol edildiği 4. seviyedir."
+        },
+        {
+            q: "19. 'Önceki başarılı projelerde kullanılan süreçler sayesinde, benzer projelerdeki başarı tekrarlanabilir hale gelmiştir.' Bu tanım CMM modelinin hangi seviyesidir?",
+            options: [
+                "A) 1. Seviye (Initial)",
+                "B) 2. Seviye (Repeatable)",
+                "C) 3. Seviye (Defined)",
+                "D) 4. Seviye (Managed)",
+                "E) 5. Seviye (Optimizing)"
+            ],
+            answer: 1,
+            explanation: "2. Seviye olan Repeatable (Tekrarlanabilir) aşamasında temel proje yönetimi disiplini kurulmuştur."
+        },
+        {
+            q: "20. Yazılım mühendisliği etik prensiplerinden 'Kamu (Public)' ilkesi ne anlama gelir?",
+            options: [
+                "A) Yazılımcı sadece kendi çıkarlarını düşünmelidir.",
+                "B) Kodlar her zaman açık kaynaklı olarak paylaşılmalıdır.",
+                "C) Yazılım mühendisleri kamu yararına (public interest) uygun hareket etmelidir.",
+                "D) Sistemin hataları her zaman halka duyurulmalıdır.",
+                "E) Yazılımlar sadece devlet kurumları için geliştirilmelidir."
+            ],
+            answer: 2,
+            explanation: "Kamu ilkesi, yapılan işin topluma zarar vermemesini ve toplum yararını gözetmesini ifade eder."
+        },
+        {
+            q: "21. Bir İnsülin Pompası Kontrol Sistemi (Case Study) düşünüldüğünde, sistemin kan şekeri aşırı düştüğünde doğru hesaplama yapamaması doğrudan sistemin hangi özelliğiyle ilişkilidir?",
+            options: [
+                "A) Acceptability (Kabul edilebilirlik)",
+                "B) Maintainability (Sürdürülebilirlik)",
+                "C) Safety-Critical (Emniyet Kritik)",
+                "D) Portability (Taşınabilirlik)",
+                "E) Efficiency (Verimlilik)"
+            ],
+            answer: 2,
+            explanation: "İnsülin pompası bir 'Safety-critical' sistemdir çünkü başarısızlığı doğrudan hastanın komaya girmesine veya ölümüne (fiziksel zarara) yol açabilir."
+        },
+        {
+            q: "22. Aşağıdakilerden hangisi yazılım sürecini iyileştirme döngüsünün aşamalarından biri DEĞİLDİR?",
+            options: [
+                "A) Süreç Ölçümü (Process measurement)",
+                "B) Süreç Analizi (Process analysis)",
+                "C) Süreç Değişimi (Process change)",
+                "D) Süreç Satışı (Process marketing)",
+                "E) Tüm döngünün tekrarlanması"
+            ],
+            answer: 3,
+            explanation: "Süreç iyileştirme döngüsü; Ölçüm, Analiz ve Değişim adımlarından oluşur. Pazarlama bu döngüde yer almaz."
+        },
+        {
+            q: "23. Aşağıdakilerden hangisi bir 'Stand-alone (Bağımsız)' uygulama sistemidir?",
+            options: [
+                "A) E-ticaret web sitesi",
+                "B) Akıllı saat adım sayar uygulaması (Gömülü)",
+                "C) Bir PC üzerinde yerel olarak çalışan CAD programı",
+                "D) Merkezi bir sunucudan çekilen hava durumu paneli",
+                "E) Bulut tabanlı muhasebe yazılımı"
+            ],
+            answer: 2,
+            explanation: "Stand-alone uygulamalar, internete ihtiyaç duymadan yerel bir cihazda çalışan paket programlardır (PC oyunları, MS Office vs.)."
+        },
+        {
+            q: "24. CMMI olgunluk modelinde süreç yönetim prosedürlerinin şirket çapında standartlaştırılıp 'Tanımlı (Defined)' hale geldiği seviye hangisidir?",
+            options: [
+                "A) Seviye 1",
+                "B) Seviye 2",
+                "C) Seviye 3",
+                "D) Seviye 4",
+                "E) Seviye 5"
+            ],
+            answer: 2,
+            explanation: "Seviye 3 'Defined (Tanımlı)' seviyedir. Tüm organizasyon çapında standart süreçler kullanılır."
+        },
+        {
+            q: "25. Bilgisayar bilimi ile yazılım mühendisliği arasındaki en temel fark nedir?",
+            options: [
+                "A) Bilgisayar bilimi sadece donanım üretir, yazılım mühendisliği kod yazar.",
+                "B) Bilgisayar bilimi teori ve temellere odaklanırken; yazılım mühendisliği pratiklere, maliyete ve yararlı yazılım üretmeye odaklanır.",
+                "C) Bilgisayar bilimi projeleri kısa sürer, yazılım mühendisliği yıllar sürer.",
+                "D) Hiçbir fark yoktur, ikisi de aynı işi yapar.",
+                "E) Yazılım mühendisliği matematiği reddeder."
+            ],
+            answer: 1,
+            explanation: "Bilgisayar bilimi teorik algoritmalar ve temellerle ilgilenirken, Yazılım Mühendisliği bu teorileri gerçek hayatta maliyet kısıtları altında ürüne çevirme pratiğidir."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-container';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.q;
+        qDiv.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, optIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.textContent = opt;
+            optDiv.onclick = () => selectOption(index, optIndex, optDiv);
+            optionsDiv.appendChild(optDiv);
+        });
+
+        qDiv.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'feedback-' + index;
+        feedbackDiv.className = 'feedback';
+        qDiv.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qDiv);
+    });
+
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function selectOption(qIndex, optIndex, element) {
+        const options = element.parentElement.children;
+        for(let i=0; i<options.length; i++) {
+            options[i].classList.remove('selected');
+        }
+        element.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const feedback = document.getElementById('feedback-' + index);
+            const optionsDiv = feedback.parentElement.querySelector('.options');
+            const options = optionsDiv.children;
+
+            // Reset previous styles
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.remove('correct', 'wrong');
+            }
+            feedback.className = 'feedback';
+
+            if (userAnswers[index] === q.answer) {
+                score++;
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "✅ Doğru! " + q.explanation;
+                feedback.classList.add('correct');
+            } else {
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('wrong');
+                }
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "❌ Yanlış. Doğru cevap: " + q.options[q.answer].split(')')[0] + "). " + q.explanation;
+                feedback.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = `Toplam Puanınız: ${score} / 25`;
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>

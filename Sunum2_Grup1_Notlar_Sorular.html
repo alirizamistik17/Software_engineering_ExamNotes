@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunum 2 - Grup 1 Sınav Notları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --correct-color: #10b981;
+            --wrong-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 0% 50%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            border-bottom: 2px solid rgba(147, 197, 253, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .notes-section, .quiz-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #bfdbfe;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--correct-color);
+            color: #a7f3d0;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--wrong-color);
+            color: #fecaca;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            display: none;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sunum 2 Klasörü - Grup 1 Sınav Notları</h1>
+    <p style="text-align:center; color:#94a3b8; margin-bottom: 40px;">Test Otomasyonu, Selenium/Playwright Araçları ve SAP Projelerinde Yazılım Geliştirme (Clean Code)</p>
+
+    <div class="notes-section">
+        <h2>Bölüm 1: Test Otomasyonu (Temel Kavramlar ve Araçlar)</h2>
+        
+        <h3>1. Test Otomasyonu Nedir ve Neden Gereklidir?</h3>
+        <ul>
+            <li><strong>Nedir:</strong> Yazılımın test edilmesi sürecinde manuel yöntemler yerine yazılım araçlarının kullanılmasıdır.</li>
+            <li><strong>Manuel Testin Dezavantajları:</strong> Çok zaman alır, insan hatasına (Human Error) açıktır, kapsama alanı (coverage) kısıtlıdır, proje büyüdükçe ölçeklenemez (Scalability Issues).</li>
+            <li><strong>Otomasyonun Faydaları:</strong> Manuel testlere göre süreyi <strong>%80'e kadar azaltır</strong>. Doğruluğu artırır, uzun vadede maliyetleri düşürür ve kapsamı (test coverage) genişletir.</li>
+        </ul>
+
+        <h3>2. Hangi Testler Otomatize Edilmeli/Edilebilir?</h3>
+        <ul>
+            <li><span class="highlight">Birim (Unit) Testleri:</span> Kodun (metot/fonksiyon) küçük parçalarını tek başına test eder (Örn: JUnit, NUnit, Jest).</li>
+            <li><span class="highlight">API Testleri:</span> Arayüz olmadan, backend veri alışverişini doğrular (Örn: Postman, RestAssured).</li>
+            <li><span class="highlight">UI / Fonksiyonel Testler:</span> Görsel elementleri ve kullanıcı akışlarını test eder. Web testlerinde (Selenium, Playwright, Cypress), Mobilde (Appium, Espresso) kullanılır.</li>
+            <li><span class="highlight">Regresyon (Regression) Testleri:</span> Yeni yazılan kodun, sistemin <u>önceki çalışan kısımlarını</u> bozup bozmadığını kontrol eder. Otomasyon için EN UYGUN test türüdür.</li>
+            <li><span class="highlight">Uçtan Uca (End-to-End / E2E):</span> Gerçek bir kullanıcının sisteme girip tüm iş akışını (örn: sepete ürün ekleyip kredi kartıyla alma) tamamlamasını simüle eder.</li>
+        </ul>
+
+        <h3>3. Popüler Otomasyon Araçları</h3>
+        <ul>
+            <li><strong>Selenium:</strong> Endüstri standardıdır (%70 pazar payı). WebDriver mimarisini kullanır. Birçok dili (Java, Python, C# vb.) ve tarayıcıyı destekler.</li>
+            <li><strong>Playwright:</strong> Microsoft destekli, çoklu tarayıcı (cross-browser) testi yapan güçlü, stabil ve modern bir araçtır.</li>
+            <li><strong>Cypress:</strong> Genellikle JavaScript uygulamaları için tercih edilen, Front-End test aracıdır. Geliştirici dostudur.</li>
+            <li><strong>Jest:</strong> JS test framework'üdür. <em>Snapshot Testing</em> (arayüzün o anki halini fotoğraflayıp karşılaştırma), Zero config ve Parallel test özellikleriyle öne çıkar.</li>
+            <li><strong>Yapay Zeka (AI) Kullanımı:</strong> AI sayesinde <em>Self-Healing</em> (UI değişse bile kendi kendini düzelten testler) ve otonom senaryo üretimi (Automatic Script Generation) ile test bakım yükü (maintenance) %60 azalır.</li>
+        </ul>
+
+        <h2>Bölüm 2: SAP Projelerinde Gerçek Hayat & Temiz Kod</h2>
+
+        <h3>1. SAP Activate Metodolojisi vs Waterfall</h3>
+        <ul>
+            <li><strong>SAP Activate:</strong> SAP'nin kendine has, Agile (Çevik) sprintleri ile Waterfall'un melezlenmiş projelendirme yöntemidir.</li>
+            <li><span class="highlight">Fazları:</span> 
+                1. <strong>Prepare</strong> (Planlama, ekip kurulumu) -> 
+                2. <strong>Explore</strong> (Fit/Gap Analizi, en kritik faz) -> 
+                3. <strong>Realize</strong> (Geliştirme, Konfigürasyon, Test sprintleri) -> 
+                4. <strong>Deploy</strong> (Canlıya geçiş/Go-Live, eğitim).
+            </li>
+        </ul>
+
+        <h3>2. FS vs TS Dokümanları</h3>
+        <ul>
+            <li><span class="highlight">Functional Spec (FS):</span> Fonksiyonel danışman yazar. 'Ne yapılacağını' anlatır. Girdi/çıktı ekranları, iş kuralları, mockup'lar yer alır.</li>
+            <li><span class="highlight">Technical Spec (TS):</span> Teknik/ABAP Developer yazar. 'Nasıl yapılacağını' anlatır. Kullanılacak tablolar, classlar, mimari, hata yönetimi stratejileri yer alır.</li>
+        </ul>
+
+        <h3>3. Clean Code (Temiz Kod) ve ABAP Optimizasyonu</h3>
+        <ul>
+            <li><strong>İsimlendirme:</strong> 'lv_a' gibi anlamsız isimler yerine 'lv_total_amount' kullanılmalıdır. Kötü isimlendirme bakım maliyetini (maintenance) 3-5 kat artırır.</li>
+            <li><strong>Tek Sorumluluk Prensibi (SRP) & Modülerlik:</strong> Bir metot tek bir iş yapmalı ve kısa (20-30 satır) olmalıdır. 800 satırlık monolitik (spagetti) metotlar yazılmamalıdır (Bakım kabusu).</li>
+            <li><strong>Performans Hataları (Anti-Patterns):</strong> 
+                - <em>SELECT * kullanımı:</em> Tüm alanları gereksiz yere veritabanından çekmek network ve bellek israfıdır.<br>
+                - <em>Nested SELECT (Loop içinde SELECT):</em> N+1 Query problemi yaratır. Bunun yerine <strong>FOR ALL ENTRIES</strong> (toplu sorgu) kullanılmalıdır.
+            </li>
+        </ul>
+
+        <h3>4. Canlıya Geçiş (Go-Live) ve Hypercare</h3>
+        <ul>
+            <li><strong>Hypercare:</strong> Canlıya geçişten sonraki ilk 2-4 haftalık çok kritik destek dönemidir. 7/24 rotasyonla Priority (P1, P4) hatalarına (incident) müdahale edilir.</li>
+            <li>SAP'deki Test Seviyeleri: <strong>Unit Test</strong> (Developer yapar) -> <strong>Integration Test/SIT</strong> (Teknik ekip/Modüller arası) -> <strong>UAT</strong> (Son kullanıcı testi) -> <strong>Regression Test</strong>.</li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Sınav Simülasyonu - 25 Soru (Sunum 2 - Bölüm 1)</h2>
+        <div id="quiz-container"></div>
+        <button class="btn" id="submit-btn" onclick="calculateScore()">Sınavı Bitir ve Sonucu Gör</button>
+        <div id="result" class="result-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Yazılım test sürecinde, insanların test adımlarını tek tek elle yapması yerine test aracı (tool) kullanarak senaryoların koşturulmasına ne ad verilir?",
+            options: [
+                "A) UAT (User Acceptance Testing)",
+                "B) Code Review",
+                "C) Test Otomasyonu",
+                "D) Hypercare",
+                "E) Fit/Gap Analizi"
+            ],
+            answer: 2,
+            explanation: "Manuel testler yerine yazılım (script) kullanılarak testlerin yürütülmesine 'Test Otomasyonu' denir."
+        },
+        {
+            q: "2. Manuel teste kıyasla test otomasyonunun sunduğu faydalardan hangisi YANLIŞTIR?",
+            options: [
+                "A) İnsan kaynaklı hataları (human error) ortadan kaldırır.",
+                "B) Zaman açısından büyük tasarruf (yaklaşık %80) sağlar.",
+                "C) Gece gündüz demeden her an tekrar tekrar çalıştırılabilir.",
+                "D) Otomasyon kodları (script) hiçbir bakım gerektirmez, bir kere yazılır ve sonsuza dek çalışır.",
+                "E) Test coverage (kapsama alanını) artırır."
+            ],
+            answer: 3,
+            explanation: "Otomasyon kodları da birer yazılımdır ve UI (arayüz) veya iş mantığı değiştikçe bakıma (maintenance) ihtiyaç duyarlar. Hiç bakım gerektirmez demek yanlıştır."
+        },
+        {
+            q: "3. Yeni geliştirilen bir özelliğin veya yapılan bir hata düzeltmesinin (bug fix), sistemin var olan, daha önce düzgün çalışan kısımlarını bozup bozmadığını kontrol eden ve 'Otomasyona en uygun' test türü hangisidir?",
+            options: [
+                "A) Birim (Unit) Test",
+                "B) Regresyon (Regression) Testi",
+                "C) Performans Testi",
+                "D) Güvenlik Testi",
+                "E) Yük (Load) Testi"
+            ],
+            answer: 1,
+            explanation: "Regresyon (Regression) testi, mevcut özellikleri korumak için yapılır ve sürekli aynı adımlar tekrar edildiği için otomasyon için en ideal testtir."
+        },
+        {
+            q: "4. Arayüzü (UI) olmayan servisleri, veri alışverişini arka planda doğrudan test eden ve genellikle Postman veya RestAssured kullanılan test seviyesi hangisidir?",
+            options: [
+                "A) UI Testi",
+                "B) E2E Testi",
+                "C) API Testi",
+                "D) Mobil Test",
+                "E) Birim (Unit) Test"
+            ],
+            answer: 2,
+            explanation: "API (Application Programming Interface) testleri backend servislerinin veri gönderip alma doğruluğunu kontrol eder."
+        },
+        {
+            q: "5. Pazarın %70'ine hakim olan, WebDriver mimarisi ile çalışan ve Java, Python, C# gibi birçok programlama dilini destekleyen endüstri standardı Web UI Otomasyon aracı aşağıdakilerden hangisidir?",
+            options: [
+                "A) Cypress",
+                "B) Appium",
+                "C) Selenium",
+                "D) JUnit",
+                "E) Playwright"
+            ],
+            answer: 2,
+            explanation: "Selenium, en eski ve en yaygın kullanılan açık kaynaklı, çok dilli Web test otomasyon standart framework'üdür."
+        },
+        {
+            q: "6. Mobil uygulamaların (iOS & Android) hem native hem de hybrid hallerini test etmek için kullanılan en popüler otomasyon aracı hangisidir?",
+            options: [
+                "A) Selenium",
+                "B) Cypress",
+                "C) Appium",
+                "D) Jest",
+                "E) Jenkins"
+            ],
+            answer: 2,
+            explanation: "Appium, mobil otomasyon testleri (iOS ve Android) için kullanılan açık kaynaklı sektör standardıdır."
+        },
+        {
+            q: "7. Jest framework'ünde bulunan, arayüzün (UI) o anki durumunun bir kopyasını kaydedip, daha sonraki testlerde kazara bir görsel/kod değişikliği olup olmadığını hızlıca yakalayan tekniğe ne ad verilir?",
+            options: [
+                "A) Snapshot Testing",
+                "B) Cross-Browser Testing",
+                "C) Load Testing",
+                "D) Unit Mocking",
+                "E) Self-Healing"
+            ],
+            answer: 0,
+            explanation: "Snapshot Testing, UI'ın 'fotoğrafını/kod yapısını' çeker ve beklenti dışı değişiklikleri anında yakalar."
+        },
+        {
+            q: "8. Test otomasyonuna entegre edilen Yapay Zeka (AI) sayesinde arayüzdeki bir butonun yeri/id'si değişse bile testin kırılmasını önleyen ve locator'ları kendi güncelleyen özelliğe ne ad verilir?",
+            options: [
+                "A) Snapshot",
+                "B) Self-Healing (Kendi Kendini İyileştirme)",
+                "C) Mocking",
+                "D) Refactoring",
+                "E) Pipeline"
+            ],
+            answer: 1,
+            explanation: "AI destekli 'Self-Healing' testler, UI değişikliklerine adapte olarak test kırılmalarını ve manuel bakım maliyetini azaltır."
+        },
+        {
+            q: "9. SAP projelerinde Waterfall ile Agile metodolojilerini harmanlayarak, Prepare, Explore, Realize ve Deploy fazlarıyla ilerleyen proje yönetim çerçevesine ne denir?",
+            options: [
+                "A) SAP Scrum",
+                "B) SAP ASAP",
+                "C) SAP Activate",
+                "D) RUP",
+                "E) SAP Waterfall"
+            ],
+            answer: 2,
+            explanation: "SAP Activate, SAP'nin modern bulut ve on-premise projeleri için önerdiği çevik (Agile sprintli) uygulama metodolojisidir."
+        },
+        {
+            q: "10. SAP Activate metodolojisinde, 'Fit/Gap analizinin' yapıldığı ve projenin kaderini belirleyen 'en kritik faz' aşağıdakilerden hangisidir?",
+            options: [
+                "A) Prepare",
+                "B) Explore",
+                "C) Realize",
+                "D) Deploy",
+                "E) Hypercare"
+            ],
+            answer: 1,
+            explanation: "Explore fazı, SAP standartları ile müşterinin istediği süreçlerin kıyaslandığı (Fit/Gap analizi) en kritik planlama fazıdır."
+        },
+        {
+            q: "11. SAP'de geliştirilecek bir ekran veya rapor için yazılan 'Functional Spec (FS)' belgesini kim yazar ve belgede temel olarak ne bulunur?",
+            options: [
+                "A) ABAP Developer yazar, kullanılacak veritabanı tabloları bulunur.",
+                "B) Fonksiyonel Danışman yazar, iş gereksinimleri (What/Ne yapılacağı) ve ekran çıktıları bulunur.",
+                "C) Basis Ekibi yazar, sunucu RAM ihtiyaçları bulunur.",
+                "D) Proje Yöneticisi yazar, projenin maliyeti bulunur.",
+                "E) Müşteri yazar, kodun algoritması bulunur."
+            ],
+            answer: 1,
+            explanation: "Functional Spec (FS), fonksiyonel danışmanın yazdığı ve iş biriminin (müşterinin) 'neyi' istediğini anlatan tasarımdır."
+        },
+        {
+            q: "12. ABAP'ta Clean Code (Temiz Kod) yazarken değişkenleri isimlendirme konusunda aşağıdaki yaklaşımlardan hangisi DOĞRUDUR?",
+            options: [
+                "A) Kod kısa olsun diye her zaman 'lv_a, lv_b, lv_x' gibi tek harfli isimler kullanılmalıdır.",
+                "B) İsimler anlamsız olsa bile kodun yanına uzun bir yorum (comment) yazılırsa sorun olmaz.",
+                "C) 'lv_total_amount' gibi değişkenin içindeki veriyi anlatan anlamlı ve açıklayıcı (meaningful) isimler kullanılmalıdır.",
+                "D) Sadece Almanca kelimeler kullanılmalıdır.",
+                "E) Sınıf (Class) isimleri her zaman 'X' harfiyle başlamalıdır."
+            ],
+            answer: 2,
+            explanation: "Temiz kodda değişken isimleri kendini açıklamalıdır. Kötü isimlendirme kodu okumayı zorlaştırır ve hata (bug) çözüm süresini artırır."
+        },
+        {
+            q: "13. Yazılım geliştirirken uygulanan 'Tek Sorumluluk Prensibi' (Single Responsibility Principle - SRP) neyi ifade eder?",
+            options: [
+                "A) Bir projede sadece tek bir yazılımcının çalışmasını.",
+                "B) Bir metot veya sınıfın 800-1000 satır uzunluğunda her işi tek başına yapmasını.",
+                "C) Bir metot ya da fonksiyonun sadece TEK BİR amacı yerine getirmesini (kısa ve odaklı olmasını).",
+                "D) Veritabanında tek tablo kullanılmasını.",
+                "E) Otomasyon testlerinin sadece tek tarayıcıda çalıştırılmasını."
+            ],
+            answer: 2,
+            explanation: "SRP'ye göre bir metot veritabanından veri çekme, ekrana yazdırma ve mail atma işini aynı anda yapmamalıdır. Parçalara bölünmelidir."
+        },
+        {
+            q: "14. SAP (ABAP) performansını öldüren ve 'N+1 Sorgu Problemi' olarak bilinen Anti-Pattern aşağıdakilerden hangisidir?",
+            options: [
+                "A) Değişkenleri uzun isimlendirmek",
+                "B) LOOP (döngü) içerisinde SELECT sorgusu çalıştırmak",
+                "C) FOR ALL ENTRIES kullanmak",
+                "D) Sınıf ve metot (OOP) mimarisi kullanmak",
+                "E) ABAP Unit Test yazmak"
+            ],
+            answer: 1,
+            explanation: "Döngü (LOOP) içinde veritabanı sorgusu (SELECT) yapmak, veritabanına binlerce kez gereksiz yere gidip gelmek demektir. Bunun yerine toplu okuma (FOR ALL ENTRIES/JOIN) yapılmalıdır."
+        },
+        {
+            q: "15. ABAP'ta veya SQL'de 'SELECT *' komutunu gelişigüzel kullanmak neden bir performans anti-pattern'ı (kötü bir pratik) kabul edilir?",
+            options: [
+                "A) SAP'nin bu komutu yasaklamış olması yüzünden.",
+                "B) Tablodaki tüm sütunları çekmek gereksiz yere network ve bellek (memory) israfına yol açtığı için.",
+                "C) Kodu çok uzun gösterdiği için.",
+                "D) Hata fırlattığı (Dump) için.",
+                "E) Sistem veritabanını kilitlediği için."
+            ],
+            answer: 1,
+            explanation: "Eğer sadece 2 sütuna ihtiyacınız varsa, 100 sütunlu tablodan SELECT * ile veriyi çekmek büyük bir performans (network/RAM) israfıdır."
+        },
+        {
+            q: "16. Bir SAP projesi 'Canlıya Geçtikten' (Go-Live) hemen sonraki ilk 2-4 haftalık, geliştiricilerin, danışmanların ve Basis ekibinin 7/24 destek verdiği kritik döneme ne ad verilir?",
+            options: [
+                "A) Explore Dönemi",
+                "B) UAT Dönemi",
+                "C) Hypercare Dönemi",
+                "D) Regression Dönemi",
+                "E) Rollback Dönemi"
+            ],
+            answer: 2,
+            explanation: "Hypercare (Hiper Bakım), sistem canlıdayken çıkabilecek kritik hataları (P1, P2) anında çözmek için uygulanan yoğun destek dönemidir."
+        },
+        {
+            q: "17. SAP test aşamalarında, son kullanıcıların (müşterinin) kendi iş senaryoları ile sisteme girip onayı (kabulü) verdiği test türüne ne denir?",
+            options: [
+                "A) Unit Test",
+                "B) Performance Test",
+                "C) SIT (System Integration Test)",
+                "D) UAT (User Acceptance Test)",
+                "E) Code Review"
+            ],
+            answer: 3,
+            explanation: "UAT (Kullanıcı Kabul Testi), projenin son adımlarından biridir ve sistemi gerçekten kullanacak kişilerin onayından geçer."
+        },
+        {
+            q: "18. Yazılımda 'Yorum (Comment) satırları' ile ilgili Clean Code yaklaşımı nedir?",
+            options: [
+                "A) Koda hiç yorum yazılmamalıdır.",
+                "B) Kod karmaşık ve anlaşılmaz yazılmalı, açıklama sadece yorumlarla yapılmalıdır.",
+                "C) Her satıra 'bu satır a ile b yi toplar' gibi yorumlar yazılmalıdır.",
+                "D) Kod kendini isimlendirmelerle açıklamalıdır; yorum satırları sadece kodun 'ne (what)' yaptığını değil, o işi 'neden (why)' o şekilde yaptığını açıklamak için kullanılmalıdır.",
+                "E) Yorum satırları performansı düşürdüğü için yasaktır."
+            ],
+            answer: 3,
+            explanation: "İyi bir kodun ne yaptığı kodun kendisinden anlaşılır (anlamlı isimlendirme vb.). Yorumlar, ancak özel bir iş/algoritma kararı varsa (neden) yazılmalıdır."
+        },
+        {
+            q: "19. SAP test süreçlerinde sık yaşanan zorluklardan (darboğazlardan) biri hangisi DEĞİLDİR?",
+            options: [
+                "A) Gerçek/Canlı verisi kullanılamaması (GDPR/KVKK engelleri) nedeniyle test verisinin yetersiz olması",
+                "B) Kullanıcıların günlük işlerinden vakit bulamayıp UAT (Kullanıcı Testi) aşamasını son haftaya sıkıştırmaları",
+                "C) Otomasyon araçlarının hiç hata bulamaması",
+                "D) 'Sadece şurayı değiştirdim' denilerek Regresyon testinin atlanması ve farklı yerlerin bozulması",
+                "E) Test dokümantasyonunun yapılmaması"
+            ],
+            answer: 2,
+            explanation: "Otomasyon araçlarının hata bulamaması diye bir sorun yoktur (script doğruysa bulur); asıl sorunlar genelde kaynak/veri yetersizliği ve kullanıcıların zaman ayırmamasıdır."
+        },
+        {
+            q: "20. Geliştiricilerin (Developer) kodu ana depoya (Master/Main branch) veya üretim ortamına taşımadan (Transport) önce birbirlerinin yazdığı kodları gözden geçirdiği kalite kontrol kültürüne ne denir?",
+            options: [
+                "A) Pair Programming",
+                "B) Code Review (Kod Gözden Geçirme)",
+                "C) Daily Standup",
+                "D) Incident Management",
+                "E) Sprint Planning"
+            ],
+            answer: 1,
+            explanation: "Code Review (Peer Review), kodun standarda uyup uymadığını başka bir gözün kontrol edip onaylama işlemidir."
+        },
+        {
+            q: "21. SAP Activate metodolojisinin 'Realize' fazında yoğun olarak aşağıdakilerden hangisi yapılır?",
+            options: [
+                "A) Projenin bütçesi çıkarılır",
+                "B) Eski sistem iptal edilir",
+                "C) ABAP geliştirmeleri, sistem konfigürasyonu ve test senaryoları koşulur (Sprintler akar)",
+                "D) Son kullanıcılar Hypercare desteği alır",
+                "E) Fit/Gap analizi yapılır"
+            ],
+            answer: 2,
+            explanation: "Realize (Gerçekleştirme) fazı, planlanan ve tasarlanan işlerin (kod + config) fiili olarak sprintler halinde üretildiği yerdir."
+        },
+        {
+            q: "22. Sürekli Entegrasyon ve Sürekli Dağıtım (CI/CD) mimarisinde, geliştirici kodu depoya gönderir göndermez otomatik olarak testleri çalıştıran popüler pipeline (boru hattı) araçları hangileridir?",
+            options: [
+                "A) Jenkins, GitLab CI, GitHub Actions",
+                "B) Postman, RestAssured",
+                "C) Appium, Espresso",
+                "D) Word, Excel",
+                "E) Gantt, PERT"
+            ],
+            answer: 0,
+            explanation: "Jenkins, GitLab CI, Azure DevOps gibi araçlar CI/CD süreçlerini yönetir ve kod gönderildiğinde otomatik testleri/derlemeleri tetikler."
+        },
+        {
+            q: "23. Canlıya geçişte (Go-live) bir şeyler ters gittiğinde veya sistem çöktüğünde sistemi eski sağlıklı haline döndürebilmek için önceden hazırlanan B planına ne ad verilir?",
+            options: [
+                "A) Cutover Planı",
+                "B) Rollback (Geri Alma) Planı",
+                "C) SLA Sözleşmesi",
+                "D) Scrum Retrospective",
+                "E) Technical Spec"
+            ],
+            answer: 1,
+            explanation: "Rollback (geri dönüş) planı, canlıya geçiş esnasında kritik bir hata alınması durumunda eski sistemi devreye almak veya datayı geri sarmak için hayati öneme sahiptir."
+        },
+        {
+            q: "24. Kod kalitesi çok düşük, spagetti (monolitik) ve isimlendirmeleri kötü olan bir projenin gerçek maliyeti nerelerde ortaya çıkar?",
+            options: [
+                "A) Sunucuların yanmasıyla donanım maliyetinde",
+                "B) Sadece ilk yazım aşamasında (development)",
+                "C) Yeni geliştiricinin projeye katılım (onboarding) süresinin çok uzun olması, bakımdaki (maintenance) yüksek efor ve Production hatalarının düzeltilme zorluğunda",
+                "D) SAP'nin lisans iptal etmesi durumunda",
+                "E) Kullanıcının şifresini unutmasında"
+            ],
+            answer: 2,
+            explanation: "Kötü kod (Technical Debt) yazılımın ilk anında çalışır görünse de, yazılım yaşam döngüsündeki bütçenin %80'ini oluşturan 'Bakım (Maintenance)' fazında şirketi büyük zarara uğratır."
+        },
+        {
+            q: "25. ABAP'ta kodu otomatik olarak analiz edip performans, güvenlik ve standardizasyon hatalarını bulan SAP'nin yerleşik statik kod analiz aracının (Built-in tool) adı nedir?",
+            options: [
+                "A) Playwright",
+                "B) ABAP Test Cockpit (ATC)",
+                "C) Cypress",
+                "D) SAP Basis",
+                "E) RestAssured"
+            ],
+            answer: 1,
+            explanation: "ATC (ABAP Test Cockpit) ve SCI (Code Inspector), SAP geliştirme ortamında kod kalitesini (statik) otomatik olarak kontrol eden araçlardır."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-container';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.q;
+        qDiv.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, optIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.textContent = opt;
+            optDiv.onclick = () => selectOption(index, optIndex, optDiv);
+            optionsDiv.appendChild(optDiv);
+        });
+
+        qDiv.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'feedback-' + index;
+        feedbackDiv.className = 'feedback';
+        qDiv.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qDiv);
+    });
+
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function selectOption(qIndex, optIndex, element) {
+        const options = element.parentElement.children;
+        for(let i=0; i<options.length; i++) {
+            options[i].classList.remove('selected');
+        }
+        element.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const feedback = document.getElementById('feedback-' + index);
+            const optionsDiv = feedback.parentElement.querySelector('.options');
+            const options = optionsDiv.children;
+
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.remove('correct', 'wrong');
+            }
+            feedback.className = 'feedback';
+
+            if (userAnswers[index] === q.answer) {
+                score++;
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "✅ Doğru! " + q.explanation;
+                feedback.classList.add('correct');
+            } else {
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('wrong');
+                }
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "❌ Yanlış. Doğru cevap: " + q.options[q.answer].split(')')[0] + "). " + q.explanation;
+                feedback.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = `Toplam Puanınız: ${score} / 25`;
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Mühendisliği - Grup 2 Sınav Notları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --correct-color: #10b981;
+            --wrong-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 100% 100%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 50% 50%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            border-bottom: 2px solid rgba(147, 197, 253, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .notes-section, .quiz-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #bfdbfe;
+        }
+
+        /* Quiz Styles */
+        .question-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--correct-color);
+            color: #a7f3d0;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--wrong-color);
+            color: #fecaca;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .result-container {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            display: none;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Yazılım Mühendisliği - Vize Sınavı Hazırlık Notları (Grup 2)</h1>
+    <p style="text-align:center; color:#94a3b8; margin-bottom: 40px;">Bölüm 3 (Çevik Yöntemler) ve Bölüm 6 (Mimari Tasarım) detaylı özeti ve interaktif testi</p>
+
+    <div class="notes-section">
+        <h2>Bölüm 3: Çevik (Agile) Yazılım Geliştirme</h2>
+        
+        <h3>1. Çevik (Agile) Geliştirmenin Temelleri</h3>
+        <ul>
+            <li>Hızlı değişimlere adapte olabilmek için tasarlanmıştır. Plan odaklı (plan-driven) yaklaşımların aksine, gereksinimlerin değişimini kucaklar (Embrace Change).</li>
+            <li><strong>Agile Manifesto'nun 4 Değeri:</strong> Süreç ve araçlar yerine <span class="highlight">bireyler ve etkileşim</span>; Kapsamlı dokümantasyon yerine <span class="highlight">çalışan yazılım</span>; Sözleşme pazarlığı yerine <span class="highlight">müşteri işbirliği</span>; Plana uymak yerine <span class="highlight">değişime yanıt vermek</span>.</li>
+            <li>Gereksinimler, kullanıcı hikayeleri (user stories) ile ifade edilir ve bunlar geliştirme görevlerine (tasks) bölünür.</li>
+        </ul>
+
+        <h3>2. Extreme Programming (XP)</h3>
+        <ul>
+            <li>Sürekli iletişime, basitliğe ve yüksek koda kalitesine odaklanan agresif bir çevik yöntemdir. 4 ana değeri: İletişim, Sadeliği koruma, Geri bildirim, Cesaret.</li>
+            <li><strong>Önemli Pratikler:</strong>
+                <ul>
+                    <li><span class="highlight">Test-Driven Development (TDD):</span> Önce test yazılır, sonra o testi geçecek kod yazılır. Otomatize edilmiş testler kullanılır.</li>
+                    <li><span class="highlight">Pair Programming (İkili Programlama):</span> İki yazılımcının aynı makinede kod yazmasıdır. Kod anında gözden geçirilir (inspection) ve bilgi paylaşılır.</li>
+                    <li><span class="highlight">Refactoring (Yeniden Düzenleme):</span> Kodun davranışını değiştirmeden yapısını, okunabilirliğini ve tasarımını sürekli iyileştirmektir.</li>
+                    <li><span class="highlight">Continuous Integration (Sürekli Entegrasyon):</span> Kod tamamlanır tamamlanmaz ana sisteme entegre edilir ve tüm testler (unit tests) otomatik koşulur.</li>
+                    <li><span class="highlight">Collective Code Ownership (Ortak Sahiplik):</span> Kodun sahibi yoktur, takımdaki herkes kodu değiştirebilir.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>3. Scrum ve Kanban</h3>
+        <ul>
+            <li><strong>Scrum:</strong> Çevik projenin "yönetim" (management) çerçevesidir. Geliştirme 2-4 haftalık <span class="highlight">Sprint</span>'ler halinde yapılır.
+                <ul>
+                    <li><em>Product Owner:</em> Müşteriyi temsil eder, Product Backlog'u yönetir.</li>
+                    <li><em>Scrum Master:</em> Sürecin doğru işlemesini sağlar, takımı dış engellerden korur (yönetici değildir, kolaylaştırıcıdır).</li>
+                    <li><em>Development Team:</em> Kendi kendini organize eden 7 kişilik gruptur. Günlük 15 dakikalık kısa toplantılar (Daily Scrum) yapılır.</li>
+                </ul>
+            </li>
+            <li><strong>Kanban:</strong> İş akışını (flow) görselleştirmeye odaklanır. "Work In Progress (WIP) Limitleri" uygulayarak aynı anda yapılan iş sayısını kısıtlar. Amacı mevcut işi bitirmeye odaklanmaktır (Kaizen yaklaşımı).</li>
+        </ul>
+
+        <h2>Bölüm 6: Mimari Tasarım (Architectural Design)</h2>
+
+        <h3>1. Mimari Tasarımın Önemi</h3>
+        <ul>
+            <li>Gereksinimler ile tasarım arasındaki kritik köprüdür. Sistemin temel yapı taşlarını ve aralarındaki ilişkiyi tanımlar.</li>
+            <li>Performans, ölçeklenebilirlik, güvenlik gibi <span class="highlight">kalite özellikleri (quality attributes)</span> doğrudan mimariye bağlıdır. Mimari sonradan değiştirilemez (çok maliyetlidir).</li>
+            <li>Tasarımda her zaman bir <strong>Trade-off (Ödünleşme)</strong> vardır. (Örn: Microservices ile ölçeklenebilirlik artar ama operasyonel karmaşıklık da artar.)</li>
+        </ul>
+
+        <h3>2. Mimari Görünümler (4+1 View Model)</h3>
+        <p>Sistemin farklı paydaşlar için farklı perspektiflerden modellenmesi:</p>
+        <ul>
+            <li><strong>Logical View (Mantıksal Görünüm):</strong> Sistemin fonksiyonel sınıflarını ve iş mantığını gösterir.</li>
+            <li><strong>Process View (Süreç Görünümü):</strong> Çalışma zamanı davranışını (run-time), süreçlerin etkileşimini ve eşzamanlılık (concurrency) yapısını gösterir.</li>
+            <li><strong>Development View (Geliştirme Görünümü):</strong> Yazılımın modüllere, paketlere nasıl ayrıldığını ve kod organizasyonunu gösterir.</li>
+            <li><strong>Physical View (Fiziksel Görünüm):</strong> Donanım dağılımını, sunucuları ve yazılımın bu donanımlar üzerinde nasıl konumlandığını gösterir.</li>
+            <li><strong>+1 (Use Cases / Scenarios):</strong> Bu 4 görünümü birbirine bağlayan kullanım senaryolarıdır.</li>
+        </ul>
+
+        <h3>3. Mimari Kalite Nitelikleri</h3>
+        <ul>
+            <li><span class="highlight">Scalability (Ölçeklenebilirlik):</span> Yük arttığında performans kaybı yaşamadan büyüyebilmedir. (Vertical: Donanım artırma, Horizontal: Sunucu sayısını artırma).</li>
+            <li><span class="highlight">Reliability (Güvenilirlik):</span> Sistemin hatasız çalışması ve hataya rağmen (Fault tolerance) devam edebilmesidir (Redundancy/Yedeklilik ile sağlanır).</li>
+            <li><span class="highlight">Performance:</span> Algoritmalar, Caching (önbellek) ve asenkron işlemler kullanılarak yanıt süresini ve işlem kapasitesini iyileştirmektir.</li>
+            <li><span class="highlight">Security:</span> "Security by design" - Güvenlik mimariye en baştan dahil edilmelidir. Dış katmanlardan iç katmanlara doğru güvenlik artırılır.</li>
+        </ul>
+
+        <h3>4. Mimari Desenler (Architectural Patterns)</h3>
+        <ul>
+            <li><strong>Model-View-Controller (MVC):</strong> Veri (Model), Arayüz (View) ve Kontrol (Controller) katmanlarını ayırır. Veri sunumunun birbirinden bağımsız değişebilmesini sağlar.</li>
+            <li><strong>Layered (Katmanlı) Mimari:</strong> Sistem katmanlara bölünür. Her katman bir altındakine hizmet sunar. Sistemin güvenliği ve izolasyonu için iyidir, ancak performans kaybı yaşanabilir.</li>
+            <li><strong>Repository (Depo) Mimarisi:</strong> Verilerin merkezi bir veri tabanında (depo) tutulduğu ve alt sistemlerin sadece bu depo üzerinden etkileşime girdiği modeldir. (Örn: IDE sistemleri). Dezavantajı: Tek nokta hatası (Single point of failure) riski taşımasıdır.</li>
+        </ul>
+
+        <h3>5. SOLID Prensipleri (Tasarım İlkeleri)</h3>
+        <ul>
+            <li><strong>S - Single Responsibility Principle (SRP):</strong> Bir sınıfın değişmesi için yalnızca <span class="highlight">tek bir nedeni</span> olmalıdır (Tek sorumluluk).</li>
+            <li><strong>O - Open/Closed Principle (OCP):</strong> Yazılım varlıkları geliştirmeye/genişletilmeye AÇIK (Open), değiştirilmeye KAPALI (Closed) olmalıdır. (Mevcut koda dokunmadan yeni özellik eklenebilmeli).</li>
+            <li><strong>L - Liskov Substitution Principle (LSP):</strong> Alt sınıflar, üst sınıfların yerine kullanılabilecek nitelikte olmalıdır. Sözleşmeyi bozmamalıdır.</li>
+            <li><strong>I - Interface Segregation Principle (ISP):</strong> Dev arayüzler yerine istemcinin sadece ihtiyaç duyduğu metotları içeren küçük, odaklanmış arayüzler kullanılmalıdır. (Şişkin arayüz problemini çözer).</li>
+            <li><strong>D - Dependency Inversion Principle (DIP):</strong> Yüksek seviyeli modüller, düşük seviyeli modüllere sıkı sıkıya bağlı olmamalıdır; her ikisi de <span class="highlight">soyutlamalara (abstractions)</span> bağlı olmalıdır.</li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Sınav Simülasyonu - 25 Soru (Grup 2 Konuları)</h2>
+        <div id="quiz-container">
+            <!-- Questions will be injected by JavaScript -->
+        </div>
+        <button class="btn" id="submit-btn" onclick="calculateScore()">Sınavı Bitir ve Sonucu Gör</button>
+        <div id="result" class="result-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Agile Manifesto'ya göre aşağıdakilerden hangisi doğrudur?",
+            options: [
+                "A) Kapsamlı dokümantasyon, çalışan yazılımdan daha değerlidir.",
+                "B) Süreçler ve araçlar, bireyler ve etkileşimlerden daha değerlidir.",
+                "C) Plana uymak, değişime yanıt vermekten daha önemlidir.",
+                "D) Değişime yanıt vermek, bir plana sadık kalmaktan daha değerlidir.",
+                "E) Sözleşme pazarlıkları, müşteri işbirliğinden üstündür."
+            ],
+            answer: 3,
+            explanation: "Agile, değişimi kucaklar. Bu nedenle planı takip etmek yerine değişen gereksinimlere yanıt vermek temel değerdir."
+        },
+        {
+            q: "2. Extreme Programming (XP) yönteminde, kodun kalitesini bozmadan tasarımını ve yapısını sürekli iyileştirme pratiğine ne ad verilir?",
+            options: [
+                "A) Continuous Integration",
+                "B) Refactoring (Yeniden düzenleme)",
+                "C) Test-Driven Development",
+                "D) Pair Programming",
+                "E) User Stories"
+            ],
+            answer: 1,
+            explanation: "Refactoring, kodun dış davranışını (işlevini) değiştirmeden iç yapısını, okunabilirliğini ve verimliliğini artırmaktır."
+        },
+        {
+            q: "3. 'İki yazılımcı tek bilgisayar başında çalışır; biri kodu yazarken diğeri kodu stratejik olarak inceler ve olası hataları anında düzeltir.' Bu XP pratiği aşağıdakilerden hangisidir?",
+            options: [
+                "A) Collective Ownership",
+                "B) Test-First Development",
+                "C) Sustainable Pace",
+                "D) Continuous Integration",
+                "E) Pair Programming"
+            ],
+            answer: 4,
+            explanation: "Pair Programming (Eşli Programlama), anında kod incelemesi (inspection) sağlayan ve takım içi bilgi yayılımını hızlandıran XP pratiğidir."
+        },
+        {
+            q: "4. Scrum sürecinde, takımın her gün 15 dakika boyunca ayakta yaptığı, yapılan işlerin ve engellerin tartışıldığı toplantının adı nedir?",
+            options: [
+                "A) Sprint Retrospective",
+                "B) Sprint Planning",
+                "C) Daily Scrum (Günlük Toplantı)",
+                "D) Sprint Review",
+                "E) Product Backlog Refinement"
+            ],
+            answer: 2,
+            explanation: "Daily Scrum, takımın senkronize olmasını sağlayan kısa, günlük durum değerlendirme toplantısıdır."
+        },
+        {
+            q: "5. Scrum takımında, takımın dış engellerden korunmasını sağlayan, Scrum kurallarının uygulanmasına rehberlik eden (ancak klasik anlamda proje yöneticisi OLMAYAN) rol hangisidir?",
+            options: [
+                "A) Product Owner",
+                "B) Scrum Master",
+                "C) Development Team",
+                "D) Project Manager",
+                "E) Customer Representative"
+            ],
+            answer: 1,
+            explanation: "Scrum Master, sürecin doğru işlemesini sağlayan bir kolaylaştırıcıdır (facilitator) ve takımı dış müdahalelerden korur."
+        },
+        {
+            q: "6. Hangi çevik yaklaşım, süreçteki iş akışını (flow) görselleştirip dar boğazları önlemek amacıyla 'Aynı anda yapılabilecek iş sayısını kısıtlama (WIP limitleri)' prensibine dayanır?",
+            options: [
+                "A) Scrum",
+                "B) Kanban",
+                "C) Extreme Programming (XP)",
+                "D) Feature-Driven Development",
+                "E) Şelale Modeli"
+            ],
+            answer: 1,
+            explanation: "Kanban, Lean üretimden gelir. WIP (Work In Progress) limitleri ile sürekli iş akışını sağlamayı hedefler."
+        },
+        {
+            q: "7. Mimari tasarım sürecinde, bir karar alırken elde edilen avantaj ile katlanılan dezavantaj arasındaki dengeye ne ad verilir?",
+            options: [
+                "A) Trade-off (Ödünleşme)",
+                "B) Abstraction (Soyutlama)",
+                "C) Modularity (Modülerlik)",
+                "D) Scalability (Ölçeklenebilirlik)",
+                "E) High Cohesion"
+            ],
+            answer: 0,
+            explanation: "Mimari tasarım mükemmel bir çözüm değil, kalite nitelikleri arasında en uygun dengenin (trade-off) bulunması sürecidir."
+        },
+        {
+            q: "8. 4+1 Mimari Görünüm (View) modelinde, sistemin çalışma zamanındaki (run-time) davranışını, eşzamanlılığı (concurrency) ve süreçlerin iletişimini gösteren görünüm hangisidir?",
+            options: [
+                "A) Logical View",
+                "B) Development View",
+                "C) Physical View",
+                "D) Process View",
+                "E) Use Case View"
+            ],
+            answer: 3,
+            explanation: "Process View (Süreç Görünümü), sistemin run-time (çalışma zamanı) davranışını ve thread/proses etkileşimini tanımlar."
+        },
+        {
+            q: "9. 4+1 Görünüm modelinde tüm mantıksal, süreç, fiziksel ve geliştirme görünümlerini birleştirip doğrulayan '+1' görünümü aşağıdakilerden hangisidir?",
+            options: [
+                "A) Component View",
+                "B) Activity Scenarios (Use Cases)",
+                "C) Deployment View",
+                "D) Logical View",
+                "E) Code View"
+            ],
+            answer: 1,
+            explanation: "Use Case'ler (Senaryolar), diğer 4 görünümü birbirine bağlayan ve doğrulayan +1 görünümüdür."
+        },
+        {
+            q: "10. Bir yazılım sistemine gelen trafik aşırı arttığında, sisteme yeni donanımlar/sunucular ekleyerek sistemin performans kaybı yaşamadan büyüyebilme kapasitesine ne ad verilir?",
+            options: [
+                "A) Reliability",
+                "B) Maintainability",
+                "C) Scalability (Ölçeklenebilirlik)",
+                "D) Availability",
+                "E) Security"
+            ],
+            answer: 2,
+            explanation: "Ölçeklenebilirlik (Scalability), sistemin artan yükleri kaldırmak için yatay veya dikey olarak genişleyebilme kapasitesidir."
+        },
+        {
+            q: "11. 'Sistemin kritik bir modülü arızalansa bile (örneğin veritabanı sunucusu çöktüğünde), yedek sistemin devreye girerek yazılımın hizmet vermeye devam edebilmesi' mimarinin hangi niteliği ile doğrudan ilgilidir?",
+            options: [
+                "A) Güvenilirlik ve Hata Toleransı (Reliability / Fault Tolerance)",
+                "B) Modülerlik (Modularity)",
+                "C) Performans (Performance)",
+                "D) Ölçeklenebilirlik (Scalability)",
+                "E) Bilgi Gizleme (Information Hiding)"
+            ],
+            answer: 0,
+            explanation: "Sistemin hatalara rağmen çalışmaya devam edebilmesi Reliability (Güvenilirlik) ve Fault Tolerance kavramlarıdır. Genelde yedeklilik (redundancy) ile sağlanır."
+        },
+        {
+            q: "12. Hangi mimari desen (pattern), uygulamanın veri iş mantığını, kullanıcının gördüğü arayüzü ve bu arayüzden gelen girdileri kontrol eden yapıyı üç bağımsız parçaya ayırır?",
+            options: [
+                "A) Layered Architecture",
+                "B) Repository Pattern",
+                "C) Model-View-Controller (MVC)",
+                "D) Client-Server",
+                "E) Microservices"
+            ],
+            answer: 2,
+            explanation: "MVC, sistemi Model (veri/mantık), View (Sunum/Arayüz) ve Controller (Kullanıcı etkileşimi yöneticisi) olarak üçe böler."
+        },
+        {
+            q: "13. Katmanlı (Layered) Mimarinin en önemli AVANTAJI aşağıdakilerden hangisidir?",
+            options: [
+                "A) En yüksek performansı sağlaması.",
+                "B) Arayüzler korunduğu sürece, bir katmanın sistemin geri kalanını etkilemeden tamamen değiştirilebilmesi.",
+                "C) Tek bir veritabanı kullanımını zorunlu kılması.",
+                "D) Çalışma zamanı eşzamanlılık (concurrency) sorunlarını tamamen ortadan kaldırması.",
+                "E) Verilerin kopyalanmasını önlemesi."
+            ],
+            answer: 1,
+            explanation: "Katmanlı mimaride her katman sadece bir altındaki katmanla iletişim kurar. Bu sayede modüller izole edilir ve değiştirilebilirlik artar."
+        },
+        {
+            q: "14. Çok sayıda alt sistemin yoğun veri paylaşımında bulunduğu ve ortak verilerin merkezi bir veritabanında tutulduğu mimari desen hangisidir?",
+            options: [
+                "A) Repository (Depo) Mimarisi",
+                "B) Layered (Katmanlı) Mimari",
+                "C) MVC Pattern",
+                "D) Peer-to-Peer",
+                "E) Pipe and Filter"
+            ],
+            answer: 0,
+            explanation: "IDE sistemleri gibi yoğun veri üreten ve paylaşan sistemlerde tüm veriler merkezi Repository'de (Depo) tutulur."
+        },
+        {
+            q: "15. Repository (Depo) mimarisinin en büyük RİSKİ/dezavantajı nedir?",
+            options: [
+                "A) Alt sistemlerin birbirini tanımasını zorunlu kılması.",
+                "B) Tek Nokta Hatası (Single Point of Failure) riski barındırması (depo çökerse tüm sistem durur).",
+                "C) Verilerin yedeklenmesinin çok zor olması.",
+                "D) Yeni bir alt sistem eklemenin imkansız olması.",
+                "E) Yalnızca MVC ile birlikte çalışabilmesi."
+            ],
+            answer: 1,
+            explanation: "Merkezi bir depo çöktüğünde tüm alt sistemlerin çalışması durur, bu da 'Single point of failure' (Tek Nokta Hatası) riskidir."
+        },
+        {
+            q: "16. SOLID prensiplerinden OCP (Open/Closed Principle) neyi ifade eder?",
+            options: [
+                "A) Sınıflar kaynak koduna dışarıdan erişime kapalı olmalıdır.",
+                "B) Yazılım genişletilmeye açık (Open), kod üzerinde değişikliğe kapalı (Closed) olmalıdır.",
+                "C) Metotlar çok parametre almaya açık, dönüş değeri üretmeye kapalı olmalıdır.",
+                "D) Veritabanı bağlantıları işlem bitince kapalı olmalıdır.",
+                "E) Nesneler her türlü mirasa kapalı olmalıdır."
+            ],
+            answer: 1,
+            explanation: "OCP: Mevcut kodu değiştirmeden (Closed for modification), sisteme yeni yetenekler eklenebilmelidir (Open for extension)."
+        },
+        {
+            q: "17. 'Bir sınıfın değişmesi için yalnızca tek bir sebebi olmalıdır.' tanımı hangi SOLID prensibine aittir?",
+            options: [
+                "A) S - Single Responsibility Principle",
+                "B) O - Open/Closed Principle",
+                "C) L - Liskov Substitution Principle",
+                "D) I - Interface Segregation Principle",
+                "E) D - Dependency Inversion Principle"
+            ],
+            answer: 0,
+            explanation: "SRP (Single Responsibility), her sınıfın veya modülün tek bir temel işlevi olmasını ve bu yüzden değişmesi gerektiğini belirtir."
+        },
+        {
+            q: "18. Çok büyük ve gereksiz metotlarla dolu bir arayüz (Interface) yerine, sadece belirli istemcilerin (client) kullanacağı küçük arayüzler tasarlanmalıdır. Bu kural hangi SOLID prensibidir?",
+            options: [
+                "A) SRP",
+                "B) OCP",
+                "C) LSP",
+                "D) Interface Segregation Principle (ISP)",
+                "E) DIP"
+            ],
+            answer: 3,
+            explanation: "ISP (Arayüz Ayrımı Prensibi), bir sınıfın ihtiyaç duymadığı/kullanmadığı metotları içeren devasa arayüzlere (fat interfaces) bağlanmaya zorlanmaması gerektiğini söyler."
+        },
+        {
+            q: "19. DIP (Dependency Inversion Principle - Bağımlılığı Tersine Çevirme) prensibinin temel amacı nedir?",
+            options: [
+                "A) Yüksek seviyeli sınıfların, doğrudan düşük seviyeli detay sınıflarına değil, soyutlamalara (interface/abstract) bağımlı olmasını sağlamak.",
+                "B) Veritabanı ile arayüz arasındaki veri aktarımını tersine çevirmek.",
+                "C) Uygulamanın performansını donanımı zorlayarak artırmak.",
+                "D) Sınıfların diğer sınıflardan tamamen habersiz çalışmasını sağlamak.",
+                "E) Global değişken kullanımını teşvik etmek."
+            ],
+            answer: 0,
+            explanation: "DIP'e göre, üst seviye modüller alt seviye modüllere (somut sınıflara) bağlı (tight-coupled) olmamalı, her ikisi de soyutlamalara bağlı olmalıdır."
+        },
+        {
+            q: "20. Liskov Substitution Principle (LSP) prensibinin ana kuralı aşağıdakilerden hangisidir?",
+            options: [
+                "A) Bir sınıf hiçbir zaman kalıtım (inheritance) yapmamalıdır.",
+                "B) Alt sınıflar, üst sınıfların yerine kullanıldığında programın beklenen davranışı (sözleşmesi) bozulmamalıdır.",
+                "C) Üst sınıflar alt sınıflardan türetilmelidir.",
+                "D) Her sınıf kendi içinde tüm hata yakalamalarını barındırmalıdır.",
+                "E) İki farklı sınıf aynı isme sahip arayüzler implement etmelidir."
+            ],
+            answer: 1,
+            explanation: "LSP, türetilmiş sınıfların temel sınıfların yerine geçtiğinde (polymorphism) sistemin beklendiği gibi çalışmaya devam etmesi gerektiğini belirtir."
+        },
+        {
+            q: "21. XP'nin (Extreme Programming) 'Test-Driven Development (TDD)' uygulamasında adımların DOĞRU sırası nasıldır?",
+            options: [
+                "A) Kod yazılır -> Test yazılır -> Refactor edilir",
+                "B) Test yazılır -> Testin geçmesi için gereken en az kod yazılır -> Refactor edilir",
+                "C) Refactor edilir -> Test yazılır -> Kod yazılır",
+                "D) Müşteriye sorulur -> Kod yazılır -> Test edilmez",
+                "E) Testler tamamen projenin en sonunda yazılır."
+            ],
+            answer: 1,
+            explanation: "TDD'de döngü: Kırmızı (Başarısız test yazılır) -> Yeşil (Kodu çalışır hale getirip testi geçmek) -> Refactor (Kodu temizle)."
+        },
+        {
+            q: "22. Çevik (Agile) yöntemlerin büyük ölçekli ve kurumsal projelere uygulanmasındaki (Scaling Agile) EN BÜYÜK zorluk aşağıdakilerden hangisidir?",
+            options: [
+                "A) Kodların çok hızlı yazılabilmesi.",
+                "B) Kurumsal firmaların yoğun dokümantasyon/bürokrasi kültürünün çevikliğin gayri-resmi (informal) doğasıyla çatışması.",
+                "C) Müşterinin süreç boyunca hiç fikir belirtmemesi.",
+                "D) Testlerin sadece bilgisayar tarafından yapılması.",
+                "E) Çok fazla programlama diline ihtiyaç duyulması."
+            ],
+            answer: 1,
+            explanation: "Büyük organizasyonlar kural, plan ve yoğun dokümantasyona alışıktır. Agile ise dokümantasyon yerine iletişimi ve kodu öne çıkardığı için kültürel çatışma yaşanır."
+        },
+        {
+            q: "23. 'Collective Code Ownership (Ortak Kod Sahipliği)' uygulamasının en önemli faydası nedir?",
+            options: [
+                "A) Kodun kopyalanmasını engellemesi.",
+                "B) Her yazılımcının sistemin belli bir parçasında dar uzmanlaşmasını (uzmanlık adaları) engellemesi, bilginin takıma yayılması.",
+                "C) Yazılımcıların daha az test yazmasına olanak tanıması.",
+                "D) Sunucu maliyetlerini düşürmesi.",
+                "E) Geliştiricilerin evden çalışabilmesi."
+            ],
+            answer: 1,
+            explanation: "Kimsenin tek başına kodun bir bölümünün sahibi olmaması, sistem bilgisinin tüm takıma yayılmasını sağlar."
+        },
+        {
+            q: "24. Mimari tasarım sürecinde, tasarım çıktıları oluşturulurken 'İyi Bir Yazılım Tasarımının' hedefleri (Sommerville'e göre) arasında hangisi YER ALMAZ?",
+            options: [
+                "A) Low Coupling (Düşük Bağımlılık)",
+                "B) High Cohesion (Yüksek Bağlılık)",
+                "C) Information Hiding (Bilgi Gizleme)",
+                "D) Maximum Complexity (Maksimum Karmaşıklık)",
+                "E) Abstraction (Soyutlama)"
+            ],
+            answer: 3,
+            explanation: "Tasarımın amacı karmaşıklığı yönetmek ve basitleştirmektir (Keep it simple). Maksimum karmaşıklık tasarımın hedefleriyle tamamen zıttır."
+        },
+        {
+            q: "25. Scrum sisteminde, Product Backlog'da yer alan maddelerin bir Sprint içinde ne kadarının tamamlanabileceğini tahmin etmede kullanılan, takımın iş bitirme ölçüsüne ne ad verilir?",
+            options: [
+                "A) Refactoring",
+                "B) Continuous Integration",
+                "C) Velocity (Hız)",
+                "D) Trade-off",
+                "E) Iteration"
+            ],
+            answer: 2,
+            explanation: "Velocity (Hız), bir takımın tek bir sprintte tamamlayabildiği tahmini iş hacmidir."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-container';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.q;
+        qDiv.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, optIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.textContent = opt;
+            optDiv.onclick = () => selectOption(index, optIndex, optDiv);
+            optionsDiv.appendChild(optDiv);
+        });
+
+        qDiv.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'feedback-' + index;
+        feedbackDiv.className = 'feedback';
+        qDiv.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qDiv);
+    });
+
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function selectOption(qIndex, optIndex, element) {
+        const options = element.parentElement.children;
+        for(let i=0; i<options.length; i++) {
+            options[i].classList.remove('selected');
+        }
+        element.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const feedback = document.getElementById('feedback-' + index);
+            const optionsDiv = feedback.parentElement.querySelector('.options');
+            const options = optionsDiv.children;
+
+            // Reset previous styles
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.remove('correct', 'wrong');
+            }
+            feedback.className = 'feedback';
+
+            if (userAnswers[index] === q.answer) {
+                score++;
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "✅ Doğru! " + q.explanation;
+                feedback.classList.add('correct');
+            } else {
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('wrong');
+                }
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "❌ Yanlış. Doğru cevap: " + q.options[q.answer].split(')')[0] + "). " + q.explanation;
+                feedback.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = `Toplam Puanınız: ${score} / 25`;
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>

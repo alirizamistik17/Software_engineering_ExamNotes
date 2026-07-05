@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ödev Konuları ve Ek Kavramlar</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background-color: #f4f6f8; }
+        h1 { color: #d35400; text-align: center; border-bottom: 2px solid #e67e22; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; border-left: 5px solid #2980b9; padding-left: 10px; }
+        h3 { color: #27ae60; }
+        p, ul, table { background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .highlight { font-weight: bold; color: #c0392b; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #ecf0f1; }
+    </style>
+</head>
+<body>
+
+    <h1>Ödev 1 ve Ödev 2 Kavramları Özeti</h1>
+
+    <h2>Bölüm 1: Çevik Yöntemler ve Yazılım Geliştirme Yaklaşımları (Ödev 2 - Soru 1)</h2>
+    <p>Bu yaklaşımlardan <strong>TDD, XP ve Kanban</strong> sunumlarda (Ch3 Agile SW Dev) bulunmaktaydı ve html özetlerinde değinildi. Ancak <strong>FDD ve DDD</strong> sunumlarda detaylı yer almıyordu. İşte hepsinin detaylı karşılaştırması:</p>
+
+    <h3>Yaklaşımların Tanımı ve Çevik (Agile) İle İlişkileri</h3>
+    <ul>
+        <li><strong>TDD (Test-Driven Development):</strong> Kodu yazmadan önce testlerin yazıldığı yöntemdir. Geliştirici önce başarısız bir test yazar, sonra bu testi geçecek minimum kodu yazar, en son kodu iyileştirir (Refactor). Çevik ekiplerde yazılımın sürekli hatasız büyümesini sağlar.</li>
+        <li><strong>FDD (Feature-Driven Development):</strong> Yazılımın kullanıcıya değer katan özellikler (feature) bazında küçük, iteratif ve müşteri odaklı parçalara bölünerek geliştirilmesidir. Büyük çevik ekiplerde iş bölümünü kolaylaştırır.</li>
+        <li><strong>DDD (Domain-Driven Design):</strong> Karmaşık iş mantığına sahip yazılımlarda, sistem mimarisinin uygulamanın kullanılacağı iş alanı (domain) etrafında şekillenmesidir. Alan uzmanları (domain experts) ve yazılımcıların aynı dili konuşmasını (Ubiquitous Language) sağlar.</li>
+        <li><strong>XP (Extreme Programming):</strong> Değişime hızla adapte olmayı ve yüksek kaliteli kod üretmeyi amaçlar. Pair Programming (Eşli Programlama) ve Sürekli Entegrasyon (CI) gibi katı mühendislik pratikleri sunar. Çevik felsefenin en teknik kanadıdır.</li>
+        <li><strong>Kanban:</strong> İş akışını bir pano üzerinde görselleştirir ve "Work In Progress (WIP)" limitleriyle aynı anda yapılan iş sayısını kısıtlar. Çevik süreçte darboğazları tespit edip sürekli akışı (continuous flow) hedefler.</li>
+    </ul>
+
+    <h3>Karşılaştırma ve Senaryolar</h3>
+    <table>
+        <tr>
+            <th>Yaklaşım</th>
+            <th>Kapsam ve Kalite Etkisi</th>
+            <th>Proje Senaryosu (Hangi durumlarda avantajlı?)</th>
+        </tr>
+        <tr>
+            <td>TDD</td>
+            <td>Hata oranını minimuma indirir, kod kalitesini (clean code) çok artırır. Çok iyi teknik ekip gerektirir.</td>
+            <td><strong>Banka Ödeme Altyapısı:</strong> Hataların tolere edilemeyeceği, sürekli yeni özellik eklenen karmaşık bir finansal çekirdek (Core banking) sistemi yazılırken.</td>
+        </tr>
+        <tr>
+            <td>FDD</td>
+            <td>Daha büyük ekiplerde mimari bütünlüğü koruyarak "Özellik" bazında hızlı teslimat sağlar.</td>
+            <td><strong>E-Ticaret Platformu:</strong> "Sepet, Profil, Kargo Takibi" gibi özelliklerin bağımsız geliştirici takımlara dağıtıldığı büyük portallar.</td>
+        </tr>
+        <tr>
+            <td>DDD</td>
+            <td>İş kurallarının (business rules) çok yoğun olduğu büyük sistemlerde kodun anlaşılırlığını artırır.</td>
+            <td><strong>Hastane Bilgi Yönetim Sistemi:</strong> Tıbbi terimlerin, sigorta kurallarının ve hasta yatış işlemlerinin çok karmaşık olduğu, doktorlarla aynı dilin konuşulması gereken projeler.</td>
+        </tr>
+        <tr>
+            <td>XP</td>
+            <td>Geliştirici kalitesini yükseltir, kodu ortak mülkiyete alır (Collective ownership). Yoğun tempo gerektirir.</td>
+            <td><strong>Startup Mobil Uygulaması:</strong> Müşteri gereksinimlerinin haftalık değiştiği, hızlı dönüş yapılması gereken belirsiz pazar projeleri.</td>
+        </tr>
+        <tr>
+            <td>Kanban</td>
+            <td>İş yığılmalarını önler, operasyonel yükü dengeler. Geliştirme değil, süreç yönetim aracıdır.</td>
+            <td><strong>Yazılım Destek/Bakım Ekibi (IT Helpdesk):</strong> Planlı sprintler yerine anlık destek taleplerinin, düzeltmelerin geldiği bakım (maintenance) aşamaları.</td>
+        </tr>
+    </table>
+
+    <h2>Bölüm 2: PoC ve MVP Kavramları (Ödev 2 - Soru 2)</h2>
+    <p>Sunumlarda geçmeyen, ürün geliştirme stratejisi kavramlarıdır.</p>
+    <ul>
+        <li><strong>PoC (Proof of Concept - Konsept Kanıtlama):</strong> Fikrin "teknik olarak yapılabilir" olup olmadığını kanıtlamak için yazılan, genellikle son kullanıcıya gösterilmeyecek olan çok kaba koddur. Amacı teknik pürüzleri bertaraf etmektir.</li>
+        <li><strong>MVP (Minimum Viable Product - Minimum Uygulanabilir Ürün):</strong> Bir ürünün piyasaya sürülebilecek, müşteriye ilk değeri sunacak ve geri bildirim toplayacak en temel, "çalışan" ilk halidir.</li>
+    </ul>
+
+    <h3>Karşılaştırma ve Çevik Süreçteki Yerleri</h3>
+    <p>PoC <strong>Planlama ve Gereksinim Analizi</strong> aşamasından bile önce, fikrin fizibilitesini (Mümkün mü?) tartışırken çıkartılır. MVP ise çevik sistemin (Agile) temel taşıdır. Müşteriden gereksinimler toplanır, bunlar önceliklendirilir ve ilk işlevsel ürün <strong>MVP</strong> olarak yayınlanır.<br>
+    <strong>Örnek Senaryo:</strong> <br>
+    Yeni bir <em>Göz Tarama ile Kapı Açma</em> mobil uygulaması düşünün.<br>
+    <strong>PoC Dönemi:</strong> "Telefondaki kameranın gözü tanıyacak algoritmaları bu işlemciyle çalıştırıp çalıştıramayacağının" ofis içinde test edilmesi.<br>
+    <strong>MVP Dönemi:</strong> Şirket kapısına konulan ilk uygulamanın, sadece gözü tarayıp kapıyı açması. (Diğer detaylar; log tutma, misafir ekleme vs. sonra eklenecektir.)</p>
+    
+    <hr>
+
+    <h2>Bölüm 3: UML Diyagramları (Ödev 1 - Soru 1)</h2>
+    <p>UML kavramları sunumda (Giriş ve Analiz sunumları) "Use-Case ve Activity" olarak detaylandı, diğerleri ismen geçmedi. İşte tüm UML diyagramları ve projede kullanım alanları:</p>
+    
+    <table>
+        <tr>
+            <th>Diyagram</th>
+            <th>Kullanım Amacı ve Süreç Aşaması</th>
+        </tr>
+        <tr>
+            <td>1. Use-case (Kullanım Senaryosu)</td>
+            <td><strong>Gereksinim / Analiz Aşaması:</strong> Kullanıcının sistemle etkileşimini "Ne yapılacak?" düzeyinde gösterir. <em>(Müşteri -> Sipariş Verir)</em></td>
+        </tr>
+        <tr>
+            <td>2. Class (Sınıf)</td>
+            <td><strong>Tasarım Aşaması:</strong> Sistemin nesneye yönelik (OOP) statik yapısını, sınıf arası miras ve metodları gösterir.</td>
+        </tr>
+        <tr>
+            <td>3. Object (Nesne)</td>
+            <td><strong>Tasarım Aşaması:</strong> Çalışan sistemdeki o anki hafıza (memory) durumunu ve örnekleri gösterir. Sınıf diyagramının "çalışan hali fotoğrafıdır".</td>
+        </tr>
+        <tr>
+            <td>4. Sequence (Ardıl Etkileşim)</td>
+            <td><strong>Tasarım Aşaması:</strong> Zaman çizelgesine bağlı kalarak, nesneler arasındaki mesaj alışveriş sırasını gösterir. <em>(Müşteri->Arayüz->Sunucu->Veritabanı)</em></td>
+        </tr>
+        <tr>
+            <td>5. Collaboration (İşbirliği)</td>
+            <td><strong>Tasarım Aşaması:</strong> Sıralı diyagrama (sequence) benzer fakat zaman akışı yerine nesne arası ilişkilerin hiyerarşisine odaklanır.</td>
+        </tr>
+        <tr>
+            <td>6. State (Durum)</td>
+            <td><strong>Tasarım Aşaması:</strong> Bir objenin olaylar karşısında tüm yaşam döngüsünü (Hazırlanıyor, Kargo yolunda, Teslim edildi) modeller.</td>
+        </tr>
+        <tr>
+            <td>7. Activity (Etkinlik)</td>
+            <td><strong>Analiz/Tasarım:</strong> Bir işlemin sistem içindeki adım adım iş akışını (flowchart) ve paralelliğini belirtir.</td>
+        </tr>
+        <tr>
+            <td>8. Component (Bileşen)</td>
+            <td><strong>Geliştirme/Gerçekleştirim:</strong> Yazılımın fiziksel dosyaları, kütüphaneleri (DLL, API) ve modüler organizasyonunu gösterir.</td>
+        </tr>
+        <tr>
+            <td>9. Deployment (Yaygınlaştırma)</td>
+            <td><strong>Kurulum Aşaması:</strong> Yazılım bileşenlerinin hangi donanımlarda (web sunucu, veritabanı sunucu vs.) çalışacağını gösteren fiziksel haritadır.</td>
+        </tr>
+    </table>
+
+    <p><strong>Yapay Zeka / Çizim Araçları:</strong> Bu diyagramları çizerken teknik metinleri (PlantUML) görsele çevirmek için <strong>ChatGPT/Claude</strong> kullanılabilir. Çizim aracı olarak: <strong>Lucidchart AI, Eraser.io, Draw.io</strong> tercih edilebilir.</p>
+
+    <h2>Bölüm 4: Yazılım Gereksinim Analizi ve SRS Belgesi (Ödev 1 - Soru 2 & 3)</h2>
+    <p>Bu bölümdeki Fonksiyonel ve Fonksiyonel Olmayan gereksinimler, hazırladığımız `part2` dökümanında (YAZILIM MÜHENDİSLİĞİ ANALİZGiriş.pptx) detaylı mevcuttur. </p>
+    
+    <h3>Gereksinim Analizi Hangi Amaçla Yapılır?</h3>
+    <p>Sistemin ne iş yapması gerektiğini paydaşlara netleştirmek, kapsam kaymalarını önlemek, tasarım mimarisine doğru girdiyi oluşturmak ve maliyeti/yanlış yapım ihtimalini düşürmek için yapılır.</p>
+
+    <h3>Yazılım Gereksinim Belirtim Dokümanı (SRS - Software Req. Specification) Neler İçerir?</h3>
+    <p>SRS (IEEE standardına göre) projenin müşterisi ve geliştirici arasındaki ana "yazılı anayasa" dır.</p>
+    <ol>
+        <li><strong>Giriş (Introduction):</strong> Ürünün kapsamı, amacı (Scope), referanslar, tanımlar ve terim sözlüğü.</li>
+        <li><strong>Genel Tanım (Overall Description):</strong> Ürünün perspektifi, sistemi çalıştıracak dış ortam/donanımlar, kullanıcı profilleri (Actor'ler) ve sistemin genel sınır kısıtlamaları.</li>
+        <li><strong>Özel Gereksinimler (Specific Requirements):</strong> 
+            <ul>
+                <li>Dış Arayüz İsterleri (Kullanıcı Tıklamaları, Donanım API'leri)</li>
+                <li>Fonksiyonel İsterler (Tüm Use-Case ve işlemler, senaryolar)</li>
+                <li>Fonksiyonel Olmayan (Performans, Kalite, Veritabanı limitleri, Güvenlik Kriterleri vb.) özellikleri detaylıca içerir.</li>
+            </ul>
+        </li>
+    </ol>
+
+</body>
+</html>

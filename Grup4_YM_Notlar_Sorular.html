@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Mühendisliği - Grup 4 Sınav Notları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --correct-color: #10b981;
+            --wrong-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 0% 50%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            border-bottom: 2px solid rgba(147, 197, 253, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .notes-section, .quiz-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #bfdbfe;
+        }
+
+        /* Quiz Styles */
+        .question-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--correct-color);
+            color: #a7f3d0;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--wrong-color);
+            color: #fecaca;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .result-container {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            display: none;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Yazılım Mühendisliği - Vize Sınavı Hazırlık Notları (Grup 4)</h1>
+    <p style="text-align:center; color:#94a3b8; margin-bottom: 40px;">Yazılım Mühendisliği Giriş, Yaşam Döngüsü Modelleri ve Planlama (Fizibilite, Zaman) detaylı özeti ve interaktif testi</p>
+
+    <div class="notes-section">
+        <h2>Bölüm 1: Yazılım Mühendisliğine Giriş</h2>
+        
+        <h3>1. Yazılım Nedir?</h3>
+        <ul>
+            <li>Yazılım = Mantık (Algoritma) + Veri + Belge (Doküman) + İnsan (Kullanıcı, Geliştirici) + Program (Kod).</li>
+            <li>Yazılımın temel amacı, dışarıdan veya içeriden elde edilen "veri"yi <strong>"bilgi"</strong>ye dönüştürmektir.</li>
+            <li><strong>Yazılım Mühendisliği:</strong> Yazılım üretimindeki karmaşıklığı gidermek, maliyet-etkin, güvenilir ve isteğe uygun yazılımları sistematik, disiplinli, mühendislik yöntemleri (yöntem, araç, teknik) ile üretmektir.</li>
+        </ul>
+
+        <h3>2. Neden Yazılım Mühendisliği? (Korku Hikayeleri)</h3>
+        <ul>
+            <li>Tarihte yazılım projelerinin birçoğu başarısız olmuş (Standish Chaos Report: Sadece %32 tam başarılı), bütçe ve zaman aşımları yaşanmıştır (Denver Havalimanı bagaj sistemi vb.).</li>
+            <li><strong>Başarısızlık Nedeni:</strong> Para veya teknoloji eksikliği DEĞİL; yanlış yönetim, değişen gereksinimler, yetersiz planlama ve yanlış tahminlerdir.</li>
+            <li><strong>Mitler:</strong> "Standartlarımız var, her şeye yeter" (Yönetici Miti), "Kodlama bitsin işimiz biter" (Geliştirici Miti), "Fikrim değişirse kod hemen değiştirilir" (Müşteri Miti).</li>
+        </ul>
+
+        <h2>Bölüm 2: Proje Planlama, Fizibilite ve Zamanlama</h2>
+
+        <h3>1. Maliyetler ve Gelirler</h3>
+        <ul>
+            <li><strong>Geliştirme Giderleri (0. Yıl Giderleri):</strong> Sistem çalışmadan ve gelir elde edilmeden önceki tüm kurulum, analiz, tasarım, donanım, lisans ve maaş giderleridir.</li>
+            <li><strong>Sürekli Giderler:</strong> Sistem devreye girdikten sonra düzenli oluşan giderler (elektrik, bakım, destek).</li>
+            <li><strong>Soyut Gelir/Gider:</strong> Personel motivasyonu, prestij, müşteri memnuniyeti gibi parasal ölçümü zor olan kalemlerdir.</li>
+        </ul>
+
+        <h3>2. Yapılabilirlik (Fizibilite) Raporları</h3>
+        <ul>
+            <li><span class="highlight">Finansal Fizibilite:</span> Gider-Gelir dengesi ve yatırımın ne zaman kâra geçeceğinin hesaplanmasıdır.</li>
+            <li><span class="highlight">Teknolojik Fizibilite:</span> Sistemin mevcut donanım/yazılım/altyapı ile yapılabilirliği.</li>
+            <li><span class="highlight">Yasal Fizibilite:</span> Kanunlara, mevzuata (örn: e-imza geçerliliği) uygunluk durumu.</li>
+            <li><span class="highlight">Kurumsal ve Kaynak Fizibilitesi:</span> Kurumun/personelin bu yeni teknolojiyi kabullenme durumu, kültürel uyumu ve yetenek kapasitesi.</li>
+        </ul>
+
+        <h3>3. Zaman Planlaması (Gantt ve PERT/CPM)</h3>
+        <ul>
+            <li><span class="highlight">Gantt Şeması:</span> Faaliyetleri yatay bar (çubuk) grafiği şeklinde zaman çizelgesine yerleştirir. Zamanın ilerisinde mi gerisinde mi olduğumuzu çok net gösterir.</li>
+            <li><span class="highlight">PERT / CPM (Kritik Yol Yöntemi):</span> Faaliyetlerin birbirine bağımlılığını oklarla gösterir. En uzun süreli yol <strong>Kritik Yol</strong>'dur ve buradaki her gecikme tüm projenin bitişini erteler.</li>
+        </ul>
+
+        <h2>Bölüm 3: Yazılım Geliştirme Yaşam Döngüsü (SDLC) Modelleri</h2>
+
+        <h3>1. Geleneksel Modeller</h3>
+        <ul>
+            <li><strong>Çağlayan (Waterfall) Model:</strong> Aşamalar (Analiz -> Tasarım -> Kodlama -> Test) birbirini doğrusal izler. Geriye dönüş zordur. Gereksinimlerin en baştan çok <u>net bilindiği</u>, sürpriz olmayan projeler için iyidir.</li>
+            <li><strong>V Süreç Modeli:</strong> Şelale'nin gelişmişidir. Sol taraf (üretim/analiz) ile sağ taraf (test/sınama) eşleşir. Test işlemleri kodlamanın sonrasına bırakılmaz, planlama aşamasından itibaren test senaryoları hazırlanır. Belirsizliği az projelerde kullanılır.</li>
+        </ul>
+
+        <h3>2. Iteratif (Yinelemeli) ve Çevik Modeller</h3>
+        <ul>
+            <li><strong>Prototipleme:</strong> İsterlerin tam bilinemediği durumlarda, sistemin sahte ama görsel/işlevsel bir modelinin yapılıp müşteriye sunulmasıdır. Belirsizliği ve yanlış anlaşılmayı azaltır.</li>
+            <li><strong>Spiral (Helezonik) Model:</strong> Şelale ve Prototip modellerin birleşimidir. En belirgin özelliği <span class="highlight">Risk Analizi</span> aşamasının olmasıdır. Dışa doğru genişleyen 4 evresi (Planlama, Risk Analizi, Üretim, Değerlendirme) vardır. Büyük ve riskli projelere uygundur.</li>
+            <li><strong>Evrimsel Geliştirme:</strong> Tam işlevli, bitmiş bir versiyon sahaya (örn: Şube-1) sürülür. Kullanılırken gelen geri dönüşlerle geliştirilip yeni versiyon başka sahaya (Şube-2) sürülür. (Pilot uygulama).</li>
+            <li><strong>Artırımsal (Incremental):</strong> Her defasında eksik işlevle de olsa ürünün yeni özellikler eklenmiş "parçaları" (artımları) teslim edilir.</li>
+            <li><strong>Çevik (Agile):</strong> Değişime hızlı cevap verme odaklıdır. Scrum, XP, FDD gibi çeşitleri vardır. Dokümantasyondan çok "çalışan yazılım" değerlidir. Yüz yüze iletişim ve kendi organize olan takım (3-7 kişi) şarttır.
+                <ul>
+                    <li><em>Scrum:</em> Sprint (kısa hedefler), Backlog (istek listesi), Daily Scrum (günlük toplantı) barındırır.</li>
+                    <li><em>XP (Extreme Programming):</em> Önce test, pair programming (ikili programlama), refactoring ve kaliteli kodlama merkezdedir.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>3. Diğer Yaklaşımlar</h3>
+        <ul>
+            <li><strong>RAD (Rapid Application Development):</strong> Hızlı geliştirme, bileşen-temelli yaklaşımdır. Şelalenin sıkıştırılmış halidir.</li>
+            <li><strong>Araştırma Tabanlı (Yap-At):</strong> Ar-Ge projeleri gibi belirsizliğin maksimum olduğu, sadece fikir denenip sonucun çöpe atılacağı prototiplerdir. Sabit bütçeli işlere uygun değildir.</li>
+            <li><strong>4. Kuşak (4GT):</strong> Çok daha az kod yazarak (sürükle bırak, sihirbazlar, SQL, rapor üreteçleri) hızlı ürün çıkarma (Örn: Delphi, Oracle Forms).</li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Sınav Simülasyonu - 25 Soru (Grup 4 Konuları)</h2>
+        <div id="quiz-container">
+            <!-- Questions will be injected by JavaScript -->
+        </div>
+        <button class="btn" id="submit-btn" onclick="calculateScore()">Sınavı Bitir ve Sonucu Gör</button>
+        <div id="result" class="result-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Aşağıdakilerden hangisi bir 'Yazılım' projesinin temel bileşenlerinden biri DEĞİLDİR?",
+            options: [
+                "A) İnsan (Geliştirici ve Kullanıcı)",
+                "B) Program (Kod)",
+                "C) Fabrika donanım ve montaj bantları",
+                "D) Veri",
+                "E) Mantık (Algoritma)"
+            ],
+            answer: 2,
+            explanation: "Yazılım = Mantık + Veri + Belge + İnsan + Program'dır. Fiziksel montaj bantları yazılımın bir parçası değildir."
+        },
+        {
+            q: "2. Yazılım Mühendisliği alanında 'Standish Chaos Report' gibi araştırmaların ortaya çıkardığı en çarpıcı ve korkutucu gerçek nedir?",
+            options: [
+                "A) Dünyadaki tüm yazılımların sorunsuz çalışması",
+                "B) Donanım fiyatlarının yazılım fiyatlarından çok daha yüksek olması",
+                "C) Yazılım projelerinin büyük çoğunluğunun zaman ve bütçe aşımına uğraması veya başarısız (iptal) olması",
+                "D) Tüm geliştiricilerin aynı programlama dilini kullanması",
+                "E) Programcı sayısının dünyada çok az olması"
+            ],
+            answer: 2,
+            explanation: "Tarihsel veriler ve raporlar (Chaos report), yazılım projelerinin %70'e yakınının hedeflenen bütçe, zaman veya isterleri tam olarak karşılayamadığını (başarısızlık/sorun) göstermiştir."
+        },
+        {
+            q: "3. 'Yazılıma yeni özellik eklemek donanımdan daha kolay olduğu için gereksinimler süreç içinde sürekli değişebilir, sorun çıkmaz.' diyen biri yazılım mühendisliği jargonunda neyin kurbanı olmuştur?",
+            options: [
+                "A) Müşteri Miti (Customer Myth)",
+                "B) Yazılım Kalite Standartları",
+                "C) Geliştirici Miti",
+                "D) Scrum Kuralları",
+                "E) Algoritmik düşünce eksikliği"
+            ],
+            answer: 0,
+            explanation: "Yazılımın kolayca değişeceğini zannetmek ve değişimin maliyetsiz olacağını sanmak en yaygın Müşteri Mitidir. İlerleyen aşamalardaki değişiklik çok maliyetlidir."
+        },
+        {
+            q: "4. Bir bilişim sistemi projesi henüz kodlama aşamasına geçmeden, planlama evresinde alınan donanımlar, yazılım lisansları ve danışmanlık ücretleri hangi maliyet grubuna girer?",
+            options: [
+                "A) Sürekli Giderler",
+                "B) Soyut Giderler",
+                "C) Soyut Gelirler",
+                "D) Geliştirme (Sıfırıncı Yıl) Giderleri",
+                "E) Fırsat Maliyeti"
+            ],
+            answer: 3,
+            explanation: "Sistem tam olarak kurulup para kazandırmaya başlamadan önce (tasarım/planlama) yapılan tüm harcamalar Geliştirme (sıfırıncı yıl) giderleridir."
+        },
+        {
+            q: "5. Planlama evresinde hazırlanan yapılabilirlik (fizibilite) raporlarından hangisi, 'Hastanedeki doktor veya hemşirelerin yeni dijital sisteme kültürel olarak uyum sağlayıp sağlayamayacağını ve bu sistemi kullanabilecek yeteneğe sahip olup olmadıklarını' araştırır?",
+            options: [
+                "A) Yasal Fizibilite",
+                "B) Finansal Fizibilite",
+                "C) Teknolojik Fizibilite",
+                "D) Kurumsal ve Kaynak Fizibilitesi",
+                "E) Zaman Fizibilitesi"
+            ],
+            answer: 3,
+            explanation: "Kurumun vizyonu, personelin sistemi kullanma becerisi ve kültürel direnci Kurumsal/Kaynak fizibilitesi ile değerlendirilir."
+        },
+        {
+            q: "6. Proje zaman planlamasında kullanılan, faaliyetleri ve bu faaliyetlerin ne zaman başlayıp biteceğini 'yatay çubuklar (bar)' şeklinde gösteren, anlaşılması en kolay şema/diyagram aşağıdakilerden hangisidir?",
+            options: [
+                "A) VAD (Veri Akış Diyagramı)",
+                "B) PERT / CPM",
+                "C) Gantt Şeması",
+                "D) Use Case Diyagramı",
+                "E) Sınıf Diyagramı"
+            ],
+            answer: 2,
+            explanation: "Gantt şeması, zaman ve görevleri yatay bloklar halinde gösteren grafiksel takvimdir."
+        },
+        {
+            q: "7. PERT/CPM (Kritik Yol Yöntemi) analizinde, projenin tamamlanması için tahmin edilen 'en uzun süreli yola' ne ad verilir ve bu yolun önemi nedir?",
+            options: [
+                "A) Gantt Yolu - Projenin ne kadar ucuzlayacağını gösterir",
+                "B) Kritik Yol (Critical Path) - Bu yoldaki herhangi bir gecikme tüm projenin teslim tarihini doğrudan geciktirir",
+                "C) Maliyet Yolu - Projenin finansmanını belirler",
+                "D) Çevik Yol - Projenin esnekliğini gösterir",
+                "E) Kısa Yol - Projenin en hızlı nasıl biteceğini gösterir"
+            ],
+            answer: 1,
+            explanation: "Ağ diyagramındaki 'Kritik Yol' projenin minimum tamamlanma süresidir. Bu yoldaki faaliyetlerin gecikme payı (bolluğu) sıfırdır, gecikirlerse tüm proje gecikir."
+        },
+        {
+            q: "8. İhtiyaçların proje en başındayken ÇOK NET olarak bilindiği, sonradan değişme ihtimalinin sıfıra yakın olduğu (örn. bazı devlet projeleri) durumlarda, doğrusal ve aşamalı yapısıyla kullanılması en uygun yazılım geliştirme modeli hangisidir?",
+            options: [
+                "A) Şelale (Çağlayan / Waterfall) Modeli",
+                "B) Çevik (Agile) Model",
+                "C) Yap-At Prototipi",
+                "D) Spiral Model",
+                "E) Evrimsel Model"
+            ],
+            answer: 0,
+            explanation: "Şelale modeli, belirsizliğin olmadığı, her şeyin baştan planlandığı, geri dönüşlerin çok maliyetli olduğu geleneksel ve doğrusal bir modeldir."
+        },
+        {
+            q: "9. Şelale (Waterfall) modelindeki, test ve sınama işlemlerinin sürecin en sonuna bırakılması dezavantajını çözmek için tasarlanan; tasarım ve analiz adımlarının karşısına ilgili test adımlarını koyarak 'sol taraf üretim, sağ taraf test' şeklini alan süreç modeli hangisidir?",
+            options: [
+                "A) Spiral Model",
+                "B) Scrum",
+                "C) V Süreç Modeli",
+                "D) Artırımsal Model",
+                "E) 4GT"
+            ],
+            answer: 2,
+            explanation: "V modeli, şelale modelini V şeklinde büker. Sol koldaki geliştirme adımlarının karşısına (sağ kolda) doğrulama ve geçerleme (test) adımlarını yerleştirir."
+        },
+        {
+            q: "10. Müşterinin tam olarak ne istediğini ifade edemediği, geliştiricinin de kullanılacak algoritma veya arayüzden emin olamadığı durumlarda, müşteriye 'Bu mu?' demek için hızlıca çalışan ama eksik bir taslak (örnek ürün) çıkarılması yöntemine ne denir?",
+            options: [
+                "A) Risk Analizi",
+                "B) Kod İnceleme",
+                "C) Refactoring",
+                "D) Prototipleme",
+                "E) Kritik Yol"
+            ],
+            answer: 3,
+            explanation: "Prototipleme, belirsizliğin yüksek olduğu durumlarda sahte ama çalışan bir önyüz oluşturup müşteriden hızlı geri bildirim almak için yapılır."
+        },
+        {
+            q: "11. 'Planlama, Risk Analizi, Üretim ve Kullanıcı Değerlendirmesi' olmak üzere dört evreden oluşan, küçükten başlayıp dışa doğru genişleyen ve en büyük özelliği süreç içindeki 'Riskleri' erken saptamak olan model aşağıdakilerden hangisidir?",
+            options: [
+                "A) RAD Modeli",
+                "B) Spiral (Helezonik) Model",
+                "C) XP (Extreme Programming)",
+                "D) V Süreç Modeli",
+                "E) 4. Kuşak (4GT) Modeli"
+            ],
+            answer: 1,
+            explanation: "Spiral (Helezonik) modelin alameti farikası (onu diğerlerinden ayıran en net özellik) 'Risk Analizi' aşamasına sahip olması ve döngüsel büyümesidir."
+        },
+        {
+            q: "12. Bir yazılım projesinde tam işlevselliğe sahip ilk sürüm (pilot uygulama) geliştirilip bir banka şubesine kurulur. Kullanım sırasında eksiklikler tespit edilir ve sistem güncellenerek diğer şubelere sırayla yüklenir. Bu yaklaşım hangi geliştirme modelidir?",
+            options: [
+                "A) Şelale Modeli",
+                "B) Evrimsel (Evolutionary) Geliştirme Süreç Modeli",
+                "C) Yap-At Prototipi",
+                "D) RAD",
+                "E) V Modeli"
+            ],
+            answer: 1,
+            explanation: "Tam çalışan pilot bir sürümün sahaya sürülüp oradan gelen geri besleme ile evrimleşerek diğer şubelere yayılması Evrimsel (Evolutionary) modelin karakteristik özelliğidir."
+        },
+        {
+            q: "13. Yazılımın tamamının bitmesini beklemeden, her döngüde yazılıma yeni bir fonksiyon / özellik eklenerek 'eksik ama işe yarar' parçaların müşteriye teslim edildiği (Örn: Önce sadece Login ekranı, sonra Profil ekranı) model hangisidir?",
+            options: [
+                "A) Artırımsal (Incremental) Geliştirme Modeli",
+                "B) Araştırma Tabanlı Model",
+                "C) V Modeli",
+                "D) Şelale Modeli",
+                "E) Yasal Fizibilite"
+            ],
+            answer: 0,
+            explanation: "Artırımsal (Incremental) modelde, ürün parça parça inşa edilir. Her artımda ürüne yeni bir modül eklenir ve sistem büyür."
+        },
+        {
+            q: "14. 'Müşteri ile sözleşme üzerinden tartışmak yerine işbirliği yapmak', 'Kapsamlı dokümantasyon yerine çalışan yazılıma odaklanmak' ve 'Plana sadık kalmak yerine değişime kucak açmak' felsefesine dayanan yazılım geliştirme şemsiyesi hangisidir?",
+            options: [
+                "A) Çağlayan Modeli",
+                "B) Çevik (Agile) Yöntemler",
+                "C) 4GT (Dördüncü Kuşak)",
+                "D) PERT Yöntemi",
+                "E) Proje Yönetimi"
+            ],
+            answer: 1,
+            explanation: "Bahsedilen maddeler, 2001'de yayınlanan 'Agile (Çevik) Manifesto'nun temel yapı taşlarıdır."
+        },
+        {
+            q: "15. Çevik (Agile) geliştirme ortamında çalışan, Product Owner (Ürün Sahibi), Scrum Master ve Development Team'den (Geliştirici Takım) oluşan, 2-4 haftalık 'Sprint'lerle iş üreten yönetim çerçevesinin adı nedir?",
+            options: [
+                "A) RUP",
+                "B) RAD",
+                "C) Scrum Modeli",
+                "D) Spiral Model",
+                "E) Gantt Modeli"
+            ],
+            answer: 2,
+            explanation: "Sprint, Product Owner, Scrum Master ve Backlog gibi kavramlar Scrum Çevik (Agile) çerçevesine aittir."
+        },
+        {
+            q: "16. Scrum metodolojisinde, müşteriden gelen ve iş değeri taşıyan gereksinimlerin listelendiği, sürekli güncellenen ve önceliklendirilen havuza ne ad verilir?",
+            options: [
+                "A) Kritik Yol",
+                "B) Product Backlog",
+                "C) Gantt Şeması",
+                "D) Risk Analizi Formu",
+                "E) Sprint Retrospective"
+            ],
+            answer: 1,
+            explanation: "Backlog, yapılacak işlerin (User Story'lerin) müşteri önceliğine göre sıralandığı gereksinim/iş listesidir."
+        },
+        {
+            q: "17. 'Geleneksel Model ile Çevik (Agile) Model' kıyaslaması için aşağıdakilerden hangisi YANLIŞTIR?",
+            options: [
+                "A) Geleneksel model uzun dönemli planlar yaparken, Agile kısa dönemli iterasyonlar (sprint) yapar.",
+                "B) Geleneksel modelde değişime uyum sağlamak çok zordur, Agile ise değişime hızlı tepki verir.",
+                "C) Geleneksel modelde takım ile müşteri iletişimi çok düşüktür, Agile ise müşteriyle sürekli işbirliği içindedir.",
+                "D) Geleneksel model çok yüksek oranda dokümantasyon ister, Agile ise çalışan yazılımı önemser.",
+                "E) Agile modelinde risk analizi yapılmadığından başarısızlık ihtimali geleneksel modele göre çok daha yüksektir."
+            ],
+            answer: 4,
+            explanation: "Agile, sık aralıklarla çalışan ürün teslim ettiği ve müşteriden anında geri bildirim aldığı için proje riskini (özellikle iptal riskini) Geleneksel modele göre çok daha DÜŞÜRÜR."
+        },
+        {
+            q: "18. Yüksek düzeyli programlama araçları, sihirbazlar (wizard), sürükle-bırak arayüzler ve SQL gibi rapor üreteçleri kullanarak 'çok az kod ile' hızlıca yazılım geliştirmeye olanak tanıyan yaklaşım hangisidir?",
+            options: [
+                "A) Assembly Dili",
+                "B) 4GT (Dördüncü Kuşak Teknikleri)",
+                "C) Scrum",
+                "D) V Modeli",
+                "E) Spiral Model"
+            ],
+            answer: 1,
+            explanation: "4. Nesil/Kuşak Diller (4GL/4GT), doğrudan sonuca yönelik kod yazmayı (Delphi, Oracle Forms, SQL) hedefleyen yüksek seviyeli hızlı geliştirme araçlarıdır."
+        },
+        {
+            q: "19. XP (Extreme Programming - Uç Programlama) çevik metodolojisi için aşağıdakilerden hangisi söylenemez?",
+            options: [
+                "A) Kaliteli, çalıştırılabilir kod üretmeye odaklıdır.",
+                "B) Bir bilgisayarda iki kişinin kod yazdığı (Pair Programming) yöntemini kullanır.",
+                "C) Projenin en başında tüm yazılımın kusursuz ve değişmez büyük bir mimari tasarımının (Big Design Up Front) yapılmasını emreder.",
+                "D) Testler koddan önce yazılır (Test-Driven Development).",
+                "E) Kod standartları ve kodun sürekli iyileştirilmesi (Refactoring) esastır."
+            ],
+            answer: 2,
+            explanation: "XP, 'Basit Tasarım'ı (Simple Design) savunur. Baştan devasa mimari tasarımlar yapmayı reddeder, yazılım geliştikçe tasarım da gelişir (Evrimsel tasarım)."
+        },
+        {
+            q: "20. Yazılım üretim süreci boyunca, kodlamada yapılan bir hatanın müşteri kullanımında ortaya çıkmasıyla (sahada / bakım aşamasında) düzeltilme maliyeti, aynı hatanın tasarım aşamasında fark edilmesine göre nasıldır?",
+            options: [
+                "A) Kesinlikle daha ucuzdur.",
+                "B) Maliyetler eşittir.",
+                "C) Hatanın düzeltilme maliyeti aşamalar ilerledikçe katlanarak (logaritmik/eksponansiyel) artar.",
+                "D) Tasarım aşamasında düzeltilemez.",
+                "E) Sadece donanım maliyetini etkiler."
+            ],
+            answer: 2,
+            explanation: "Yazılım hataları yayılma özelliği gösterir. Ne kadar geç yakalanırsa (test veya bakım aşaması), o kadar çok kodu ve dokümanı değiştirmek gerektiği için maliyeti katlanarak artar."
+        },
+        {
+            q: "21. 'Özel bir müşteri için, sadece onun ihtiyaçlarına (Örn: Bir şirketin iç muhasebe sistemi) uygun olarak sıfırdan geliştirilen yazılımlara ne ad verilir?",
+            options: [
+                "A) Generic Yazılım",
+                "B) COTS (Raftan Alınan) Yazılım",
+                "C) Bespoke (Custom - Özel) Yazılım",
+                "D) İşletim Sistemi",
+                "E) Donanım Sürücüsü"
+            ],
+            answer: 2,
+            explanation: "Piyasaya (herkese) satılmak için yapılanlar 'Generic' (Örn: MS Word), tek bir kuruma özel yapılanlar 'Bespoke / Custom' (Özel) yazılımlardır."
+        },
+        {
+            q: "22. İyi bir yazılımın taşıması gereken niteliklerden 'Maintainability (Sürdürülebilirlik/Bakım Yapılabilirlik)' neyi ifade eder?",
+            options: [
+                "A) Yazılımın hiç RAM harcamamasını",
+                "B) Yazılımın her işletim sisteminde çalışmasını",
+                "C) Yazılımın değişen müşteri ihtiyaçlarına ve yeni koşullara göre kolayca değiştirilebilmesini ve geliştirilebilmesini",
+                "D) Yazılımın virüslere karşı korunmasını",
+                "E) Yazılımın en güzel arayüze sahip olmasını"
+            ],
+            answer: 2,
+            explanation: "Maintainability (Sürdürülebilirlik/Bakım), yazılımın yaşam döngüsü boyunca değişen iş kurallarına ve hataların düzeltilmesine kolay adapte edilebilmesidir."
+        },
+        {
+            q: "23. Tamamen belirsizlik üzerine kurulu, ne sonuç çıkacağı bilinmeyen Ar-Ge ortamlarında (araştırma laboratuvarları vb.), kullanıldıktan sonra atılmak üzere yazılım üretilen model hangisidir?",
+            options: [
+                "A) Şelale Modeli",
+                "B) Scrum",
+                "C) Araştırma Tabanlı Süreç Modeli (Yap-At Prototipi)",
+                "D) V Modeli",
+                "E) Gantt Yöntemi"
+            ],
+            answer: 2,
+            explanation: "Araştırma ve akademik deney ortamlarında geliştirilen, asıl amacı sadece sonucu gözlemlemek olan tek kullanımlık yazılımlar Yap-At prototipidir."
+        },
+        {
+            q: "24. Çevik takımlar (Agile Teams) için aşağıda verilen özelliklerden hangisi YANLIŞTIR?",
+            options: [
+                "A) Genellikle 3-7 kişi arası küçük gruplardır.",
+                "B) Çapraz fonksiyonludurlar (içinde testçi, yazılımcı, analist bir arada bulunur).",
+                "C) Kendi kendilerini organize ederler.",
+                "D) Başlarında onlara her adımda ne yapacaklarını emreden diktatör bir proje yöneticisi vardır.",
+                "E) Teslim edilebilir düzeyde ürün (çalışan yazılım) çıkarmaya odaklanırlar."
+            ],
+            answer: 3,
+            explanation: "Agile takımlar 'Self-Organized' (kendi kendini organize eden) yapılardır. Dışarıdan veya içeriden bir yönetici onlara işi 'nasıl' yapacaklarını emretmez, sadece 'ne' yapılacağını hedeflerler."
+        },
+        {
+            q: "25. RUP (Rational Unified Process) modeli ile ilgili aşağıdakilerden hangisi doğrudur?",
+            options: [
+                "A) Tamamen doğrusaldır, geriye dönüş yasaktır.",
+                "B) Sadece donanım üretimi için tasarlanmıştır.",
+                "C) Use-case (kullanım senaryosu) tabanlı, mimari merkezli ve iteratif (tekrarlamalı) bir yazılım geliştirme sürecidir.",
+                "D) IBM tarafından reddedilmiş eski bir teknolojidir.",
+                "E) Hiçbir dokümantasyona izin vermez."
+            ],
+            answer: 2,
+            explanation: "RUP, IBM (Rational) tarafından geliştirilen, nesne yönelimli, Use-case tabanlı ve iteratif (tekrarlayan) profesyonel bir süreç çerçevesidir."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-container';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.q;
+        qDiv.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, optIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.textContent = opt;
+            optDiv.onclick = () => selectOption(index, optIndex, optDiv);
+            optionsDiv.appendChild(optDiv);
+        });
+
+        qDiv.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'feedback-' + index;
+        feedbackDiv.className = 'feedback';
+        qDiv.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qDiv);
+    });
+
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function selectOption(qIndex, optIndex, element) {
+        const options = element.parentElement.children;
+        for(let i=0; i<options.length; i++) {
+            options[i].classList.remove('selected');
+        }
+        element.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const feedback = document.getElementById('feedback-' + index);
+            const optionsDiv = feedback.parentElement.querySelector('.options');
+            const options = optionsDiv.children;
+
+            // Reset previous styles
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.remove('correct', 'wrong');
+            }
+            feedback.className = 'feedback';
+
+            if (userAnswers[index] === q.answer) {
+                score++;
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "✅ Doğru! " + q.explanation;
+                feedback.classList.add('correct');
+            } else {
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('wrong');
+                }
+                options[q.answer].classList.add('correct');
+                feedback.textContent = "❌ Yanlış. Doğru cevap: " + q.options[q.answer].split(')')[0] + "). " + q.explanation;
+                feedback.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = `Toplam Puanınız: ${score} / 25`;
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
